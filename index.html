@@ -359,6 +359,11 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
  .toast{top:calc(30px + env(safe-area-inset-top))}
 }
 @media (display-mode: standalone) and (min-height:781px){.today{gap:15px}.today .card{padding:18px 19px}}
+/* Spotify ticker everywhere */
+.tk-on .wrap{padding-bottom:calc(180px + env(safe-area-inset-bottom))}
+.tk-on .wrap.todayw{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+.tk-sess .restbar{bottom:calc(152px + env(safe-area-inset-bottom))}
+.tk-sess .ticker{bottom:calc(74px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -617,7 +622,50 @@ const P_SCULPT={id:"sculpt",name:"DBS SCULPT",sub:"Glutes · Shape · Strength �
  {id:"pull",name:"Upper · Posture",sub:"Day 4 · back · rear delts · arms",build:w=>[G(120,E("Lat Pull Down",4,RG(w,"10–12","8–10","6–8"))),G(90,E("Chest Supported Row",3,"10–12")),G(75,E("Single Arm Cable Row",3,"12 /arm")),G(60,E("Face Pull",3,"15")),G(60,E("Reverse Pec Deck",3,"15")),G(60,[E("Dumbbell Curl",3,"12"),E("Hammer Curl",3,"12")],"Superset"),G(45,E("Dead Bug",3,"10 /side","bw"))]},
  {id:"cond",name:"Conditioning & Core",sub:"Optional · 30–40 min",optional:true,groups:[G(60,E("Kettlebell Swing",5,"15")),G(60,E("Farmer's Carry",4,"30 m","len")),G(45,E("Hanging Knee Raise",3,"12","bw")),G(45,E("Side Plank",3,"30 s /side","time")),G(0,E("Incline Walk or Bike (Zone 2)",1,"20–30 min","time"))]},
 ]};
-const BUILTIN=[P_V1,P_TAC,P_SEAL,P_ARN,P_CENA,P_V2,P_PPL3,P_SCULPT,P_MSW,P_AMW];
+/* ---- DBS 2027 · 7-week finish-the-year block (Nov 2026) ---- */
+const R4=(b,a)=>a[Math.min(b,a.length)-1];
+const P_2027={id:"dbs2027",name:"DBS 2027",sub:"Lower · Push · Pull · Athletic · Legs · Arms",weeks:7,deload:[6],
+ note:"7 weeks to finish the year in shape. Compound first, supersets for density, a finisher every day. No running or jumping, so it's kind on the Achilles: conditioning is bike, rower and ski erg. Pair it with the Cut plan in Food.",
+ blocks:[{name:"Build",short:"Volume",from:1,to:3},{name:"Push",short:"Heavier, denser",from:4,to:5},{name:"Christmas",short:"Lighter week",from:6,to:6},{name:"Finish strong",short:"Heavy + test",from:7,to:7}],
+ days:[
+ {id:"lower",name:"Lower Strength",sub:"Hinge · single leg · core",build:b=>[
+   SG("Strength",[X("Trap Bar Deadlift",4,R4(b,["6","5","5","3"]),150,R4(b,["Leave 2 in the tank","Add 2.5–5 kg","Lighter week","Heavy triple, last set AMRAP"]))]),
+   SS("Single leg",90,[X("Bulgarian Split Squat",3,R4(b,["8 /leg","8 /leg","8 /leg","6 /leg"]),0),X("Pallof Press",3,"10 /side",0)],"Back-to-back, then rest"),
+   SS("Posterior chain",75,[X("Lying Hamstring Curl",3,"10–12",0,"3 s lowering"),X("45° Back Extension",3,"12",0,"Squeeze glutes at the top","bw")]),
+   RD("Finisher",R4(b,[8,10,6,10]),45,[B("Assault Bike Sprint","15 sec","time","All out, then 45 s easy spin")],"Hard 15 s / easy 45 s","Finisher"),
+ ]},
+ {id:"push",name:"Push",sub:"Chest · shoulders · triceps · cuff",build:b=>[
+   SG("Press",[X("Incline Barbell Press",4,R4(b,["8","6","6","5"]),120,"Pause 1 s on the chest")]),
+   SS("Chest & shoulders",90,[X("Weighted Dip",3,R4(b,["8–10","6–8","8","6–8"]),0),X("Seated Dumbbell Press",3,R4(b,["10","8","10","8"]),0)]),
+   SS("Delts & cuff",60,[X("Cable Lateral Raise",3,"12–15 /arm",0),X("Face Pull",3,"15",0,"Pull to eyes, thumbs back"),X("Cable External Rotation",2,"12 /arm",0)],"Tri-set","Tri-set"),
+   SS("Triceps",60,[X("Overhead Cable Extension",3,"10–12",0),X("Rope Pushdown",3,"12–15",0)]),
+   RD("Finisher",1,0,[B("Push-Up Ladder","1-2-3-4-5-6-7-8-9-10","bw","Climb with 10 s between rungs")],"55 reps total","Finisher"),
+ ]},
+ {id:"pull",name:"Pull",sub:"Back · rear delts · biceps",build:b=>[
+   SG("Vertical pull",[X("Weighted Pull-Up",4,R4(b,["6–8","5–6","6","4–6"]),120,"Bodyweight if needed; full hang each rep")]),
+   SG("Row",[X("Chest-Supported Row",4,R4(b,["10","8","10","8"]),90,"Pause at the top")]),
+   SS("Lats",75,[X("Single-Arm Lat Pulldown",3,"10–12 /arm",0),X("Straight-Arm Pulldown",3,"12–15",0)]),
+   SS("Rear delts & arms",60,[X("Reverse Pec Deck",3,"15",0),X("Hammer Curl",3,"10–12",0)]),
+   RD("Finisher",R4(b,[4,5,3,5]),60,[B("Row Erg","250 m","len","Hard, steady pace")],"60 s rest between","Finisher"),
+ ]},
+ {id:"athletic",name:"Athletic",sub:"Power · carries · conditioning",build:b=>[
+   SG("Power",[X("Landmine Push Press",4,"5 /side",90,"Explode up, control down"),X("Hang High Pull",4,R4(b,["5","4","4","3"]),90,"Fast hips, elbows high")]),
+   SS("Hips & grip",75,[X("Kettlebell Swing",4,"15",0,"Hip snap, not a squat"),X("Farmer's Carry",4,"40 m",0,"Heaviest you can walk tall with","len")]),
+   SS("Core",60,[X("Hanging Leg Raise",3,"10–12",0,null,"bw"),X("Suitcase Carry",3,"30 m /side",0,null,"len")]),
+   RD("Engine",1,0,[B("EMOM: Ski Erg / Row","12 min","time","Odd mins 12 cal ski erg, even mins 12 cal row (or bike)")],"Every minute on the minute","Finisher"),
+ ]},
+ {id:"legs",name:"Legs",sub:"Quads · glutes · hamstrings",build:b=>[
+   SG("Squat",[X("Hack Squat",4,R4(b,["10","8","10","6–8"]),120,"Slow down, drive up")]),
+   SG("Hinge",[X("Romanian Deadlift",3,R4(b,["10","8","10","8"]),90,"Hips back, soft knees")]),
+   SS("Volume",75,[X("Leg Press",3,"12–15",0,"Feet mid-plate"),X("Walking Lunge",2,"12 /leg",0,"Dumbbells")]),
+   SS("Isolation",60,[X("Leg Extension",3,"12–15",0),X("Seated Leg Curl",3,"12–15",0)]),
+   SG("Calves (optional)",[X("Seated Calf Raise",3,"12",60,"3 s up, 3 s down. Only if Achilles pain stays 3/10 or less, settled by next morning")]),
+   RD("Finisher",1,0,[B("Bike Tempo Ride","10 min","time","Zone 3: hard but steady")],"Steady effort","Finisher"),
+ ]},
+ {...P_V1.days.find(d=>d.id==="arms"),sub:"Optional · your PPLX arm session"},
+]};
+
+const BUILTIN=[P_V1,P_2027,P_TAC,P_SEAL,P_ARN,P_CENA,P_V2,P_PPL3,P_SCULPT,P_MSW,P_AMW];
 
 const YP=(n,s)=>({n,s});
 const FLOWS=[
@@ -3422,7 +3470,7 @@ function dailyCard(){const [t,x,who]=dailyItem();
   return `<button class="daily" data-a="dailyNext"><div class="tiny muted">${t==="q"?"Quote of the day":"Fact of the day"}</div><div class="dtxt">${t==="q"?`“${esc(x)}”`:esc(x)}${who?`<span class="dwho"> — ${esc(who)}</span>`:""}</div></button>`;}
 function fitDaily(){let c=document.querySelector(".today .daily");if(!c)return;
   c.style.display="none";const base0=document.documentElement.scrollHeight;c.style.display="";
-  const over=()=>{const nav=document.querySelector(".nav");const top=nav?nav.getBoundingClientRect().top:innerHeight;return c.getBoundingClientRect().bottom>top-4||document.documentElement.scrollHeight>Math.max(base0,innerHeight)+1;};
+  const over=()=>{const nav=document.querySelector(".nav");const tk=document.querySelector("#ticker .ticker");const top=Math.min(nav?nav.getBoundingClientRect().top:innerHeight,tk?tk.getBoundingClientRect().top:innerHeight);return c.getBoundingClientRect().bottom>top-4||document.documentElement.scrollHeight>Math.max(base0,innerHeight)+1;};
   const base=U.dailyOff||0;
   for(const small of [false,true]){for(let k=0;k<DAILY.length;k++){U.dailyOff=base+k;const h=document.createElement("div");h.innerHTML=dailyCard();const n=h.firstElementChild;if(small)n.classList.add("sm");c.replaceWith(n);c=n;if(!over())return;}}
   U.dailyOff=base;c.style.display="none";}
@@ -4063,7 +4111,7 @@ async function spPoll(){if(!S.spotify.tokens||document.hidden)return;const tk=aw
   try{const r=await fetch("https://api.spotify.com/v1/me/player/currently-playing",{headers:{Authorization:`Bearer ${tk}`}});if(r.status===204){U.track=null;renderTicker();return;}if(!r.ok)return;const d=await r.json();
     if(!d||!d.item){U.track=null;}else{const im=(d.item.album&&d.item.album.images)||[];U.track={name:d.item.name,artists:(d.item.artists||[]).map(a=>a.name).join(", "),img:im.length?(im[2]||im[0]).url:null,playing:d.is_playing,pct:d.item.duration_ms?d.progress_ms/d.item.duration_ms*100:0};}renderTicker();}catch(e){}}
 async function spCtl(a){const tk=await spToken();if(!tk)return;try{if(a==="toggle"){await fetch(`https://api.spotify.com/v1/me/player/${U.track&&U.track.playing?"pause":"play"}`,{method:"PUT",headers:{Authorization:`Bearer ${tk}`}});if(U.track)U.track.playing=!U.track.playing;}else await fetch("https://api.spotify.com/v1/me/player/next",{method:"POST",headers:{Authorization:`Bearer ${tk}`}});}catch(e){}renderTicker();setTimeout(spPoll,700);}
-function renderTicker(){const el=$("#ticker");if(!el)return;const t=U.track;const show=S.spotify.tokens&&t&&U.view!=="session"&&U.view!=="today"&&!(U.view==="yoga"&&U.yoga);
+function renderTicker(){const el=$("#ticker");if(!el)return;const t=U.track;const show=!!(S.spotify.tokens&&t&&!(U.view==="yoga"&&U.yoga));document.body.classList.toggle("tk-on",show);document.body.classList.toggle("tk-sess",show&&U.view==="session");if(U.view==="today"&&renderTicker._l!==show){renderTicker._l=show;setTimeout(fitDaily,0);}
   el.innerHTML=show?`<div class="ticker"><div class="tp"><i style="width:${t.pct}%"></i></div><div class="row" style="gap:10px">${t.img?`<img src="${esc(t.img)}" alt="">`:`<span class="timg"></span>`}<div style="flex:1;min-width:0"><div class="ell small" style="font-weight:700">${esc(t.name)}</div><div class="ell small muted">${esc(t.artists)}</div></div><button class="icon-btn" data-a="spToggle" aria-label="Play or pause">${ic(t.playing?"pause":"play",15)}</button><button class="icon-btn" data-a="spNext" aria-label="Next">${ic("next",15)}</button></div></div>`:"";}
 (function spInit(){try{const q=new URLSearchParams(location.search);const code=q.get("code");if(code&&S.spotify.clientId){spTokenReq({client_id:S.spotify.clientId,grant_type:"authorization_code",code,redirect_uri:spRedirect(),code_verifier:localStorage.getItem("dbspplx_sp_ver")||""}).then(d=>{S.spotify.tokens={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+d.expires_in*1000};save();toast("Spotify connected");spPoll();}).catch(()=>toast("Spotify connection failed")).finally(()=>history.replaceState({},"",location.pathname));}else if(code)history.replaceState({},"",location.pathname);}catch(e){}
   setInterval(spPoll,6000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)spPoll();});spPoll();})();
