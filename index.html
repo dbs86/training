@@ -487,7 +487,7 @@ const P_V1={id:"pplx1",name:"DBS PPLX",sub:"Push · Pull · Legs · Conditioning
 ]};
 
 /* ---- 3-Day Push/Pull/Legs (Muscle & Strength PDF) ---- */
-const P_PPL3={id:"ppl3",name:"DBS PPL3",sub:"Push · Pull · Legs · Strength focus",weeks:10,source:"Muscle & Strength · Roger Lockridge",
+const P_PPL3={id:"ppl3",hidden:true,name:"DBS PPL3",sub:"Push · Pull · Legs · Strength focus",weeks:10,source:"Muscle & Strength · Roger Lockridge",
  days:[
  {id:"push",name:"Push",sub:"Shoulders · Chest · Triceps",groups:[G(120,E("Military Press",5,"5")),G(90,E("Dumbbell Bench Press",3,"5")),G(90,E("Tricep Dip",3,"8","bw")),G(75,E("Lateral Raise",3,"8")),G(75,E("Lying Dumbbell Extension",3,"8")),G(75,E("Tricep Pushdown",3,"8"))]},
  {id:"pull",name:"Pull",sub:"Back · Biceps",groups:[G(120,E("Pull Up (or Lat Pulldown)",5,"5")),G(90,E("Bent-Over Barbell Row",3,"5")),G(90,E("T-Bar Row",3,"8")),G(75,E("Dumbbell Shrug",3,"8")),G(75,E("Preacher Curl",3,"8")),G(75,E("Hammer Curl",3,"8"))]},
@@ -1204,7 +1204,7 @@ function vToday(){
   <div class="grid3">
     <div class="card tap tile" data-a="go" data-v="body"><div class="tiny muted">Weight</div><div class="v num">${lb?kgU(lb.kg).toFixed(1):"—"}<span class="small muted"> ${S.unit}</span></div><div class="tsp">${spark(b.slice(-12).map(x=>kgU(x.kg)),84,18)}</div><div class="small muted ell">${wc!=null?`${fmtSigned(wc)} in 30d`:"Tap to log"}</div></div>
     <div class="card tap tile" data-a="go" data-v="food"><div class="tiny muted">Food</div><div class="v num">${Math.round(ft.kcal)}<span class="small muted"> kcal</span></div><div class="mbar" style="margin:2px 0"><i style="width:${Math.min(100,ft.kcal/T.kcal*100)}%"></i></div><div class="small muted ell">${Math.max(0,Math.round(T.kcal-ft.kcal))} left</div></div>
-    <div class="card tap tile" data-a="go" data-v="fast"><div class="tiny muted">Fasting</div><div class="v num" data-live="fastMini">${fa?hhmm(Date.now()-fa.start).slice(0,-3):"—"}</div><div class="small muted ell">${fa?`Goal ${fa.goal}h`:"Not fasting"}</div></div>
+    <div class="card tap tile" data-a="go" data-v="fast"><div class="tiny muted">Fasting</div><div class="v num" data-live="fastMini">${fa?hhmm(Date.now()-fa.start).slice(0,-3):"—"}</div><div class="small muted ell">${(()=>{const fs=fastStreak();return fa?`Goal ${fa.goal}h${fs?` · ${fs}d streak`:""}`:fs?`${fs}-day streak`:"Not fasting";})()}</div></div>
   </div>
   ${dailyCard()}
   </div>`;
@@ -1234,6 +1234,7 @@ function vTrain(){
    ${p.days.map((d,i)=>{const dn=isSessionDone(p.id,w,d.id);const n=sessionFor(p,d.id,w).reduce((a,g)=>a+g.ex.length,0);const ld=lastDone(p.id,d.id);
      return `<div class="card tap day ${dn?"done":""}" data-a="openDay" data-d="${d.id}"><div class="badge">${dn?ic("check",22):(d.optional?"+":i+1)}</div><div style="flex:1;min-width:0"><div class="row between"><h3 class="ell">${esc(d.name)}</h3>${d.optional?`<span class="pill">Optional</span>`:dn?`<span class="pill ok">Done</span>`:ld?`<span class="small muted">${fmtShort(ld)}</span>`:""}</div><div class="small muted ell">${esc(d.sub||"")} · ${n} exercises</div></div></div>`;}).join("")}
    <button class="card tap row" style="gap:12px;text-align:left;width:100%;padding:12px 14px" data-a="go" data-v="random"><span class="bico">⚄</span><div style="flex:1;min-width:0"><div style="font-weight:700">RANDOM</div><div class="small muted">Make me a workout now: push, pull, legs and more</div></div><span class="muted">${ic("chev",18)}</span></button>
+   ${spTrainCard(p,w)}
    <button class="card tap row" style="gap:12px;text-align:left;width:100%;padding:12px 14px" data-a="go" data-v="brain"><span class="bico">✎</span><div style="flex:1;min-width:0"><div style="font-weight:700">DBS BRAIN</div><div class="small muted">${bCount()}/${GAMES.length} puzzles today${bStreak()?` · ${bStreak()}-day streak`:""}</div></div><span class="muted">${ic("chev",18)}</span></button>
   </div>`;
 }
@@ -1260,11 +1261,12 @@ function vSession(){
   const p=P(),w=W(p);const d=p.days.find(x=>x.id===U.day);const gs=sessionFor(p,d.id,w);
   if(U.step>=gs.length)U.step=gs.length-1;
   const head=`<div class="top"><div class="row" style="min-width:0"><button class="icon-btn" data-a="goTrain" aria-label="Back">${ICON.back}</button><div style="min-width:0"><div class="tiny muted ell">${p.id==="random"?"RANDOM":weekLabel(p,w)}</div><h1 class="ell">${esc(d.name)}</h1></div></div>
-   <div class="seg" style="width:150px;flex:none"><button class="${U.mode==="coach"?"on":""}" data-a="mode" data-m="coach">Coach</button><button class="${U.mode==="overview"?"on":""}" data-a="mode" data-m="overview">Overview</button></div></div>`;
+   <button class="icon-btn" style="flex:none;font-size:18px;font-weight:700" data-a="spOpen" data-d="${d.id}" aria-label="Session playlist">♫</button><div class="seg" style="width:150px;flex:none"><button class="${U.mode==="coach"?"on":""}" data-a="mode" data-m="coach">Coach</button><button class="${U.mode==="overview"?"on":""}" data-a="mode" data-m="overview">Overview</button></div></div>`;
   if(U.mode==="overview"){
     return head+`<div class="stack">${gs.map((g,i)=>{const dn=itemDone(p.id,d.id,w,g);
       return `<div class="card tap" data-a="jump" data-i="${i}"><div class="row between"><span class="ss-tag">${esc(g.label||"Exercise "+(i+1))}</span>${dn?`<span class="pill ok">Done</span>`:`<span class="small muted">${g.rest?mmss(g.rest)+" rest":""}</span>`}</div>
         ${g.ex.map(e=>{const en=peek(p.id,w,d.id,e.n);return `<div class="row between" style="margin-top:8px;gap:8px"><span class="ell" style="font-weight:600">${esc(dispName(p.id,d.id,e.n))}</span><span class="small muted num" style="white-space:nowrap">${e.s} × ${esc(e.r)}${en&&parseFloat(en.work)>0?` · ${en.work}kg`:""}</span></div>`;}).join("")}</div>`;}).join("")}
+      <button class="btn block ghost" data-a="spOpen" data-d="${d.id}">♫ Session playlist</button>
       <button class="btn block ghost" data-a="edDayFromSession" data-d="${d.id}">✎ Edit this day</button>
       <textarea class="f" placeholder="Session notes" data-in="sessNote">${esc(S.logs?.[p.id]?.[w]?.[d.id]?._note||"")}</textarea>
       ${finishBtn(p,w,d)}</div>`;
@@ -1416,6 +1418,14 @@ function vBody(){
 
 /* ---------- FAST ---------- */
 const PRESETS=[12,14,16,18,20,24,36,48,72];
+function fastDays(){const m={};(S.fast.history||[]).forEach(f=>{if((f.end-f.start)/3600e3>=f.goal)m[keyOf(f.end)]=1;});return m;}
+const fastStreak=()=>streakOf(fastDays());
+function fastBest(){let b=0,c=0,prev=null;Object.keys(fastDays()).sort().forEach(k=>{c=prev&&shiftDay(prev,1)===k?c+1:1;if(c>b)b=c;prev=k;});return b;}
+function fastStreakCard(){const m=fastDays();const n=fastStreak();const best=fastBest();const tk=todayKey();const d=new Date();let cells="";
+  for(let i=13;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);const k=todayKey(x);cells+=`<i title="${fmtShort(k)}" style="aspect-ratio:1;border-radius:6px;display:block;background:${m[k]?"var(--sage)":"var(--surface2)"};${i===0?"outline:2px solid var(--accent);outline-offset:1px":""}"></i>`;}
+  const tip=m[tk]?"Today's fast is in the bag.":n?`Hit your goal today to make it ${n+1}.`:"Finish a fast that reaches its goal to start a streak.";
+  return `<div class="card"><div class="row between"><div><div class="tiny muted">Fasting streak</div><div class="row" style="gap:10px;margin-top:4px;align-items:baseline"><span class="wk num">${n}</span><span class="muted small">day${n===1?"":"s"} in a row</span></div></div><div style="text-align:right"><div class="tiny muted">Best</div><div class="num" style="font-family:var(--display);font-size:22px;font-weight:600">${best}<span class="small muted"> d</span></div></div></div>
+   <div style="display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:14px">${cells}</div><div class="small muted" style="margin-top:8px">${tip} A day counts when a fast that reaches its goal ends that day.</div></div>`;}
 function vFast(noTop){
   const a=S.fast.active;const C=2*Math.PI*94;let ring2="";
   if(a){const el=Date.now()-a.start;const goal=a.goal*3600e3;const pct=Math.min(1,el/goal);
@@ -1431,6 +1441,7 @@ function vFast(noTop){
       <div class="row" style="margin-top:10px"><input class="f" inputmode="numeric" placeholder="Custom hours" value="${PRESETS.includes(S.fast.goal)?"":S.fast.goal}" data-in="fastCustom"></div>
       <button class="btn block" style="margin-top:14px" data-a="fastStart">Start ${S.fast.goal}h fast</button>`}
    </div>
+   ${fastStreakCard()}
    <div class="card"><div class="tiny muted" style="margin-bottom:4px">History</div>${S.fast.history.length?`<div class="list">${S.fast.history.slice().sort((x,y)=>y.start-x.start).map(h=>{const dur=(h.end-h.start)/3600e3;const ok=dur>=h.goal;return `<div class="li"><div style="min-width:0"><div style="font-weight:700" class="num">${dur.toFixed(1)}h <span class="small" style="color:${ok?"var(--sage)":"var(--muted)"}">${ok?"✓ goal "+h.goal+"h":"goal "+h.goal+"h"}</span></div><div class="small muted">${new Date(h.start).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</div></div><div class="row" style="gap:2px"><button class="btn sm ghost" data-a="editFast" data-id="${h.id}">Edit</button><button class="del" data-a="delFast" data-id="${h.id}" aria-label="Delete">×</button></div></div>`;}).join("")}</div>`:`<div class="empty">No fasts logged yet</div>`}</div>
   </div>`;
 }
@@ -1458,7 +1469,7 @@ function vSettings(){
      <button class="btn sm ${S.notif&&perm==="granted"?"line":""}" data-a="notif" ${!nOK||perm==="denied"?"disabled":""}>${!nOK?"Not supported here":perm==="denied"?"Blocked in browser settings":S.notif&&perm==="granted"?"Notifications on · turn off":"Turn on notifications"}</button>
      <div class="small muted" style="margin-top:8px">A 3-2-1 countdown plays while the app is open; the end of rest is silent. Notifications fire for rest timers and fasts when the app is in the background.</div></div>
    <div class="card"><label class="l">Spotify</label>
-     ${sp.tokens?`<div class="row between"><span class="small">Connected — now playing shows above the tabs</span><button class="btn sm line" data-a="spOff">Disconnect</button></div>`
+     ${sp.tokens?`<div class="row between"><span class="small">Connected — now playing shows above the tabs</span><button class="btn sm line" data-a="spOff">Disconnect</button></div>${spHasPl()?"":`<button class="btn sm" style="margin-top:10px" data-a="spReauth">Allow session playlists · reconnect</button>`}`
      :`<input class="f" placeholder="Spotify Client ID" value="${esc(sp.clientId)}" data-in="spId"><button class="btn sm ghost" style="margin-top:10px" data-a="spConnect">Connect Spotify</button>
        <div class="small muted" style="margin-top:8px">Works on your GitHub Pages copy. Redirect URI to register: <b>${esc(location.origin+location.pathname)}</b></div>`}</div>
    <div class="card"><label class="l">Your data</label>${backupLine()}
@@ -4269,21 +4280,84 @@ function bodyForm(){const l=S.body.slice().sort((a,b)=>a.date.localeCompare(b.da
    <div class="row" style="gap:10px"><button type="button" class="btn ghost" style="flex:1" data-a="modalClose">Cancel</button><button class="btn" style="flex:2">Save</button></div></form>`;}
 
 /* ================= SPOTIFY ================= */
-const SP_SCOPES="user-read-currently-playing user-read-playback-state user-modify-playback-state";
+const SP_SCOPES="user-read-currently-playing user-read-playback-state user-modify-playback-state playlist-modify-private playlist-modify-public user-library-read";
 const spRedirect=()=>location.origin+location.pathname;
 const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 async function spAuth(id){const arr=new Uint8Array(64);crypto.getRandomValues(arr);const ver=b64u(arr.buffer).slice(0,64);localStorage.setItem("dbspplx_sp_ver",ver);const ch=b64u(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ver)));
   location.href="https://accounts.spotify.com/authorize?"+new URLSearchParams({client_id:id,response_type:"code",redirect_uri:spRedirect(),scope:SP_SCOPES,code_challenge_method:"S256",code_challenge:ch});}
 async function spTokenReq(body){const r=await fetch("https://accounts.spotify.com/api/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(body)});if(!r.ok)throw 0;return r.json();}
 async function spToken(){const t=S.spotify.tokens;if(!t)return null;if(Date.now()<t.expires_at-15000)return t.access_token;
-  try{const d=await spTokenReq({client_id:S.spotify.clientId,grant_type:"refresh_token",refresh_token:t.refresh_token});S.spotify.tokens={access_token:d.access_token,refresh_token:d.refresh_token||t.refresh_token,expires_at:Date.now()+d.expires_in*1000};save();return d.access_token;}catch(e){return null;}}
+  try{const d=await spTokenReq({client_id:S.spotify.clientId,grant_type:"refresh_token",refresh_token:t.refresh_token});S.spotify.tokens={access_token:d.access_token,refresh_token:d.refresh_token||t.refresh_token,expires_at:Date.now()+d.expires_in*1000,scope:d.scope||t.scope};save();return d.access_token;}catch(e){return null;}}
 async function spPoll(){if(!S.spotify.tokens||document.hidden)return;const tk=await spToken();if(!tk)return;
   try{const r=await fetch("https://api.spotify.com/v1/me/player/currently-playing",{headers:{Authorization:`Bearer ${tk}`}});if(r.status===204){U.track=null;renderTicker();return;}if(!r.ok)return;const d=await r.json();
     if(!d||!d.item){U.track=null;}else{const im=(d.item.album&&d.item.album.images)||[];U.track={name:d.item.name,artists:(d.item.artists||[]).map(a=>a.name).join(", "),img:im.length?(im[2]||im[0]).url:null,playing:d.is_playing,pct:d.item.duration_ms?d.progress_ms/d.item.duration_ms*100:0};}renderTicker();}catch(e){}}
 async function spCtl(a){const tk=await spToken();if(!tk)return;try{if(a==="toggle"){await fetch(`https://api.spotify.com/v1/me/player/${U.track&&U.track.playing?"pause":"play"}`,{method:"PUT",headers:{Authorization:`Bearer ${tk}`}});if(U.track)U.track.playing=!U.track.playing;}else await fetch("https://api.spotify.com/v1/me/player/next",{method:"POST",headers:{Authorization:`Bearer ${tk}`}});}catch(e){}renderTicker();setTimeout(spPoll,700);}
 function renderTicker(){const el=$("#ticker");if(!el)return;const t=U.track;const show=!!(S.spotify.tokens&&t&&!(U.view==="yoga"&&U.yoga));document.body.classList.toggle("tk-on",show);document.body.classList.toggle("tk-sess",show&&U.view==="session");if(U.view==="today"&&renderTicker._l!==show){renderTicker._l=show;setTimeout(fitDaily,0);}
   el.innerHTML=show?`<div class="ticker"><div class="tp"><i style="width:${t.pct}%"></i></div><div class="row" style="gap:10px">${t.img?`<img src="${esc(t.img)}" alt="">`:`<span class="timg"></span>`}<div style="flex:1;min-width:0"><div class="ell small" style="font-weight:700">${esc(t.name)}</div><div class="ell small muted">${esc(t.artists)}</div></div><button class="icon-btn" data-a="spToggle" aria-label="Play or pause">${ic(t.playing?"pause":"play",15)}</button><button class="icon-btn" data-a="spNext" aria-label="Next">${ic("next",15)}</button></div></div>`:"";}
-(function spInit(){try{const q=new URLSearchParams(location.search);const code=q.get("code");if(code&&S.spotify.clientId){spTokenReq({client_id:S.spotify.clientId,grant_type:"authorization_code",code,redirect_uri:spRedirect(),code_verifier:localStorage.getItem("dbspplx_sp_ver")||""}).then(d=>{S.spotify.tokens={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+d.expires_in*1000};save();toast("Spotify connected");spPoll();}).catch(()=>toast("Spotify connection failed")).finally(()=>history.replaceState({},"",location.pathname));}else if(code)history.replaceState({},"",location.pathname);}catch(e){}
+/* ---- Session playlists ---- */
+const SP_VIBES=[["any","Anything",null],["metalcore","Metalcore",/metalcore|deathcore|post-hardcore|melodic hardcore|djent/],["metal","Metal",/metal/],["hardrock","Hard rock",/hard rock|glam|stoner|grunge|alternative rock|alt rock/],["numetal","Nu metal",/nu metal|nu-metal|rap metal/],["rock","Rock",/rock|punk/],["hiphop","Hip-hop",/hip hop|rap|trap|drill|grime/],["phonk","Phonk",/phonk/],["dnb","Drum & bass",/drum and bass|jungle|liquid funk|neurofunk|dnb/],["edm","Electronic",/edm|house|techno|dubstep|trance|electro|bass music/],["pop","Pop",/pop/]];
+const SP_DEF=["any"];
+const spHasPl=()=>!!(S.spotify.tokens&&/playlist-modify/.test(S.spotify.tokens.scope||"")&&/user-library-read/.test(S.spotify.tokens.scope||""));
+const spShuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function sessMins(p,dayId,w){let s=0;try{sessionFor(p,dayId,w).forEach(g=>g.ex.forEach((e,ei)=>{s+=e.s*(45+(restFor(g,ei)||0));}));}catch(e){}const m=Math.round(s/300)*5;return Math.max(20,Math.min(120,m||45));}
+async function spApi(path,opt={}){const tk=await spToken();if(!tk){const e=new Error("auth");e.status=401;throw e;}
+  const r=await fetch("https://api.spotify.com/v1"+path,{...opt,headers:{Authorization:`Bearer ${tk}`,...(opt.body?{"Content-Type":"application/json"}:{})}});
+  if(r.status===204||r.status===202)return null;if(!r.ok){const e=new Error("http "+r.status);e.status=r.status;throw e;}const t=await r.text();return t?JSON.parse(t):null;}
+function spTrainCard(p,w){const nx=coreDays(p).find(d=>!isSessionDone(p.id,w,d.id))||p.days[0];if(!nx)return "";
+  return `<button class="card tap row" style="gap:12px;text-align:left;width:100%;padding:12px 14px" data-a="spOpen" data-d="${nx.id}"><span class="bico">♫</span><div style="flex:1;min-width:0"><div style="font-weight:700">SESSION MUSIC</div><div class="small muted ell">Spotify playlist for ${esc(nx.name)}, sized to the session</div></div><span class="muted">${ic("chev",18)}</span></button>`;}
+function spOpen(dayId){const p=P(),w=W(p);const d=p.days.find(x=>x.id===dayId)||p.days[0];if(!d)return;U.spDay=d.id;U.spMins=sessMins(p,d.id,w);U.spMsg=null;U.spRes=null;U.spBusy=null;openModal(spModalHTML());}
+const spRefresh=()=>{if(U.spDay&&document.querySelector(".modal"))openModal(spModalHTML());};
+function spModalHTML(){const p=P();const d=p.days.find(x=>x.id===U.spDay)||p.days[0];const sp=S.spotify;
+  const head=`<div class="row between"><h2 class="ell">Session playlist</h2><button class="del" data-a="modalClose" aria-label="Close">×</button></div><div class="small muted" style="margin-top:2px">${esc(d.name)} · ${esc(p.name)}</div>`;
+  if(!sp.tokens)return head+`<div class="note" style="margin-top:14px">Connect Spotify in Settings first (it uses your Spotify Client ID), then come back here.</div><div class="row" style="gap:10px;margin-top:16px"><button class="btn ghost" style="flex:1" data-a="modalClose">Close</button><button class="btn" style="flex:2" data-a="spGoSettings">Open Settings</button></div>`;
+  if(!spHasPl())return head+`<div class="note" style="margin-top:14px">Spotify needs permission to read your Liked Songs and make playlists. Reconnect once and approve it, then open this again.</div><div class="row" style="gap:10px;margin-top:16px"><button class="btn ghost" style="flex:1" data-a="modalClose">Not now</button><button class="btn" style="flex:2" data-a="spReauth">Reconnect Spotify</button></div>`;
+  const vib=sp.vibes||SP_DEF;const r=U.spRes;const last=!r&&(sp.lists||[]).find(x=>x.prog===p.id&&x.day===d.id);
+  const res=r?`<div class="card" style="margin-top:14px;box-shadow:none;border-color:var(--accent-text)"><div class="tiny muted">Ready</div><div style="font-weight:700;margin-top:2px" class="ell">${esc(r.name)}</div><div class="small muted">${r.n} tracks · ${r.mins} min</div><div class="row" style="gap:8px;margin-top:10px"><button class="btn sm" style="flex:1" data-a="spPlay" data-u="${esc(r.uri)}">${ic("play",14)} Play now</button>${r.url?`<a class="btn sm ghost" style="flex:1;text-decoration:none" href="${esc(r.url)}" target="_blank" rel="noopener">Open in Spotify</a>`:""}</div></div>`
+   :last?`<div class="row between" style="margin-top:14px;padding:10px 12px;border-radius:14px;background:var(--surface2)"><div style="min-width:0"><div class="tiny muted">Last one for this session</div><div class="small ell" style="font-weight:700">${esc(last.name)}</div><div class="small muted">${last.n} tracks · ${last.mins} min</div></div><button class="btn sm" data-a="spPlay" data-u="${esc(last.uri)}">${ic("play",14)} Play</button></div>`:"";
+  return head+`<div class="small muted" style="margin-top:12px">Built only from your Liked Songs. Tracks from your last few playlists go to the back of the queue so it changes every time.</div><label class="l" style="margin-top:14px">Genre · pick one or more</label><div class="rchips">${SP_VIBES.map(([k,l])=>`<button class="rchip ${vib.includes(k)?"on":""}" data-a="spVibe" data-k="${k}">${l}</button>`).join("")}</div>
+   <label class="l" style="margin-top:16px">Length</label><div class="row" style="gap:8px"><button class="pm" data-a="spLen" data-v="-5" aria-label="Shorter">−</button><div class="num" style="font-weight:700;font-size:18px;min-width:76px;text-align:center">${U.spMins} min</div><button class="pm" data-a="spLen" data-v="5" aria-label="Longer">+</button><span class="small muted" style="margin-left:4px">sized to this session</span></div>
+   ${U.spMsg?`<div class="note" style="margin-top:12px">${esc(U.spMsg)}</div>`:""}${res}
+   <button class="btn block" style="margin-top:16px" data-a="spMake" ${U.spBusy||!vib.length?"disabled":""}>${U.spBusy?esc(U.spBusy):r?"Make another":"Make playlist"}</button>
+   <div class="small muted" style="margin-top:8px;text-align:center">Saved to your Spotify as a private playlist. ${(()=>{try{const c=JSON.parse(localStorage.getItem("dbspplx_sp_liked")||"null");return c?`Liked Songs synced ${new Date(c.at).toLocaleString("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit"})} · ${c.t.length} tracks · `:"";}catch(e){return "";}})()}<button class="small" style="text-decoration:underline;color:var(--accent-text)" data-a="spReload">${U.spForce?"Will re-sync next time":"Re-sync now"}</button></div>`;}
+async function spLoadLiked(force){let c=null;try{c=JSON.parse(localStorage.getItem("dbspplx_sp_liked")||"null");}catch(e){}
+  if(!force&&c&&c.t&&c.t.length&&Date.now()-c.at<6*3600e3)return c.t;
+  const out=[];let url="/me/tracks?limit=50&offset=0";
+  while(url&&out.length<6000){const r=await spApi(url);((r&&r.items)||[]).forEach(it=>{const t=it&&it.track;if(t&&t.uri&&!t.is_local)out.push([t.uri,t.duration_ms||200000,(t.artists&&t.artists[0]&&t.artists[0].id)||""]);});
+    url=r&&r.next?r.next.replace("https://api.spotify.com/v1",""):null;U.spBusy=`Reading your Liked Songs… ${out.length}`;spRefresh();}
+  try{localStorage.setItem("dbspplx_sp_liked",JSON.stringify({at:Date.now(),t:out}));}catch(e){}return out;}
+const spGenC=()=>{if(!U.spGen){try{U.spGen=JSON.parse(localStorage.getItem("dbspplx_sp_gen")||"{}");}catch(e){U.spGen={};}}return U.spGen;};
+const spGenSave=()=>{try{localStorage.setItem("dbspplx_sp_gen",JSON.stringify(U.spGen||{}));}catch(e){}};
+async function spArtistGen(ids){const c=spGenC();const need=ids.filter(id=>id&&!(id in c));let i=0;
+  const worker=async()=>{while(i<need.length){const id=need[i++];try{const a=await spApi("/artists/"+encodeURIComponent(id));c[id]=((a&&a.genres)||[]).join("|");}catch(e){if(e.status===401||e.status===429)throw e;c[id]="";}}};
+  try{await Promise.all([worker(),worker(),worker()]);}finally{spGenSave();}return need.length;}
+async function spMake(){if(U.spBusy)return;const p=P();const d=p.days.find(x=>x.id===U.spDay)||p.days[0];
+  const sel=(S.spotify.vibes||SP_DEF).filter(k=>SP_VIBES.some(g=>g[0]===k));const any=!sel.length||sel.includes("any");const res=SP_VIBES.filter(g=>g[2]&&sel.includes(g[0]));
+  U.spBusy="Reading your Liked Songs…";U.spMsg=null;U.spRes=null;spRefresh();
+  try{
+   const liked=await spLoadLiked(U.spForce);U.spForce=false;
+   if(!liked.length){U.spBusy=null;U.spMsg="Couldn't find any Liked Songs on this Spotify account.";spRefresh();return;}
+   const recent=new Set(S.spotify.recent||[]);const all=spShuf(liked.slice());const cand=all.filter(t=>!recent.has(t[0])).concat(all.filter(t=>recent.has(t[0])));
+   const target=U.spMins*60e3;const pick=[],per={},used=new Set();let tot=0;
+   const add=t=>{if(tot>=target-60e3||used.has(t[0])||tot+t[1]>target+120e3)return;const a=t[2]||t[0];if((per[a]||0)>=3)return;per[a]=(per[a]||0)+1;used.add(t[0]);pick.push(t);tot+=t[1];};
+   let capped=false;
+   if(any)cand.forEach(add);
+   else{const c=spGenC();const match=t=>{const g=c[t[2]];return !!g&&res.some(x=>x[2].test(g));};let idx=0,looked=0;
+     while(idx<cand.length&&tot<target-60e3){const chunk=cand.slice(idx,idx+60);idx+=60;
+       if(looked<450){U.spBusy=`Matching genres… ${Math.round(tot/60e3)} of ${U.spMins} min`;spRefresh();looked+=await spArtistGen([...new Set(chunk.map(t=>t[2]))]);}
+       else capped=true;
+       chunk.filter(match).forEach(add);}}
+   if(!pick.length){U.spBusy=null;U.spMsg=capped?"Nothing matched yet. Your library is big, so run it again and it'll dig further.":"None of your Liked Songs matched those genres. Spotify doesn't tag every artist, so try a broader genre or Anything.";spRefresh();return;}
+   U.spBusy="Creating playlist…";spRefresh();
+   const name=`DBS · ${d.name} · ${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"})}`;
+   const gl=any?"Anything":res.map(x=>x[1]).join(", ");
+   const pl=await spApi("/me/playlists",{method:"POST",body:JSON.stringify({name,public:false,description:`${p.name} · ${U.spMins} min · ${gl} · from Liked Songs · made in DBS HEALTH & FITNESS`})});
+   const uris=spShuf(pick.map(t=>t[0]));for(let i=0;i<uris.length;i+=100)await spApi(`/playlists/${pl.id}/items`,{method:"POST",body:JSON.stringify({uris:uris.slice(i,i+100)})});
+   const rec={id:pl.id,uri:pl.uri,url:pl.external_urls&&pl.external_urls.spotify,name,prog:p.id,day:d.id,date:Date.now(),n:uris.length,mins:Math.round(tot/60e3)};
+   S.spotify.lists=[rec,...(S.spotify.lists||[]).filter(x=>x.id!==rec.id)].slice(0,20);S.spotify.recent=uris.concat(S.spotify.recent||[]).slice(0,300);save();
+   U.spRes=rec;U.spBusy=null;if(rec.mins<U.spMins-3)U.spMsg=`Only ${rec.mins} min of your Liked Songs matched${capped?" so far. Run it again to dig further through your library":""}. Add a genre or pick Anything to fill it.`;spRefresh();toast("Playlist saved to Spotify");
+  }catch(e){U.spBusy=null;U.spMsg=e.status===401?"Spotify sign-in expired. Reconnect in Settings.":e.status===403?"Spotify refused the request. Your Spotify app is in Development mode, so the account needs Premium and must be listed under User Management in the Spotify developer dashboard. If you connected before today, reconnect so the app can read your Liked Songs.":e.status===429?"Spotify is rate-limiting. Try again in a minute.":"Couldn't make the playlist. Check your connection and try again.";spRefresh();}}
+async function spPlay(uri){try{await spApi("/me/player/play",{method:"PUT",body:JSON.stringify({context_uri:uri})});toast("Playing");setTimeout(spPoll,800);}catch(e){toast(e.status===404?"Open Spotify on your phone first, then tap Play":e.status===403?"Playback control needs Spotify Premium":"Couldn't start playback");}}
+(function spInit(){try{const q=new URLSearchParams(location.search);const code=q.get("code");if(code&&S.spotify.clientId){spTokenReq({client_id:S.spotify.clientId,grant_type:"authorization_code",code,redirect_uri:spRedirect(),code_verifier:localStorage.getItem("dbspplx_sp_ver")||""}).then(d=>{S.spotify.tokens={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+d.expires_in*1000,scope:d.scope||SP_SCOPES};save();toast("Spotify connected");spPoll();}).catch(()=>toast("Spotify connection failed")).finally(()=>history.replaceState({},"",location.pathname));}else if(code)history.replaceState({},"",location.pathname);}catch(e){}
   setInterval(spPoll,6000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)spPoll();});spPoll();})();
 
 /* ================= OLD APP MIGRATION ================= */
@@ -4459,6 +4533,14 @@ document.addEventListener("click",ev=>{
    case "spOff":S.spotify.tokens=null;U.track=null;save();render();break;
    case "spToggle":spCtl("toggle");break;
    case "spNext":spCtl("next");break;
+   case "spOpen":spOpen(d.d);break;
+   case "spVibe":{let v=(S.spotify.vibes||SP_DEF).filter(k=>SP_VIBES.some(g=>g[0]===k));if(d.k==="any")v=["any"];else{v=v.filter(k=>k!=="any");const i=v.indexOf(d.k);if(i<0)v.push(d.k);else v.splice(i,1);if(!v.length)v=["any"];}S.spotify.vibes=v;save();spRefresh();break;}
+   case "spReload":U.spForce=!U.spForce;spRefresh();break;
+   case "spLen":U.spMins=Math.max(10,Math.min(180,(U.spMins||45)+ +d.v));spRefresh();break;
+   case "spMake":spMake();break;
+   case "spPlay":spPlay(d.u);break;
+   case "spReauth":{const id=(S.spotify.clientId||"").trim();if(!id){toast("Add your Client ID in Settings");break;}if(!window.isSecureContext){toast("Spotify needs https");break;}spAuth(id).catch(()=>toast("Couldn't start Spotify login"));break;}
+   case "spGoSettings":closeModal();U.view="settings";window.scrollTo(0,0);render();break;
    case "copyBackup":{const txt=JSON.stringify(S);(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{markBackup();toast("Backup copied");}).catch(()=>openModal(`<h2>Backup</h2><div class="small muted" style="margin:6px 0 10px">Select all and copy.</div><textarea class="f" style="min-height:200px" readonly>${esc(txt)}</textarea><button class="btn block" style="margin-top:12px" data-a="modalClose">Close</button>`));break;}
    case "dlBackup":try{const blob=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});const u=URL.createObjectURL(blob);const x=document.createElement("a");x.href=u;x.download=`dbs-health-fitness-backup-${todayKey()}.json`;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);markBackup();render();toast("Backup saved");}catch(e){toast("Download not available here — use Copy");}break;
    case "importOpen":openModal(`<h2>Restore backup</h2><form data-form="import" class="stack" style="margin-top:14px"><textarea class="f" name="json" style="min-height:180px" placeholder="Paste backup text here"></textarea><div class="row" style="gap:10px"><button type="button" class="btn ghost" style="flex:1" data-a="modalClose">Cancel</button><button class="btn" style="flex:2">Restore</button></div></form>`);break;
