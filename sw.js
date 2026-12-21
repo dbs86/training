@@ -1,26 +1,32 @@
-/* DBS HEALTH & FITNESS service worker: opens instantly and works offline.
-   The app page is fetched fresh when online so updates arrive; cached copy is the fallback. */
-const CACHE = 'dbs-hf-v1';
-const CORE = ['./', './index.html', './manifest.json', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png'];
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
-});
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim()));
-});
-self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-  const isPage = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/');
-  if (isPage) {
-    e.respondWith(fetch(req).then(res => { const c = res.clone(); caches.open(CACHE).then(x => x.put(req, c)); return res; })
-      .catch(() => caches.match(req, {ignoreSearch: true}).then(r => r || caches.match('./index.html'))));
-    return;
-  }
-  e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
-    if (res.ok) { const c = res.clone(); caches.open(CACHE).then(x => x.put(req, c)); }
-    return res;
-  })));
+const prefix="dbs-cobalt-"+self.registration.scope;
+const cacheName=prefix+"vigr21public";
+const shell=["./index.html", "./zxing.min.js", "./uk-foods.json", "./food-data.txt", "./axes.webp", "./fjell.webp", "./icon-192.png", "./icon-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./inter.woff2", "./manifest.json", "./raven.webp", "./ring.png", "./vigr-stave.woff2", "./ship.webp", "./clan0.webp", "./clan1.webp", "./clan2.webp", "./clan3.webp", "./muspelheim.webp", "./asgard.webp", "./niflheim.webp"];
+const urls=shell.map(x=>new URL(x,self.registration.scope).href);
+self.addEventListener("install",event=>event.waitUntil((async()=>{
+ const cache=await caches.open(cacheName);
+ await cache.addAll(urls.map(url=>new Request(url,{cache:"reload"})));
+ await self.skipWaiting();
+})()));
+self.addEventListener("activate",event=>event.waitUntil((async()=>{
+ for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==cacheName)await caches.delete(key);
+ await self.clients.claim();
+})()));
+self.addEventListener("fetch",event=>{
+ const req=event.request;
+ if(req.method!=="GET")return;
+ const address=new URL(req.url);
+ address.search="";address.hash="";
+ const page=req.mode==="navigate"&&(address.href===self.registration.scope||address.href===urls[0]);
+ if(!page&&!urls.includes(address.href))return;
+ event.respondWith((async()=>{
+ const cache=await caches.open(cacheName);
+ const saved=await cache.match(page?urls[0]:address.href);
+ if(saved)return saved;
+ try{
+ const live=await fetch(req,{cache:"no-cache"});
+ if(!live.ok&&saved)return saved;
+ if(live.ok&&!live.redirected&&!new URL(req.url).search)await cache.put(page?urls[0]:address.href,live.clone()).catch(()=>{});
+ return live;
+ }catch(error){if(saved)return saved;throw error}
+ })());
 });
