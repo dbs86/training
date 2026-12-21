@@ -1,4 +1,6 @@
-# VIGR 1.7.0 · GitHub
+# VIGR 2.0.0 · GitHub
+
+Version 2 adds Bifröst updates, Quick set and session recovery, Viking Physique, Odin’s Command, Ragnarök challenges with three optional portraits, backup verification and a skippable daily opening. Wake lock and opening audio depend on browser permissions. Verify full exports in the Vault before changing phones.
 
 This release includes 32 generated warrior portraits across four realms and eight Warrior Evolution portraits. Keep source photos, logs and backups out of the repository.
 
@@ -24,7 +26,7 @@ Tap Up next in Battle Mode to jump to your next unlogged set. Test the War Horn 
 
 Saga contains Warrior Evolution, Valhalla, The Chronicle, The Blacksmith and the timeline. Start a workout and select Battle mode to enlarge the set controls. Turn on War Horn in Settings for rest alerts. Your level starts at 1, increases for each completed workout with logged sets and each active week and stops at 100. Rank thresholds are 1, 10, 25, 50, 75 and 100.
 
-Extract the contents into the web root on HTTPS. Keep all files together, including the icons directory. Back up current data from Settings before updating. Retain the previous address to keep local logs on the same device. Reload online to cache the new version and check for VIGR 1.7.0 in Settings.
+Extract the contents into the web root on HTTPS. Keep all files together, including the icons directory. Back up current data from Settings before updating. Retain the previous address to keep local logs on the same device. Reload online to cache the new version and check for VIGR 2.0.0 in Settings.
 
 In Add food, choose My foods and filter by Food, Drinks or Beer & cider. Choose a serving size or enter your own quantity. Where a brewer supplies only calories, missing macros are excluded from totals.
 
