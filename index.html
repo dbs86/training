@@ -308,7 +308,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .tk-sess .ticker{bottom:calc(74px + env(safe-area-inset-bottom))}
 .rchips{display:flex;flex-wrap:wrap;gap:7px}.rchip{padding:8px 13px;border-radius:99px;background:var(--surface2);font-weight:600;font-size:13.5px;color:var(--muted)}.rchip.on{background:var(--accent);color:var(--accent-ink,#fff)}
 .sumdel{display:block;margin:14px auto 0;font-size:13.5px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:10px}.sumdel.on{color:#fff;background:#c0392b}
-</style>
+.vrportrait:is([style*="pull.webp"],[style*="rest.webp"],[style*="push.webp"]){background-position:75% top}</style>
 <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 html[data-style=dbs][data-theme=dark]{color-scheme:dark;--bg:var(--r080b11,#080b11);--surface:var(--r121721,#121721);--surface2:var(--r1e2635,#1e2635);--text:var(--rf5f8ff,#f5f8ff);--line:var(--r273040,#273040);--muted:var(--ra1aec2,#a1aec2);--accent:var(--r2869ef,#2869ef);--accent-soft:var(--r152e59,#152e59);--accent-text:var(--r79acff,#79acff);--sage:#55e2b1;--sage-soft:var(--r103b36,#103b36)}
 html[data-style=dbs] body{background:radial-gradient(ellipse 95% 340px at 75% -100px,var(--accent-soft),transparent 100%) no-repeat}
@@ -5226,7 +5226,7 @@ document.addEventListener("touchstart",e=>{if(U.view!=="session"||U.mode!=="coac
 document.addEventListener("touchend",e=>{if(!sw0)return;const t=e.changedTouches[0];const dx=t.clientX-sw0.x,dy=t.clientY-sw0.y;sw0=null;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.4)return;
   const n=sessionFor(P(),U.day,W()).length;if(dx<0&&U.step<n-1){U.step++;vib(10);render();}else if(dx>0&&U.step>0){U.step--;vib(10);render();}});
 
-const PRIVATE_ART=false;
+const PRIVATE_ART=true;
 function VP(){return S.vigr ||= {}}
 function vNames(){return {pplx1:"The Berserker",tactical:"The Raider",seal:"The Drengr",arnold:"The Titan",cena:"The Warlord",sculpt:"The Valkyrie"}}
 function vCode(p){return baseProg(p.id).name.replace(/^DBS /,"")}
@@ -5603,9 +5603,9 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card"><h3>VIGR · 1.6.0</h3>${[["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card"><h3>VIGR · 1.6.1</h3>${[["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 async function vUpdates(manual=false){
- try{const r=await fetch("./version.json",{cache:"no-store"});if(!r.ok)throw Error();const v=await r.json();if(v.build>21){await navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{});if(manual)vPanel("Update available",U.view==="session"||S.active?"Finish your workout before updating.":vBtn("Reload","Reload VIGR"));else if(!U.yoga&&U.view!=="session")toast("Update available · Open Settings")}else if(manual)toast("VIGR is up to date")}catch(e){if(manual)toast("Couldn’t check for updates")}
+ try{const r=await fetch("./version.json",{cache:"no-store"});if(!r.ok)throw Error();const v=await r.json();if(v.build>22){await navigator.serviceWorker?.getRegistration().then(r=>r?.update()).catch(()=>{});if(manual)vPanel("Update available",U.view==="session"||S.active?"Finish your workout before updating.":vBtn("Reload","Reload VIGR"));else if(!U.yoga&&U.view!=="session")toast("Update available · Open Settings")}else if(manual)toast("VIGR is up to date")}catch(e){if(manual)toast("Couldn’t check for updates")}
 }
 window.addEventListener("online",()=>vUpdates());setTimeout(()=>vUpdates(),4000);
 function vStore(mode,fn){return new Promise((res,rej)=>{const q=indexedDB.open("vigr_points",1);q.onupgradeneeded=()=>q.result.createObjectStore("days");q.onerror=()=>rej(q.error);q.onsuccess=()=>{const db=q.result,t=db.transaction("days",mode),result=fn(t.objectStore("days"));t.oncomplete=()=>{db.close();res(result?.result)};t.onabort=()=>{db.close();rej(t.error)}}})}
@@ -5951,7 +5951,7 @@ function vault14(){
 }
 async function offline14(){
  let text="Offline copy unavailable. Reload online to retry.";
- try{const reg=await navigator.serviceWorker.getRegistration(),names=await caches.keys(),name=names.find(n=>n==="dbs-cobalt-"+reg.scope+"vigr21"+(PRIVATE_ART?"private":"public"));if(name){const c=await caches.open(name);if((await c.match(new URL("index.html",reg.scope).href))?.headers.get("content-type")?.includes("text/html"))text="Offline app saved · online food searches still need a connection."}}catch{}
+ try{const reg=await navigator.serviceWorker.getRegistration(),names=await caches.keys(),name=names.find(n=>n==="dbs-cobalt-"+reg.scope+"vigr22"+(PRIVATE_ART?"private":"public"));if(name){const c=await caches.open(name);if((await c.match(new URL("index.html",reg.scope).href))?.headers.get("content-type")?.includes("text/html"))text="Offline app saved · online food searches still need a connection."}}catch{}
  if($("#cache14"))$("#cache14").textContent=text
 }
 async function restore14(txt){

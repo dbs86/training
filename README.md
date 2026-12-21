@@ -1,6 +1,6 @@
-# VIGR 1.6.0 · GitHub
+# VIGR 1.6.1 · GitHub
 
-This GitHub Pages build uses neutral longship artwork. Keep personal artwork, logs and backups out of the repository.
+This release includes 32 generated warrior portraits across four realms and eight Warrior Evolution portraits. Keep source photos, logs and backups out of the repository.
 
 Open Settings and select The Nine Realms. Midgard is the default. Choose Muspelheim, Asgard or Niflheim to change the artwork, colours and weather. Your choice is saved locally.
 
@@ -24,7 +24,7 @@ Tap Up next in Battle Mode to jump to your next unlogged set. Test the War Horn 
 
 Saga contains Warrior Evolution, Valhalla, The Chronicle, The Blacksmith and the timeline. Start a workout and select Battle mode to enlarge the set controls. Turn on War Horn in Settings for rest alerts. Your level starts at 1, increases for each completed workout with logged sets and each active week and stops at 100. Rank thresholds are 1, 10, 25, 50, 75 and 100.
 
-Extract the contents into the web root on HTTPS. Keep all files together, including the icons directory. Back up current data from Settings before updating. Retain the previous address to keep local logs on the same device. Reload online to cache the new version and check for VIGR 1.6.0 in Settings.
+Extract the contents into the web root on HTTPS. Keep all files together, including the icons directory. Back up current data from Settings before updating. Retain the previous address to keep local logs on the same device. Reload online to cache the new version and check for VIGR 1.6.1 in Settings.
 
 In Add food, choose My foods and filter by Food, Drinks or Beer & cider. Choose a serving size or enter your own quantity. Where a brewer supplies only calories, missing macros are excluded from totals.
 
