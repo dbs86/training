@@ -14,6 +14,7 @@
 
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
 <link rel="preload" href="./inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="axes.webp" fetchpriority="high">
 <title>VIGR</title>
 
 
@@ -796,13 +797,10 @@ for (const eventName of ["gesturestart","gesturechange"]) {
 </style><style>#dawn20{display:flex;align-items:center;justify-content:center;flex-direction:column;position:fixed;inset:0;width:100%;height:100%;isolation:isolate;overflow:hidden;z-index:999999;background:radial-gradient(ellipse at 50% 42%,var(--surface2),#020509 71%);animation:fade20 .28s 1.53s both}
 #dawn20 b{font:42px Stave,Inter;letter-spacing:.23em;padding-left:.23em;margin-top:24px;animation:title20 .45s .7s both}
 #dawn20 small{position:absolute;bottom:10%;color:var(--muted)}
-.metal20{position:relative;width:min(60vw,270px);aspect-ratio:1.66;filter:var(--metal,none)}
-.metal20 i{position:absolute;inset:0;background:url(axes.webp) center/100% 100% no-repeat;clip-path:inset(0 50% 0 0);transform-origin:50% 97%;animation:forge20 .74s cubic-bezier(.6,.02,.88,.58) both}
-.metal20 i+i{--side:1}
+.metal20{position:relative;width:min(60vw,270px);aspect-ratio:860/519}
+.metal20 img{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 97%;animation:forge20 .74s cubic-bezier(.6,.02,.88,.58) both}
+.metal20 img+img{--side:1}
 .metal20:after{content:"";position:absolute;inset:60% 25% -25%;background:radial-gradient(ellipse,var(--accent-text),transparent 64%);animation:flare20 .55s .69s both}
-.snow20,.snow20:before{content:"";position:absolute;inset:-200px;background:radial-gradient(circle at 25px 21px,#edf9ff99 1px,transparent 2px) 0 0/116px 111px,radial-gradient(circle at 12px 52px,#cee9ff66 1px,transparent 2px) 0 0/76px 95px;animation:drift20 2s linear both;z-index:-1}
-.snow20:before{animation-duration:3.4s;filter:blur(1px);opacity:.8}
-@keyframes drift20{to{transform:translate(-72px,170px)}}
 @keyframes fade20{to{opacity:0}}
 @keyframes title20{from{opacity:0;transform:translateY(10px)}}
 @keyframes forge20{from{transform:translate(calc(var(--side,-1)*96%),-16%) rotate(calc(var(--side,-1)*36deg));opacity:0}55%{opacity:1}to{transform:none}}
@@ -825,9 +823,9 @@ html[data-realm=muspelheim]{--metal:sepia(.8) saturate(2.1) hue-rotate(314deg) b
 html[data-realm=niflheim]{--metal:saturate(.32) brightness(1.24)}
 html[data-realm]:not([data-realm=midgard]) #app .axesBar img{filter:var(--metal)}
 
-#app .axesBar img,.metal20 i{mix-blend-mode:normal;--axe20:6% 0,11% 5%,17% 7%,22% 6%,28% 0,31% 0,50% 76%,69% 0,72% 0,78% 6%,83% 7%,89% 5%,94% 0,97% 10%,98% 23%,96% 35%,91% 47%,82% 58%,82% 38%,80% 28%,77% 22%,74% 20%,57% 79%,50% 99%,43% 79%,26% 20%,23% 22%,20% 28%,18% 38%,18% 58%,9% 47%,4% 35%,2% 23%,3% 10%;clip-path:polygon(var(--axe20));filter:brightness(1.55) drop-shadow(0 1px 4px #000)}
-.metal20 i{mask-image:linear-gradient(90deg,black 50%,transparent 50%)}
-.metal20 i+i{mask-image:linear-gradient(90deg,transparent 50%,black 50%)}
+#app .axesBar img,.metal20 img{mix-blend-mode:normal;--axe20:6% 0,11% 5%,17% 7%,22% 6%,28% 0,31% 0,50% 76%,69% 0,72% 0,78% 6%,83% 7%,89% 5%,94% 0,97% 10%,98% 23%,96% 35%,91% 47%,82% 58%,82% 38%,80% 28%,77% 22%,74% 20%,57% 79%,50% 99%,43% 79%,26% 20%,23% 22%,20% 28%,18% 38%,18% 58%,9% 47%,4% 35%,2% 23%,3% 10%;clip-path:polygon(var(--axe20));filter:brightness(1.55) drop-shadow(0 1px 4px #000)}
+.metal20 img{mask-image:linear-gradient(90deg,black 50%,transparent 50%)}
+.metal20 img+img{mask-image:linear-gradient(90deg,transparent 50%,black 50%)}
 .today .notice.slim:has([data-a=vrExport]){max-width:56%;padding:3px 5px;gap:4px;font-size:12px}
 .today .notice.slim:has([data-a=vrExport]) .ni,.today .notice.slim:has([data-a=vrExport]) .muted{display:none}
 .today .notice.slim [data-a=vrExport]{padding-inline:7px}
@@ -5697,7 +5695,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card"><h3>VIGR · 2.0.0</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card"><h3>VIGR · 2.0.1</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -5801,16 +5799,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Great Hall",i)}</div>`:""}).join("");
  panel17("Ragnarök",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Warrior gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=25;
+const build20=26;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 2.0.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 2.0.1</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
- ${box17("2.0 · The Great Hall","<p>New forged axes and a daily opening sequence. Log sets one-handed, resume rests, track physique goals, check daily objectives in the Raven and earn three portraits in Ragnarök.</p><p>New backup checks and weekly reminders. Keep the app open during an update. Active sessions can be resumed.</p>")}
+ ${box17("2.0 · The Great Hall","<p>The daily opening now shows the dark steel axes without snowfall. Log sets one-handed, resume rests, track physique goals, check daily objectives in the Raven and earn three portraits in Ragnarök.</p><p>New backup checks and weekly reminders. Keep the app open during an update. Active sessions can be resumed.</p>")}
  ${box17("1.7 · Mjölnir","<p>Five-day programme, Valhalla, Mímir, the Armoury, Raid mode, Huginn, Banquet and live workout cues.</p>")}
  ${box17("1.6 · The Nine Realms","<p>Four themes with personalised artwork, weather effects and improved mobile controls.</p>")}`)
 }
@@ -5823,7 +5821,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("VIGR 2.0.0 is current")
+ }else if(manual)toast("VIGR 2.0.1 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
@@ -5907,7 +5905,7 @@ async function intro20(preview=false){
  try{if(localStorage.getItem(k)===day)return;localStorage.setItem(k,day)}catch{return}
  }
  const node=document.createElement("button");node.id="dawn20";node.setAttribute("aria-label","Skip opening");
- node.innerHTML=`<span class="snow20"></span><span class="metal20"><i></i><i></i></span><b>VIGR</b><small>Tap to skip</small>`;
+ node.innerHTML=`<span class="metal20"><img src="axes.webp" alt=""><img src="axes.webp" alt=""></span><b>VIGR</b><small>Tap to skip</small>`;
  document.body.append(node);
  const remove=()=>node.remove();node.onclick=remove;setTimeout(remove,1870);
  if(VP().introSound20===false)return;
@@ -6262,7 +6260,7 @@ function vault14(){
 }
 async function offline14(){
  let text="Offline copy unavailable. Reload online to retry.";
- try{const reg=await navigator.serviceWorker.getRegistration(),names=await caches.keys(),name=names.find(n=>n==="dbs-cobalt-"+reg.scope+"vigr25"+(PRIVATE_ART?"private":"public"));if(name){const c=await caches.open(name);if((await c.match(new URL("index.html",reg.scope).href))?.headers.get("content-type")?.includes("text/html"))text="Offline app saved · online food searches still need a connection."}}catch{}
+ try{const reg=await navigator.serviceWorker.getRegistration(),names=await caches.keys(),name=names.find(n=>n==="dbs-cobalt-"+reg.scope+"vigr26"+(PRIVATE_ART?"private":"public"));if(name){const c=await caches.open(name);if((await c.match(new URL("index.html",reg.scope).href))?.headers.get("content-type")?.includes("text/html"))text="Offline app saved · online food searches still need a connection."}}catch{}
  if($("#cache14"))$("#cache14").textContent=text
 }
 async function restore14(txt){
