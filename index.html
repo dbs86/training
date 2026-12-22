@@ -836,6 +836,40 @@ html[data-realm]:not([data-realm=midgard]) #app .axesBar img{filter:var(--metal)
 .today .notice.slim [data-a=vrExport]{padding-inline:7px}
 .today .notice.slim [data-a=backupSnooze]{width:26px}
 .today .vrportrait[style*="reward-"]{background-position:15% top}
+</style><style>#hug21{display:grid;gap:13px;min-width:0;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+#hug21>*{min-width:0}
+#hug21 .hHead,#hug21 .hUndo,.hTools,.hChips,.hAsk{display:flex;gap:8px;align-items:center}
+#hug21 .hHead img{width:49px;height:49px;object-fit:contain}
+#hug21 .hHead>div,#hug21 .hHead h2,.hUndo span{flex:1}
+#hug21 h2,#hug21 p{margin:0}
+#hug21 .hHead span,#hug21 small{font-size:12px;color:var(--muted)}
+#hug21 .btn{height:auto;min-height:43px;padding:10px 12px;white-space:normal;line-height:1.25}
+#hug21 .hTools{border-bottom:1px solid var(--line);padding-bottom:7px;gap:3px}
+#hug21 .hTools button{background:none;color:var(--accent-text);font-size:13px;flex:auto;border:0;padding:6px}
+.hAnswer,.hUser{white-space:pre-line;border-radius:15px;padding:14px 16px;background:var(--surface2)}
+.hAnswer{border-bottom-left-radius:3px}
+.hUser{justify-self:end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:3px;max-width:92%}
+.hChips{flex-wrap:wrap}
+#hug21 .hChips button{border:1px solid var(--line);border-radius:20px;background:transparent;font-weight:500}
+.hAsk{background:var(--surface2);border-radius:18px;padding:5px;gap:0}
+#hug21 .hAsk input{flex:1;min-width:0;border:0;background:none;font-size:16px;padding-inline:9px}
+#hug21 .hAsk button{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;padding:0;font-size:23px}
+#hug21 .hMic{background:transparent;color:var(--accent-text)}
+#hug21 .hMic.on{background:#902832;color:white}
+.hUndo{font-size:13px;color:var(--accent-text)}
+#hug21 .hUndo button{min-height:40px}
+#hug21 label .f{display:block;width:100%;margin-top:6px}
+.bar17 .ask21{padding-inline:7px;min-height:40px;color:var(--accent-text)}
+.bar17:has(.ask21){flex-wrap:wrap;gap:5px}
+@media(max-width:370px){.bar17:has(.ask21) span{font-size:11px}.bar17:has(.ask21) button{font-size:12px;padding-inline:6px}}
+#hug21 .hHead img{mask-image:radial-gradient(ellipse,#000 54%,transparent 74%)}
+#hug21 .hHead .del{min-width:44px;min-height:44px}
+#hug21 .hHead{flex-wrap:wrap}
+#hug21 #hQuestion{font-size:16px;min-height:80px}
+.sheet:has(#hug21){max-height:calc(100dvh - 12px - env(safe-area-inset-top));overscroll-behavior:contain}
+#hug21 .hHead{position:sticky;top:-20px;z-index:1;background:var(--bg);box-shadow:0 0 0 7px var(--bg)}
+#hug21 .hAsk{position:sticky;bottom:0;box-shadow:0 0 0 5px var(--bg)}
+@media(max-height:680px){#hug21{gap:9px;font-size:14px}#hug21 .hTools{padding-bottom:2px}#hug21 .hAnswer,#hug21 .hUser{padding:10px 12px}#hug21 .hHead img{width:40px;height:40px}#hug21 .hHead h2{font-size:20px}}
 </style></head>
 <body>
 <div id="app"></div>
@@ -1672,7 +1706,7 @@ function vToday(){
     :showCi?`<div class="notice slim tap" data-a="openCheckin"><span class="ni">${ic("cal",15)}</span><span class="ell" style="flex:1"><b>War Council</b> <span class="muted">· ${esc(ci.tips[0].t)}</span></span><button class="del" data-a="ciDismiss" aria-label="Dismiss">×</button></div>`:backupDue()?backupNotice():"";
   return `<div class="today">
   <header class="vrhead crest141"><div class="axesBar">
-<button type="button" data-a="vrRaven" aria-label="The Raven · Daily briefing" title="Daily briefing">
+<button type="button" data-a="vrRaven" aria-label="Huginn assistant and daily briefing" title="Ask Huginn">
 <svg viewBox="0 0 40 40" aria-hidden="true">
 <defs><linearGradient id="silver202" x2=".28" y2="1"><stop stop-color="#f1f7fc"/><stop offset=".46" stop-color="#b7cede"/><stop offset=".75" stop-color="#799bb6"/><stop offset="1" stop-color="#c8dce9"/></linearGradient></defs>
 <path fill="url(#silver202)" d="M2 35Q6 29 7 18Q8 8 17 6Q25 4 30 11Q38 13 39 21L29 18L24 19L27 25L23 23L23 30L19 27L16 35L13 31L6 38L9 30Z"/>
@@ -4923,7 +4957,7 @@ function renderOverlay(){
   $("#overlay").innerHTML=h;
 }
 function openModal(html,evolution=false){U.modal={html,evolution:evolution===true};renderOverlay();}
-function closeModal(){release15();try{stopScan();}catch(e){}U.modal=null;U.portion=null;renderOverlay();}
+function closeModal(){hug21.stop();release15();try{stopScan();}catch(e){}U.modal=null;U.portion=null;renderOverlay();}
 function confirmBox(msg,yes,act,extra=""){openModal(`<h2>${msg}</h2>${extra}<div class="row" style="gap:10px;margin-top:18px"><button class="btn ghost" style="flex:1" data-a="modalClose">Cancel</button><button class="btn" style="flex:1" data-a="${act}">${yes}</button></div>`);}
 function toast(msg){document.querySelectorAll(".toast").forEach(x=>x.remove());const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
 
@@ -5272,7 +5306,7 @@ document.addEventListener("click",ev=>{
    case "oldImport":{const r=importOld(readOldLS());toast(`Imported ${r.logs} exercise logs, ${r.comps} sessions, ${r.body} weigh-ins`);render();break;}
    case "oldDismiss":S.oldDismissed=true;save();render();break;
    case "resetAll":confirmBox("Erase all data on this device?","Erase","resetYes");break;
-   case "resetYes":S=upgrade(null);save();clearTimeout(vQueue.timer);vStore("readwrite",s=>s.clear()).catch(()=>toast("Could not clear restore points"));db().then(d=>d.transaction("p","readwrite").objectStore("p").clear()).catch(()=>toast("Could not clear photos"));U.photos=null;closeModal();U.view="today";render();break;
+   case "resetYes":hug21.clear();S=upgrade(null);save();clearTimeout(vQueue.timer);vStore("readwrite",s=>s.clear()).catch(()=>toast("Could not clear restore points"));db().then(d=>d.transaction("p","readwrite").objectStore("p").clear()).catch(()=>toast("Could not clear photos"));U.photos=null;closeModal();U.view="today";render();break;
    case "modalClose":closeModal();break;
    case "modalBg":if(ev.target===el)closeModal();break;
   }
@@ -5597,7 +5631,7 @@ function vRaven(){
  const heading=off?off==="rest"?"Rest day":"Recovery day":day?day.name:"Week complete";
  const brief=off?"Your calendar has a "+off+" day scheduled. The next workout can wait.":!day?"All scheduled sessions are complete. Review your week in Odin’s Eye.":current?"Your session is in progress. Resume where you left off.":why;
  vPanel("The Raven",`<div class="ravenBrief"><div class="tiny">${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"})}</div><h2>Good ${hr<12?"morning":hr<18?"afternoon":"evening"}${name?", "+esc(name):""}</h2><div class="small">This week · ${a.week.length} workout${a.week.length===1?"":"s"} · ${sets} sets</div></div>
- ${command20()}<div class="card ravenDay"><div class="tiny">${current?"In progress":off?"Scheduled":day?"Up next":"This week"}</div><h2>${esc(heading)}</h2><p>${brief}</p>
+ ${vBtn("Raven","Ask Huginn")}${command20()}<div class="card ravenDay"><div class="tiny">${current?"In progress":off?"Scheduled":day?"Up next":"This week"}</div><h2>${esc(heading)}</h2><p>${brief}</p>
  ${change?`<div class="liftTip"><b>${esc(change.name)} · ${change.wt>0?change.wt+" kg":"Set your weight"}</b><div class="small muted">${change.existing?"Saved session · Review your working weight in Coach.":esc(change.sg?.why||"")}</div></div>`:rows.length?"<p class='small muted'>Log your working weights and reps to start tracking progression.</p>":""}
  ${day?vBtn("RavenStart",current?"Resume workout":"Start workout"):vBtn("Eye","See this week")}</div>
  <button data-a="vrOdin" class="card row odinCard">${vWheel(a.rd)}<div><div class="tiny">Odin’s Intelligence</div><b>${title}</b><div class="small muted">${ravenTrend(a)}</div></div>›</button>
@@ -5718,7 +5752,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card"><h3>VIGR · 2.0.2</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card"><h3>VIGR · 2.1.0</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -5822,15 +5856,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Great Hall",i)}</div>`:""}).join("");
  panel17("Ragnarök",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Warrior gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=27;
+const build20=28;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 2.0.2</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 2.1.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("2.1 · Huginn","Tap the raven for commands or your daily briefing. Review entries before saving. Tap Huginn during training to log a set. AI chat requires a private server.")}
  ${box17("2.0 · The Great Hall","<p>Updated Great Hall controls. Fixed workout history across cycles, quick set entries after app switching and shortcuts to today’s diary and check-in. Log sets one-handed, resume rests, track physique goals, check daily objectives in the Raven and earn three portraits in Ragnarök.</p><p>New backup checks and weekly reminders. Keep the app open during an update. Active sessions can be resumed.</p>")}
  ${box17("1.7 · Mjölnir","<p>Five-day programme, Valhalla, Mímir, the Armoury, Raid mode, Huginn, Banquet and live workout cues.</p>")}
  ${box17("1.6 · The Nine Realms","<p>Four themes with personalised artwork, weather effects and improved mobile controls.</p>")}`)
@@ -5844,7 +5879,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("VIGR 2.0.2 is current")
+ }else if(manual)toast("VIGR 2.1.0 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
@@ -6283,7 +6318,7 @@ function vault14(){
 }
 async function offline14(){
  let text="Offline copy unavailable. Reload online to retry.";
- try{const reg=await navigator.serviceWorker.getRegistration(),names=await caches.keys(),name=names.find(n=>n==="dbs-cobalt-"+reg.scope+"vigr27"+(PRIVATE_ART?"private":"public"));if(name){const c=await caches.open(name);if((await c.match(new URL("index.html",reg.scope).href))?.headers.get("content-type")?.includes("text/html"))text="Offline app saved · online food searches still need a connection."}}catch{}
+ try{const reg=await navigator.serviceWorker.getRegistration(),names=await caches.keys(),name=names.find(n=>n==="dbs-cobalt-"+reg.scope+"vigr28"+(PRIVATE_ART?"private":"public"));if(name){const c=await caches.open(name);if((await c.match(new URL("index.html",reg.scope).href))?.headers.get("content-type")?.includes("text/html"))text="Offline app saved · online food searches still need a connection."}}catch{}
  if($("#cache14"))$("#cache14").textContent=text
 }
 async function restore14(txt){
@@ -6297,7 +6332,7 @@ async function restore14(txt){
  await vStore("readwrite",s=>s.put(JSON.parse(before),"Before restore"));
  clearTimeout(vQueue.timer);
  try{
- if(!handleJSON("backup",txt))return;
+ if(!handleJSON("backup",txt))return;hug21.clear();
  U.view="today";U.rest=null;U.photos=null;U.foodDate=null;U.yoga=null;closeModal();render();
  const stored=localStorage.getItem(KEY);if(!stored||JSON.parse(stored).prog!==S.prog)throw Error();
  }catch(err){S=original;U.busy14=false;save();closeModal();render();throw err}
@@ -6641,7 +6676,7 @@ function eta17(p,d,w,gs){
 }
 function bar17(p,d,w,gs){
  const raid=S.active?.raid17;
- return `<div class="bar17">${bt17("raid",raid?"Raid · "+raid+" min":"Raid mode")}<span>Est. finish <b id="eta20">${eta17(p,d.id,w,gs)}</b></span></div>`
+ return `<div class="bar17">${bt17("raid",raid?"Raid · "+raid+" min":"Raid mode")}<button class="btn sm ghost ask21" data-a="vrRaven">Huginn</button><span>Est. finish <b id="eta20">${eta17(p,d.id,w,gs)}</b></span></div>`
 }
 function live17(p,w,day,e,en,pv){
  if(!["kg","bw"].includes(e.u))return "";
@@ -6861,6 +6896,292 @@ async function estimate17(){
  finally{session?.destroy()}
 }
 
+const hug21=(()=>{
+let undo=null,pending=null,voice=null,request=null,cloud=null,last="",follow="",choices=[],chat=[];
+let speech;try{speech=window.SpeechRecognition||window.webkitSpeechRecognition}catch{}
+const btn=(action,label,val="",primary=false)=>`<button type="button" class="btn sm ${primary?"":"ghost"}" data-a="vrH21" data-h="${action}" data-val="${esc(String(val))}">${esc(label)}</button>`;
+const chips=items=>`<div class="hChips">${items.map(v=>btn("example",v,v)).join("")}</div>`;
+const msg=x=>`<div class="hAnswer" role="status">${esc(x)}</div>`;
+const today=()=>todayKey(), yesterday=()=>shiftDay(today(),-1);
+const mealName=id=>MEALS.find(m=>m.id===id)?.name||id;
+const mic=`<svg width="19" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg>`;
+function stop(){
+ if(voice){const v=voice;voice=null;try{v.abort()}catch{}}
+ request?.abort();request=null
+}
+function show(content="",prompt="Ask or log something…",value=""){
+ stop();
+ const home=!content;
+ const examples=active20()?["Log 80kg for 10 reps","What did I bench last week?","I have 30 minutes"]:["Add chicken to dinner","What can I eat tonight?","Start today’s workout","My progress this month"];
+ openModal(`<section id="hug21">
+ <div class="hHead"><img src="raven.webp" alt=""><div><h2>Huginn</h2><span>VIGR · Local commands</span></div><button class="del" data-a="modalClose" aria-label="Close">×</button></div>
+ <div class="hTools">${active20()?btn("start","Commands"):btn("brief","Daily briefing")}${btn("help","Examples")}${btn("cloud","AI chat")}</div>
+ ${!home&&last?`<div class="hUser">${esc(last)}</div>`:""}
+ ${home?msg(active20()?"What would you like to log?":"What can I help you with?")+chips(examples):content}
+ ${undo&&undo.owner===S?`<div class="hUndo"><span>${esc(undo.label)}</span>${btn("undo","Undo")}</div>`:""}
+ <form id="hAsk" class="hAsk"><input class="f" aria-label="Message Huginn" maxlength="350" enterkeyhint="send" placeholder="${esc(prompt)}" value="${esc(value)}" autocomplete="off">
+ ${speech?`<button type="button" data-a="vrH21" data-h="mic" aria-label="Dictate" class="hMic">${mic}</button>`:""}
+ <button class="btn" aria-label="Send">↑</button></form>
+ <small id="hStatus" role="status">${speech?"Voice may use your browser’s speech service. Review the transcript before sending.":"Type or use dictation on your keyboard."}</small>
+ </section>`);
+ const sh=$("#hug21").closest(".sheet");if(sh.scrollHeight>sh.clientHeight&&!home&&$("#hAsk").getBoundingClientRect().bottom>innerHeight)sh.scrollTop=sh.scrollHeight-sh.clientHeight
+}
+function reset(){pending=null;follow="";choices=[];last="";show()}
+function listen(){
+ const f=$("#hAsk input"),status=$("#hStatus"),b=$(".hMic");
+ if(voice){try{voice.stop()}catch{stop();b.classList.remove("on")}return}
+ try{
+ const v=voice=new speech();v.lang="en-GB";v.interimResults=false;v.continuous=false;
+ b.classList.add("on");status.textContent="Listening… Tap the microphone to stop.";
+ v.onresult=e=>{if(voice!==v||!f.isConnected)return;f.value=e.results[0][0].transcript.slice(0,350);status.textContent="Check the wording, then tap ↑."};
+ v.onerror=()=>{if(voice===v)status.textContent="Couldn’t hear you. Check microphone access or type instead."};
+ v.onend=()=>{if(voice===v){voice=null;b.classList.remove("on");if(status.textContent.startsWith("Listening"))status.textContent="Try again or type your message."}};
+ v.start()
+ }catch{stop();b.classList.remove("on");status.textContent="Voice unavailable. Try keyboard dictation."}
+}
+function review(text,fn,label="Confirm"){
+ pending={fn,day:today(),owner:S};follow="";
+ show(msg(text)+`<div class="grid2">${btn("edit","Edit")}${btn("confirm",label,"",true)}</div>`)
+}
+function saved(label,reverse){
+ undo={owner:S,label,reverse};save();closeModal();render();last="";show(msg("Saved. You can undo your latest entry here."))
+}
+function addEntries(items){
+ const rows=items.map(e=>({...e,id:uid(),ts:Date.now(),date:today()})),f=FD();
+ const frozen=JSON.stringify(rows);
+ f.entries.push(...rows);
+ saved(rows.length===1?rows[0].name+" · "+rows[0].amt:rows.length+" foods added",()=>{
+ if(JSON.stringify(rows)!==frozen||!rows.every(e=>f.entries.includes(e)))return false;
+ f.entries=f.entries.filter(e=>!rows.includes(e));return true})
+}
+const numWords={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirty:30};
+const normalize=q=>q.toLowerCase().replace(/(\d),(\d{3})\b/g,"$1$2").replace(/[’']/g,"").replace(/(\d),(\d)/g,"$1.$2").replace(/(\d)\s+point\s+(\d)/g,"$1.$2").replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirty)\b/g,m=>numWords[m]).replace(/\b(\d+) and a half\b/g,(_,x)=>String(+x+.5)).replace(/\s+/g," ").trim().replace(/[.!?]+$/,"");
+function mealOf(q){return /\bdinner|supper|evening meal\b/.test(q)?"dinner":/\b(breakfast|lunch|first meal)\b/.test(q)?"lunch":/\bpre[ -]?workout\b/.test(q)?"pre":/\bpost[ -]?workout\b/.test(q)?"post":/\bsnacks?\b/.test(q)?"snacks":/\bdrinks?\b/.test(q)?"drinks":null}
+function food(q){
+ q=normalize(q);
+ const meal=mealOf(q);
+ let name=q.replace(/\b(?:please|could you|can you|i have|ive|id like|i|just|had|ate|drank|eaten|drunk|add|put|log|record|track|today|tonight|my|some|for|to|with|at|into|of|the|pre[ -]?workout|post[ -]?workout|breakfast|lunch|first meal|supper|dinner|evening meal|snacks?|drinks?)\b/g," ").replace(/\b(?:a|an)\b/g," 1 ").replace(/\s+/g," ").trim();
+ const qty=name.match(/\b(\d+(?:\.\d+)?)\s*(kilograms?|kilos?|kg|grams?|grammes?|g|millilitres?|ml|litres?|l|pints?|servings?|portions?|cans?|bottles?)?\b/);
+ let amount=qty?+qty[1]:null,u=qty?.[2]||"";
+ name=name.replace(qty?.[0]||""," ").replace(/\s+/g," ").trim();
+ if(!name||/\b(and|plus|or)\b/.test(name)||/\d/.test(name)&&!name.includes("0.0"))return show(msg("Try one item at a time, like “Add 200g cooked chicken breast to dinner”."));
+ if((!amount&&amount!==null)||amount>50000)return show(msg("Check the quantity and try again."));
+ if(name==="water"){
+ const ml=Math.round(amount*(/^l/.test(u)?1000:/^pint/.test(u)?568:/^m/.test(u)?1:0));
+ if(!ml||ml>20000){follow="water";return show(msg("How much water? Include ml or litres."), "e.g. 500 ml")}
+ return review("Add "+ml+" ml to today’s water?",()=>{const f=FD(),k=today(),old=f.water[k]||0;f.water[k]=old+ml;saved(ml+" ml water",()=>{if(f.water[k]!==old+ml)return false;f.water[k]=old;return true})})
+ }
+ let matches=[];
+ const byId=id=>COMMON.find(x=>x.id==="cm_"+id);
+ if(/^(?:(?:raw|cooked|grilled|chicken|breasts?|thighs?|skinless)\s*)+$/.test(name)&&name.includes("chicken")){
+ if(!/\b(raw|cooked|grilled)\b/.test(name)||!/\b(breasts?|thighs?)\b/.test(name)||!qty){
+ follow=q;
+ const options=["cooked chicken breast","raw chicken breast","cooked chicken thigh","raw chicken thigh"].filter(x=>(!name.includes("breast")||x.includes("breast"))&&(!name.includes("thigh")||x.includes("thigh"))&&(!name.includes("raw")||x.includes("raw"))&&(!name.includes("cooked")||x.includes("cooked")));
+ choices=options.map(s=>()=>food((amount?amount+" "+u+" ":"")+s+(meal?" for "+mealName(meal):"")));
+ if(!qty&&/\b(raw|cooked|grilled)\b/.test(name)&&/\b(breasts?|thighs?)\b/.test(name))return show(msg("How much "+name+"?"),"e.g. 200 g");
+ return show(msg((qty?"Which cut and preparation?":"Which cut, raw or cooked, and how much?")+" You can reply in one line.")+`<div class="grid2">${options.map((s,i)=>btn("choice",s,i)).join("")}</div>`,"e.g. 200g cooked breast")
+ }
+ matches=[byId(name.includes("thigh")?name.includes("raw")?"xchickenthighrawskinless":"chickenthigh":name.includes("raw")?"xchickenbreastraw":name.includes("grilled")?"xchickenbreastgrilledskin":"chicken")]
+ }else if(name==="guinness"||name==="guinness draught")matches=[byId("stout")];
+ else{
+ const key=normQ(name),words=key.split(" ");
+ const seen=new Set();
+ matches=[...FD().foods.filter(x=>words.every(w=>feastText(x).includes(w))),...commonMatch(key)].filter(x=>{const id=x.name+"|"+(x.brand||"");if(seen.has(id))return false;seen.add(id);return true});
+ if(!matches.length&&key.endsWith("s"))matches=commonMatch(key.slice(0,-1));
+ const exact=matches.filter(x=>normQ(x.name)===key);if(exact.length===1)matches=exact;
+ }
+ matches=matches.filter(Boolean).slice(0,6);
+ if(!matches.length)return show(msg("I couldn’t match that. Try a shorter food name or use Feast to search by barcode.")+btn("start","Try again"));
+ function portion(x){
+ if(!amount){
+ follow=q;choices=[()=>{amount=1;u="serving";portion(x)}];
+ return show(msg("How much "+x.name+"? Include a quantity.")+(x.serving?btn("choice",x.serving.label,0):""),"e.g. 150 g")
+ }
+ const vol=/^(ml|millilitre|l|pint)/.test(u),mass=/^(g|k)/.test(u);
+ if(vol&&!x.ml||mass&&x.ml||!vol&&!mass&&!x.serving?.g||/^(can|bottle)/.test(u)&&!x.serving?.label?.toLowerCase().includes(u.replace(/s$/,"")))return show(msg("Please specify "+(x.ml?"millilitres":"grams")+" for "+x.name+"."));
+ if(name.includes("chicken")&&!u&&amount>10){follow=name+" for "+mealName(meal||defaultMeal());return show(msg("Is that a weight? Include g or kg."))}
+ const g=n1(amount*(/^k|^l/.test(u)?1000:/^pint/.test(u)?568:vol||mass?1:x.serving.g));
+ if(!g||g>50000)return show(msg("Check the portion size."));
+ const id=meal||(x.ml?"drinks":defaultMeal()),abv=x.abv??x.name.match(/(\d+(?:\.\d+)?)\s*%/)?.[1];
+ const nutrients={};for(const k of ["kcal","p","c","f","fib","sug","salt"])nutrients[k]=(+x.per100[k]||0)*g/100;
+ const amt=g+(x.ml?" ml":" g");
+ review(mealName(id)+" · Today\n"+x.name+" · "+amt+"\n≈ "+Math.round(nutrients.kcal)+" kcal · "+n1(nutrients.p)+" g protein\n"+n1(nutrients.c)+" g carbs · "+n1(nutrients.f)+" g fat",()=>{
+ const fd=saveFoodToMine(x);
+ addEntries([{meal:id,name:x.name,foodId:fd.id,qty:g,unit:"g",amt,partial:!!x.missing?.length,alcohol:isBar13(x),abv:abv==null?null:+abv,units:abv==null?null:+abv*g/1000,...nutrients}])
+ },"Add to "+mealName(id))
+ }
+ choices=matches.map(x=>()=>portion(x));
+ if(matches.length===1)return portion(matches[0]);
+ show(msg("Which one did you mean?")+matches.map((x,i)=>btn("choice",x.name+(x.brand?" · "+x.brand:""),i)).join(""))
+}
+function progress(){
+ const k=today(),start=k.slice(0,8)+"01",cs=comps17(start,k),body=S.body.filter(x=>x.date>=start&&x.date<=k&&x.kg>0).sort(byDay13);
+ return "This month · "+cs.length+" workouts\n"+cs.reduce((a,c)=>a+c.sets,0)+" sets · "+Math.round(cs.reduce((a,c)=>a+(+c.volume||0),0)).toLocaleString("en-GB")+" kg lifted\n"+(body.length>1?"Weight "+n1(body[0].kg)+" → "+n1(body.at(-1).kg)+" kg":"Two weigh-ins needed for a trend.")
+}
+function macros(suggest){
+ const T=targets(),used=totals(dayEntries(today())),left=k=>Math.max(0,T[k]-used[k]);
+ const report="Remaining today · "+Math.round(left("kcal"))+" kcal\n"+n1(left("p"))+" g protein · "+n1(left("c"))+" g carbs · "+n1(left("f"))+" g fat";
+ if(!suggest||left("kcal")<60)return report;
+ const meals=[];
+ for(const id of ["chicken","rice","broccoli"]){
+ const x=COMMON.find(f=>f.id==="cm_"+id),k=x.per100;
+ const g=Math.min(id==="rice"?220:id==="broccoli"?100:180,Math.floor(Math.min(left("kcal")/k.kcal,...["p","c","f"].filter(m=>k[m]>0).map(m=>left(m)/k[m]))*10)*10);
+ if(g<30)continue;
+ meals.push(g+" g "+x.name.toLowerCase());
+ for(const m of ["kcal","p","c","f"])used[m]+=k[m]*g/100
+ }
+ return report+(meals.length?"\n\nOne idea within those estimates\n"+meals.join("\n"):"\nNo close match in my meal suggestions. Check Feast for alternatives.")
+}
+function history(q){
+ const lift=/bench/.test(q)?"bench":/deadlift/.test(q)?"deadlift":"squat",week=q.includes("last week"),m=todayKey(weekStart(new Date()));
+ const rows=[];
+ for(const c of comps17(week?shiftDay(m,-7):"1900-01-01",week?shiftDay(m,-1):today()).sort((x,y)=>y.date.localeCompare(x.date))){
+ for(const [n,en] of logs17(c)){const name=en.liftName||n;if(!name.toLowerCase().includes(lift))continue;
+ const sets=doneSets(en).filter(x=>+x.w&&+x.r).map(s=>s.w+" kg × "+s.r);if(sets.length)rows.push(fmtDate(keyOf(c.date))+" · "+name+"\n"+sets.join(", "))}
+ if(!week&&rows.length)break
+ }
+ return rows.slice(0,6).join("\n\n")||"No completed "+lift+" sets with weights and reps found"+(week?" last week.":".")
+}
+function workout(minutes){
+ if(minutes!=null&&![20,30,45].includes(minutes))return show(msg("Raid offers 20, 30 or 45 minute sessions.")+chips(["20 minutes","30 minutes","45 minutes"]));
+ const p=P(),{off,next}=dayPlan(p),inSession=active20(),d=inSession?p.days.find(x=>x.id===U.day):next;
+ if(!inSession&&off)return show(msg("Today is scheduled for "+off+". Open Forge if you want to choose another session."));
+ if(!d)return show(msg("No workout is due. Open Forge to review your week."));
+ const key=p.id+"|"+W()+"|"+d.id;
+ if(S.active&&S.active.key!==key)return show(msg("Another session is in progress. Review it in Forge before switching."));
+ review(p.name+" · "+d.name+(minutes?"\nRaid · "+minutes+" min budget":"")+"\n"+(sessionFor(p,d.id,W()).length)+" groups in the current plan",()=>{
+ closeModal();if(!inSession)openDay(d.id);
+ if(minutes){S.active.raid17=minutes;U.step=0;U.mode="overview";save();render()}
+ },minutes?"Apply Raid":S.active?"Resume":"Start")
+}
+function setLog(w,r,q){
+ if(!active20())return show(msg("Open your workout first, then tap Huginn beside Raid mode to log a set.")+chips(["Start today’s workout"]));
+ const next=battleNext();if(!next)return show(msg("All planned sets are logged."));
+ const e=sessionFor(P(),U.day,W())[next.step].ex[next.ei];
+ if(e.u!=="kg"||!Number.isInteger(r)||r<1||r>1000||!(w>0&&w<2000))return show(msg("Check the exercise, weight and reps. The next set is "+next.name+"."));
+ if(["bench","squat","deadlift","curl","press","row"].some(x=>q.includes(x)&&!next.name.toLowerCase().includes(x)))return show(msg("Your next set is "+next.name+". Open the correct exercise first."));
+ review(next.name+" · Set "+(next.idx+1)+" of "+next.total+"\n"+w+" kg × "+r+" reps",()=>{
+ const now=battleNext();if(!active20()||JSON.stringify(now)!==JSON.stringify(next))return show(msg("The next set has changed. Please try again."));
+ const en=getLog(P().id,W(),U.day,e.n),i=next.idx,prev=en.sets[i]?{...en.sets[i]}:null,prs=U.sessPRs.slice(),key=S.active.key;
+ quick20();$("#q20w").value=w;$("#q20r").value=r;log20();
+ const set=en.sets[i],stamp=JSON.stringify(set);
+ if(!set?.done)return;
+ undo={owner:S,label:next.name+" · "+w+" kg × "+r,reverse:()=>{
+ if(!active20()||S.active.key!==key||JSON.stringify(en.sets[i])!==stamp||U.rest&&(U.rest.n!==e.n||U.rest.i!==i)||Object.values(S.logs[P().id][W()][U.day]).some(entry=>doneSets(entry).some(s=>s.t>set.t)))return false;
+ if(prev)en.sets[i]=prev;else en.sets[i]={};
+ if(U.rest?.n===e.n&&U.rest.i===i)U.rest=null;
+ U.sessPRs=prs;return true}};
+ toast("Set logged · Tap Huginn to undo")
+ },"Log set")
+}
+function ask(raw){
+ const text=raw.trim().slice(0,350);if(!text)return;
+ let q=normalize(text);const prior=follow;follow="";pending=null;last=text;
+ if(/-\s*\d/.test(q))return show(msg("Use a positive amount. Nothing changed."));
+ if(/^(undo|undo that|cancel last entry)$/.test(q))return action("undo");
+ if(/^(cancel|stop|clear|start over)$/.test(q))return reset();
+ if(/^(help|examples)$/.test(q))return action("help");
+ if(/\b(dont|do not|not|tomorrow|next week|remove|delete|instead)\b/.test(q))return show(msg("Nothing changed. Try a single entry for today, or use Undo for the last one."));
+ if(/\b(last week|last time|what|how much)\b/.test(q)&&/bench|squat|deadlift/.test(q))return show(msg(history(q)));
+ if(/progress|this month|how am i doing/.test(q))return show(msg(progress()));
+ if(/macros?|calories|protein left|what (can|should|could) i eat|dinner idea/.test(q)&&!/^(add|log) /.test(q))return show(msg(macros(/eat|meal|dinner|tonight|suggest/.test(q))));
+ if(/repeat|copy|same as/.test(q)&&/yesterday/.test(q)){
+ const id=mealOf(q);if(!id)return show(msg("Which meal?")+chips(["Repeat yesterday’s breakfast","Repeat yesterday’s dinner"]));
+ const rows=dayEntries(yesterday()).filter(e=>e.meal===id);
+ if(!rows.length)return show(msg("No "+mealName(id).toLowerCase()+" entries yesterday."));
+ return review("Yesterday’s "+mealName(id)+" → today\n"+rows.map(x=>x.name+" · "+x.amt).join("\n")+"\n"+Math.round(totals(rows).kcal)+" kcal",()=>addEntries(rows),"Repeat meal")
+ }
+ if(/yesterday|last week|ago\b/.test(q))return show(msg("I log entries for today. For past dates, choose the date in the diary."));
+ const set=q.match(/(\d+(?:\.\d+)?)\s*(?:kg|kilos?|kilograms?)\s*(?:for|x|×|by)\s*(\d+)\s*(?:reps?)?$/);
+ if(set)return setLog(+set[1],+set[2],q);
+ const mins=q.match(/(\d+)\s*(?:minutes?|mins?)\b/);
+ if((mins&&!/sleep|slept|walk|running|cardio|sauna/.test(q))||/\b(start|resume|begin)\b.*\b(session|workout|training)\b/.test(q))return workout(mins?+mins[1]:null);
+ if(/\b(slept|sleep|steps?)\b/.test(q)){
+ const sleep=/sleep|slept/.test(q),match=q.match(/(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)\b/),v=sleep?(match?+match[1]+(mins?+mins[1]/60:0):NaN):Number(q.replace(/(\d),(\d{3})\b/g,"$1$2").match(/\d+(?:\.\d+)?/)?.[0]);
+ if(!(v>0&&v<=(sleep?24:250000))||!sleep&&!Number.isInteger(v))return show(msg("Try “I slept 7 hours” or “Log 8500 steps”."));
+ const k=today(),field=sleep?"sleep":"steps",old=recDay(k)?.[field],auto=recDay(k)?.autoSleep,n=sleep?n1(v):v;
+ return review((sleep?"Sleep · hours":"Steps")+" · Today\n"+(old!=null?old+" → ":"")+n,()=>{
+ const d=RECD().days[k]??={};d[field]=n;if(sleep)delete d.autoSleep;
+ saved(n+(sleep?" hours asleep":" steps"),()=>{if(d[field]!==n)return false;if(old==null)delete d[field];else d[field]=old;if(sleep&&auto)d.autoSleep=true;return true})
+ })
+ }
+ if(/\b(weigh|weighed|weight|weighing)\b/.test(q)){
+ const m=q.match(/(\d+(?:\.\d+)?)\s*(kg|kilos?|kilograms?|lb|lbs|pounds?)\b/);
+ if(!m||!(+m[1]>0&&+m[1]<1500))return show(msg("Include the unit, for example “Log weight 82.5 kg”."));
+ const k=today(),kg=+m[1]*(/^(lb|pound)/.test(m[2])?.45359237:1),old=S.body.find(x=>x.date===k);
+ return review("Weight · Today\n"+(old?old.kg+" → ":"")+n1(kg)+" kg",()=>{
+ const row={...old,id:old?.id||uid(),date:k,kg:+kg.toFixed(2)},stamp=JSON.stringify(row);
+ S.body=S.body.filter(x=>x!==old).concat(row);
+ saved(row.kg+" kg",()=>{if(!S.body.includes(row)||JSON.stringify(row)!==stamp)return false;S.body=S.body.filter(x=>x!==row);if(old)S.body.push(old);return true})
+ })
+ }
+ if(prior&&!/^(add|log|record|i |ive )/.test(q)){
+ if(prior.includes("chicken")&&/^\d+(?:\.\d+)?$/.test(q)){follow=prior;return show(msg("Please include the unit, for example 200 g cooked breast."), "Include g or kg")}
+ if(prior.includes("chicken")&&q.includes("chicken"))q=q.replace(/chicken\s*/g,"");
+ q=prior+" "+q
+ }
+ return food(q)
+}
+function aiPanel(answer="",value=""){
+ stop();last="";follow="";pending=null;
+ if(!cloud)return openModal(`<section id="hug21"><div class="hHead"><h2>AI chat</h2>${btn("start","Back")}</div>
+ <p>Optional private server required. Local commands and your daily briefing work without it.</p>
+ <p>Only connect a server you trust. Chat sends your messages through that server to OpenAI. API usage may cost money. You choose whether to share a summary. AI replies cannot edit your logs.</p>
+ <label>Huginn server URL<input id="hUrl" class="f" type="url" placeholder="https://…workers.dev" autocomplete="off"></label>
+ <label>Server access token<input id="hToken" class="f" type="password" autocomplete="off" placeholder="Never enter an OpenAI key"></label>
+ ${btn("connect","Use for this session","",true)}<small>Connection details stay in memory until you disconnect or reload.</small></section>`);
+ const summary=progress()+"\n"+macros(false);
+ openModal(`<section id="hug21"><div class="hHead"><h2>AI chat</h2>${btn("start","Back")}${btn("disconnect","Disconnect")}</div><small>${esc(cloud.url)} · OpenAI</small>
+ ${chat.slice(-4).map(c=>c.role==="user"?`<div class="hUser">${esc(c.content)}</div>`:msg(c.content)).join("")}
+ ${answer?msg(answer):""}
+ <label><input type="checkbox" id="hShare"> Include this summary with my question</label><small style="white-space:pre-line">${esc(summary)}</small>
+ <textarea class="f" maxlength="600" id="hQuestion" placeholder="Ask about training or nutrition">${esc(value)}</textarea>
+ ${btn("sendAI","Send to AI","",true)}<small>Includes recent messages. Chat clears on disconnect.</small></section>`)
+}
+async function sendAI(){
+ if(request||!cloud)return;
+ const input=$("#hQuestion").value.trim();if(!input)return;
+ const messages=chat.slice(-4).concat({role:"user",content:input});
+ const summary=$("#hShare").checked?progress()+"\n"+macros(false):"";
+ const ctrl=request=new AbortController(),timer=setTimeout(()=>ctrl.abort(),25000);
+ const el=$("#hug21 [data-h=sendAI]");el.disabled=true;el.textContent="Thinking…";
+ try{
+ const res=await fetch(cloud.url,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+cloud.token},body:JSON.stringify({messages,summary}),signal:ctrl.signal,credentials:"omit",redirect:"error",referrerPolicy:"no-referrer"});
+ if(!res.ok)throw Error();
+ const {answer}=await res.json();if(!answer||typeof answer!=="string")throw Error();
+ if(request===ctrl&&el.isConnected){chat=messages.concat({role:"assistant",content:answer});aiPanel()}
+ }catch{if(request===ctrl&&el.isConnected)aiPanel("Couldn’t reach AI. Check your connection and server token.",input)}
+ finally{clearTimeout(timer);if(request===ctrl)request=null}
+}
+function action(a,v){
+ switch(a){
+ case "start":reset();break;
+ case "brief":stop();vRaven();break;
+ case "mic":listen();break;
+ case "example":follow="";ask(v);break;
+ case "choice":follow="";choices[+v]?.();break;
+
+ case "edit":pending=null;follow="";show(msg("Edit your command below."),"Your command",last);break;
+ case "confirm":{const plan=pending;pending=null;if(plan&&plan.owner===S&&plan.day===today())plan.fn();else show(msg("Please enter the command again."));break}
+ case "undo":{const u=undo;undo=null;pending=null;follow="";last="";
+ if(u?.owner===S&&u.reverse()){save();closeModal();render();show(msg("Undone · "+u.label))}
+ else show(msg("No unchanged entry to undo. Check the log."));break}
+ case "help":last="";follow="";pending=null;show(msg("Try one command at a time. Breakfast and lunch use First meal.")+chips(["Add chicken to dinner","I’ve had two pints of Guinness","Repeat yesterday’s breakfast","Log 500 ml water","What are my macros?","Start today’s workout","I have 30 minutes","What did I bench last week?","I slept seven hours","My progress this month"]));break;
+ case "cloud":aiPanel();break;
+ case "connect":try{
+ const url=new URL($("#hUrl").value.trim()),token=$("#hToken").value.trim();
+ if(url.protocol!=="https:"||url.username||url.password||url.hash||url.search||token.length<32||/^sk-/i.test(token))throw Error();
+ cloud={url:url.href,token};aiPanel()
+ }catch{toast("Use your HTTPS server and a private server token.")}break;
+ case "disconnect":cloud=null;chat=[];reset();break;
+ case "sendAI":sendAI();break
+ }
+}
+document.addEventListener("submit",e=>{if(e.target.id==="hAsk"){e.preventDefault();e.stopImmediatePropagation();ask($("#hAsk input").value)}},true);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&voice){stop();$(".hMic")?.classList.remove("on");if($("#hStatus"))$("#hStatus").textContent="Dictation stopped."}});
+return {action,stop,reset,clear(){stop();undo=null;pending=null;cloud=null;chat=[];follow="";choices=[];last=""}}
+})();
+
 function vAction(a,d,el){
  if(a.startsWith("px")){pxAct(a.slice(2),d,el);return true}
  if(!a.startsWith("vr"))return false;
@@ -6888,7 +7209,7 @@ function vAction(a,d,el){
  case "Detail":vDetail(d.n);break;
  case "Only":U.vOnly=!U.vOnly;vSearch();break;
  case "Fav":{const f=new Set(VP().fav||[]);if(f.has(d.n))f.delete(d.n);else f.add(d.n);VP().fav=[...f];save();el.outerHTML=vStar(d.n);U.modal.html=$(".sheet").innerHTML;break}
- case "Raven":vRaven();break;
+ case "Raven":hug21.reset();break;case "H21":hug21.action(d.h,d.val);break;
  case "Odin":odinPanel();break;
  case "RavenStart":{const p=P(),{next,off}=dayPlan(p);if(next&&!off){closeModal();openDay(next.id)}else vRaven();break}
  case "CheckToday":closeModal();U.recDate=todayKey();U.recTab="today";U.view="recover";window.scrollTo(0,0);render();break;
