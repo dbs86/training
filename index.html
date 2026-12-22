@@ -912,10 +912,9 @@ html[data-realm]:not([data-realm=midgard]) #app :is(.axesBar img,.brand211){filt
 .rankView img{display:block;width:100%;height:auto;max-height:calc(100dvh - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom));object-fit:contain}
 .rankView header{display:flex;align-items:center;justify-content:space-between;padding:6px max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left))}
 .rankView strong{font:24px Stave,Inter;letter-spacing:.06em;text-transform:uppercase}
-.rankView button{min-height:44px;padding:0 12px;color:var(--accent-text);font-weight:600}
+.rankView button{width:44px;height:44px;padding:0;display:grid;place-items:center;color:var(--text);font:400 22px/1 Inter,sans-serif}
 .evolution button.eRow{width:100%;text-align:left}
 .evolution .eRow .kit314{flex:1;min-width:0;overflow-wrap:anywhere}
-.evolution .eHero .expand314{position:absolute;bottom:12px;right:10px;background:#02111de6;border-radius:8px;padding:8px 10px;font:600 12px Inter,sans-serif}
 @media(orientation:landscape) and (max-height:540px){.hHero:before{max-height:10px}.rankView{width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right))}}
 .hHero .notice{font-size:12px;max-height:40px}
 .hCode{font-size:clamp(10px,2.6cqw,14px);color:var(--ice);font-weight:650;letter-spacing:.15em;text-transform:uppercase;text-shadow:0 1px 4px #000}
@@ -5613,17 +5612,17 @@ function showPortrait(rank){
  if(!Number.isInteger(rank)||rank<0||rank>i)return;
  const view=document.createElement("dialog");
  view.className="rankView";view.setAttribute("aria-label",names[rank]+" portrait");
- view.innerHTML=`<header><strong>${names[rank]}</strong><button type="button" autofocus>Close ×</button></header><img src="${evoPic(rank)}" alt="${names[rank]} · ${kit[rank]}">`;
+ view.innerHTML=`<header><strong>${names[rank]}</strong><button type="button" aria-label="Close portrait" autofocus>×</button></header><img src="${evoPic(rank)}" alt="${names[rank]} · ${kit[rank]}">`;
  view.addEventListener("click",e=>{if(e.target===view||e.target.closest("button"))view.close()});
  view.addEventListener("close",()=>view.remove(),{once:true});
  document.body.append(view);view.showModal()
 }
 function evoCard(clickable=true){
  const {i,names,levels,level,kit}=vRank(),next=levels[i+1],tag="button";
- return `<${tag} class="card eHero" style="--portrait:url(${evoPic(i)})" ${clickable?'data-a="vrRunes"':`data-a="showPortrait" data-rank="${i}"`}>
+ return `<${tag} class="card eHero" style="--portrait:url(${evoPic(i)})" ${clickable?'data-a="vrRunes"':`data-a="showPortrait" data-rank="${i}" aria-label="Open ${names[i]} portrait, level ${level}"`}>
  ${PRIVATE_ART?"":vArmour(i===0?0:i+1)}<span class="tiny">Level ${level} · ${clickable?"Evolution ›":"Current rank"}</span><strong>${names[i]}</strong><span class="small">${kit[i]}</span>
  <span class="mbar"><i style="width:${next?100*(level-levels[i])/(next-levels[i]):100}%"></i></span>
- <span class="small">${next?names[i+1]+" in "+(next-level)+" level"+(next-level===1?"":"s"):"Highest rank attained"}</span>${clickable?"":'<span class="expand314">View full photo</span>'}</${tag}>`
+ <span class="small">${next?names[i+1]+" in "+(next-level)+" level"+(next-level===1?"":"s"):"Highest rank attained"}</span></${tag}>`
 }
 function vSaga(){return `${VP().ranks===false?"":evoCard()}<div class="grid2 x17">${btn20("physic","Viking Physique")}${btn20("challenges","Ragnarök")}</div>
  <div class="eGrid">${[["Hall","Trophy hall","Trophies & records","Z"],["Chronicle","The Chronicle","Sunday report","O"],["Smith","The Blacksmith","Next weights","T"],["Story","The Saga","Your timeline","D"]].map(([k,t,x,r])=>`<button class="card eTool" data-a="vr${k}"><span aria-hidden="true">${r}</span><b>${t}</b><small>${x}</small></button>`).join("")}</div>
@@ -5931,7 +5930,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card"><h3>VIGR · 3.1.4</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card"><h3>VIGR · 3.1.5</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -6035,15 +6034,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Great Hall",i)}</div>`:""}).join("");
  panel17("Ragnarök",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Warrior gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=35;
+const build20=36;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 3.1.4</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 3.1.5</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("3.1.5 · Warrior Evolution","Tap an unlocked portrait to open it. Tap × to return.")}
  ${box17("3.1.4 · Warrior portraits","Open an unlocked rank in Warrior Evolution to view the full photo. The Great Hall crest and greeting now sit lower.")}
  ${box17("3.1.3 · Great Hall","The raven and settings icons now sit directly on the artwork.")}
  ${box17("3.1.2 · Great Hall","Food, Scan and Fasting now share one row. Log food and water in Feast, and weight in Saga.")}
@@ -6065,7 +6065,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("VIGR 3.1.4 is current")
+ }else if(manual)toast("VIGR 3.1.5 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
