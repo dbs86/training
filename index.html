@@ -881,7 +881,7 @@ html[data-realm]:not([data-realm=midgard]) #app :is(.axesBar img,.brand211){filt
 </style><style>
 /* Great Hall. Size each section against the space left after the tab bar and safe areas. */
 #app .wrap.todayw{padding:0 0 var(--music-space,0px);container-type:size;max-width:580px}
-#app .wrap.todayw .hall3{--edge:4.2cqw;--ice:var(--accent-text);display:grid;grid-template-columns:100%;grid-template-rows:54fr 8.5fr 11.5fr 14.5fr 11.5fr;gap:0;padding:0 var(--edge);isolation:isolate;color:#f6f9ff}
+#app .wrap.todayw .hall3{--edge:4.2cqw;--ice:var(--accent-text);display:grid;grid-template-columns:100%;grid-template-rows:57fr 14fr 16.5fr 12.5fr;gap:0;padding:0 var(--edge);isolation:isolate;color:#f6f9ff}
 .hHero{display:flex;flex-direction:column;position:relative;isolation:isolate;padding-top:env(safe-area-inset-top)}
 #app .hall3 .hHero .vrportrait{inset:0 calc(-1 * var(--edge)) 0;mask:none;opacity:1;background-size:cover;background-position:65% 20%;z-index:-1}
 #app .hall3 .hHero .vrportrait:after{background:linear-gradient(180deg,var(--bg),transparent 28%,transparent 51%,var(--bg) 98%),linear-gradient(90deg,#001325cc,transparent 75%)}
@@ -913,20 +913,20 @@ html[data-realm]:not([data-realm=midgard]) #app :is(.axesBar img,.brand211){filt
 .hWeek .complete{background:var(--ice);box-shadow:0 0 7px var(--ice)}
 /* Echo the diamond in the crest without adding height or intercepting taps. */
 .hStats{position:relative}
-.hStats:before,.hStats:after{content:"";position:absolute;pointer-events:none;top:0}
+.hStats:before,.hStats:after{content:"";position:absolute;pointer-events:none;top:100%}
 .hStats:before{inset-inline:1%;height:1px;background:linear-gradient(90deg,transparent,#a4bccc60 24%,#b7d5e79e calc(50% - 8px),transparent calc(50% - 8px) calc(50% + 8px),#b7d5e79e calc(50% + 8px),#a4bccc60 76%,transparent)}
 .hStats:after{left:50%;width:6px;height:6px;transform:translate(-50%,-45%) rotate(45deg);background:linear-gradient(135deg,#deeff9,var(--ice) 52%,#51708a);box-shadow:0 0 6px var(--accent-soft)}
-.hQuick,.hStats,.hPair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
-.hQuick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.48cqh;font-size:clamp(12px,3.5cqw,16px);min-height:44px;padding:0}
-.hQuick svg{width:min(3.3cqh,25px);height:min(3.3cqh,25px)}
+.hStats,.hPair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+.hScan{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.48cqh;font-size:clamp(12px,3.5cqw,16px);min-height:44px;padding:0}
+.hScan svg{width:min(3.3cqh,25px);height:min(3.3cqh,25px)}
 
-.hMetric{padding:0 0 0 4cqw;display:grid;gap:.55cqh;text-align:left}
-.hMetric:first-child{padding-left:1.6cqw}
+.hMetric{padding:0;display:grid;gap:.55cqh;text-align:center;justify-items:center;min-height:48px;align-content:center}
+.hStats{margin-bottom:1cqh}.hScan svg{color:var(--ice)}
 .hMetric .tiny,.hHalf>div:last-child{text-transform:uppercase;font-weight:550;letter-spacing:.08em;font-size:clamp(10px,2.8cqw,13px)}
 .hMetric .v{font-size:min(5.35cqw,3.4cqh);font-weight:600;white-space:nowrap}
 .hMetric .small{font-size:clamp(10px,3cqw,15px);color:var(--ice)}
 .hMetric .v .small{color:inherit}
-.hMetric .mbar,.hGraph svg{width:85%;max-height:2cqh}
+.hMetric .mbar{width:85%;max-height:2cqh}
 .hMetric .mbar{height:5px}
 .hPair{grid-template-columns:1fr 1fr;}
 .hHalf{display:flex;align-items:center;gap:2cqw;padding:0;text-align:left;min-width:0}
@@ -958,12 +958,12 @@ html[data-realm]:not([data-realm=midgard]) #app :is(.axesBar img,.brand211){filt
 }
 @media(orientation:landscape) and (max-height:540px) and (min-width:650px){
 #app .wrap.todayw{max-width:950px;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
-#app .wrap.todayw .hall3{--edge:2cqw;grid-template-columns:1fr 1fr;grid-template-rows:21fr 26fr 30fr 23fr;column-gap:4cqw}
-.hHero{grid-area:1/1/5/2}
+#app .wrap.todayw .hall3{--edge:2cqw;grid-template-columns:1fr 1fr;grid-template-rows:34fr 38fr 28fr;column-gap:4cqw}
+.hHero{grid-area:1/1/4/2}
 .hHero .greeting211,.hall3 .hHero .hName{font-size:16px}
 .hall3 .hHero h2{font-size:26px}
 .hHalf small,.hHalf>div:last-child,.hMetric .tiny,.hWeek,.hMetric .small{font-size:11px}
-.hMetric{padding-left:2cqw}.hMetric .v{font-size:17px}.hQuick svg{width:17px;height:17px}
+.hMetric .v{font-size:17px}.hScan svg{width:17px;height:17px}
 .hCrest img{width:62px}.hCode,.hFocus{font-size:12px}.hFlow{margin:5px 0}.hYoga h2{font-size:16px}
 .hallIcon{width:36px}
 }
@@ -977,7 +977,7 @@ html[data-realm]:not([data-realm=midgard]) #app :is(.axesBar img,.brand211){filt
 .hMetric{min-width:0}
 .hMetric .v .small{letter-spacing:0}
 .hHero .hCode{background:linear-gradient(90deg,#00132580,transparent 72%);align-self:stretch}
-.hHero .hStart:active,.hQuick button:active,.hHalf:active,.hMetric:active,.hFlow:active{filter:brightness(1.3);transform:scale(.985)}
+.hHero .hStart:active,.hScan:active,.hHalf:active,.hMetric:active,.hFlow:active{filter:brightness(1.3);transform:scale(.985)}
 html[data-realm=muspelheim] :is(.hFlow:before,.hBird,.on .hallIcon){filter:sepia(.8) hue-rotate(315deg)}
 html[data-realm=asgard] :is(.hFlow:before,.hBird,.on .hallIcon){filter:sepia(.65)}
 @container (height < 630px){.hHalf small{font-size:10px}.hHero .notice.slim{font-size:11px}}
@@ -1861,8 +1861,6 @@ function vToday(){
   const act=activity();const st=streakOf(act);
   const now=new Date();const ws0=weekStart(now);const tk=todayKey(now);const wk=Array.from({length:7},(_,i)=>{const d=new Date(ws0);d.setDate(ws0.getDate()+i);return d;});
   const ci=checkin();const showCi=ci.any&&S.checkinSeen!==ci.key;
-  const b=S.body.slice().sort((x,y)=>x.date.localeCompare(y.date));const lb=b[b.length-1];
-  const mAgo=Date.now()-30*864e5;const base=b.find(x=>toDate(x.date).getTime()>=mAgo)||b[0];const wc=lb&&base&&lb!==base?kgU(lb.kg-base.kg):null;
   const fa=S.fast.active;const rd=dailyAdvice();const T=targets();const ft=totals(dayEntries(tk));
   const notice=hasOld()&&!S.oldImported&&!S.oldDismissed?`<div class="notice slim"><span class="ell" style="flex:1"><b>Bring over your old app's data</b></span><button class="btn sm" data-a="oldImport">Import</button><button class="del" data-a="oldDismiss" aria-label="Dismiss">×</button></div>`
     :showCi?`<div class="notice slim tap" data-a="openCheckin"><span class="ni">${ic("cal",15)}</span><span class="ell" style="flex:1"><b>War Council</b> <span class="muted">· ${esc(ci.tips[0].t)}</span></span><button class="del" data-a="ciDismiss" aria-label="Dismiss">×</button></div>`:backupDue()?backupNotice():"";
@@ -1886,14 +1884,9 @@ function vToday(){
     <button class="hStart begin" ${off?'data-a="go" data-v="recover"':next?`data-a="openDay" data-d="${esc(next.id)}"`:'data-a="go" data-v="train"'}>${off?"Sanctuary":next?`<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1L15 8 3 15Z"/></svg>${current?"Resume":"Start workout"}`:"Review week"}</button>
     <div class="hWeek"><div>${core.map(d=>`<i class="${isSessionDone(p.id,w,d.id)?"complete":next===d&&!off?"next":""}"></i>`).join("")}</div><span>${doneN} of ${core.length} sessions</span></div>
   </section>
-  <div class="hQuick">
-    <button data-a="addFood" data-today>${ic("food",17)} Log food</button>
-    <button data-a="scanOpen" data-today>${ic("scan",17)} Scan</button>
-    <button data-a="water" data-v="250" data-today><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2Z"/></svg>+250 ml</button>
-  </div>
   <div class="hStats">
-    <button class="hMetric" data-a="go" data-v="body"><div class="tiny muted">Weight</div><div class="v num">${lb?kgU(lb.kg).toFixed(1):"—"}<span class="small muted"> ${S.unit}</span></div><div class="hGraph" ${wc==null?"hidden":""}>${spark(b.slice(-12).map(x=>kgU(x.kg)),84,18)}</div><div class="small muted ell" ${wc!=null?"hidden":""}>${wc!=null?`${fmtSigned(wc)} in 30d`:"Tap to log"}</div></button>
     <button class="hMetric" data-a="go" data-v="food"><div class="tiny muted">Food</div><div class="v num">${Math.round(ft.kcal)}<span class="small muted"> kcal</span></div><div class="mbar" style="margin:2px 0"><i style="width:${Math.min(100,ft.kcal/T.kcal*100)}%"></i></div><div class="small muted ell" hidden>${Math.max(0,Math.round(T.kcal-ft.kcal))} left</div></button>
+    <button class="hScan" data-a="scanOpen" data-today>${ic("scan",17)} Scan</button>
     <button class="hMetric" data-a="go" data-v="fast"><div class="tiny muted">Fasting</div><div class="v num" data-live="fastMini">${fa?hhmm(Date.now()-fa.start).slice(0,-3):"—"}</div><div class="small muted ell">${(()=>{const fs=fastStreak();return fa?`Goal ${fa.goal}h${fs?` · ${fs}d streak`:""}`:fs?`${fs}-day streak`:"Not fasting";})()}</div></button>
   </div>
   <div class="hPair">
@@ -5906,7 +5899,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card"><h3>VIGR · 3.1.1</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card"><h3>VIGR · 3.1.2</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -6010,15 +6003,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Great Hall",i)}</div>`:""}).join("");
  panel17("Ragnarök",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Warrior gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=32;
+const build20=33;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 3.1.1</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 3.1.2</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("3.1.2 · Great Hall","Food, Scan and Fasting now share one row. Log food and water in Feast, and weight in Saga.")}
  ${box17("3.1.1 · Great Hall","A single steel divider separates shortcuts from daily stats.")}
  ${box17("3.1 · Across the realms","New artwork for each hall, a cleaner home screen and matching controls throughout VIGR.")}
  ${box17("3.0 · The Great Hall","A cinematic home screen, full-width workout button, live rune dial and new Nordic navigation.")}
@@ -6037,7 +6031,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("VIGR 3.1.1 is current")
+ }else if(manual)toast("VIGR 3.1.2 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
