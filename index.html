@@ -895,8 +895,10 @@ html[data-realm]:not([data-realm=midgard]) #app :is(.axesBar img,.brand211){filt
 .hCrest img{width:min(24cqw,14cqh);filter:brightness(1.55) drop-shadow(0 3px 3px #000);clip-path:polygon(0 0,35% 0,50% 75%,65% 0,100% 0,100% 41%,73% 41%,52% 100%,48% 100%,27% 41%,0 41%)}
 .hCrest button{width:44px;height:44px;display:grid;place-items:center;padding:0}
 .hCrest i,.hallIcon,.hBird,.hFlow:before,.vwheel:before{display:block;background-image:url(hall-icons.webp);background-repeat:no-repeat}
-.hCrest i{width:42px;aspect-ratio:1;background-size:852% auto;background-position:5.3% 2.7%;mask:radial-gradient(ellipse 52% 38%,black 60%,transparent)}
-.hCrest button:last-child i{background-position:97.8% 2.7%;mask:radial-gradient(circle,black 30%,transparent 52%)}
+/* Trace the steel icons on the atlas, letting the scenery show through. */
+.hCrest button{background:transparent;box-shadow:none}
+.hCrest i{width:42px;height:42px;background-size:852% 584%;background-position:5.31915% 2.68595%;clip-path:polygon(1% 77%,9% 62%,1% 69%,9% 54%,2% 60%,17% 45%,12% 45%,23% 37%,22% 36%,28% 32%,27% 31%,36% 27%,43% 26%,50% 27%,55% 30%,59% 33%,68% 36%,76% 41%,81% 49%,72% 47%,60% 47%,54% 51%,52% 58%,53% 64%,50% 60%,50% 72%,47% 65%,42% 74%,42% 68%,25% 74%,30% 68%,9% 75%,15% 68%)}
+.hCrest button:last-child i{background-position:97.73936% 2.68595%;clip-path:polygon(46% 28%,52% 28%,52% 33%,56% 36%,61% 33%,65% 37%,63% 42%,65% 46%,70% 47%,70% 52%,65% 53%,63% 58%,66% 62%,62% 66%,57% 64%,52% 66%,52% 71%,45% 71%,44% 66%,39% 64%,35% 66%,31% 62%,34% 58%,32% 53%,26% 52%,26% 46%,32% 46%,34% 41%,32% 37%,36% 33%,40% 35%,45% 33%);mask:radial-gradient(circle at 48.4% 49.5%,transparent 4.2px,black 4.65px)}
 .hHero :is(.greeting211,.hName,h2){font:400 min(5.4cqw,3.1cqh)/1.2 Stave,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 9px #001321;white-space:nowrap;overflow:hidden;width:59%;margin:0}
 .hHero .greeting211{margin-top:min(2.6cqh,5cqw)}
 .hall3 .hHero .hName{font-size:min(7cqw,4cqh)}
@@ -5899,7 +5901,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card"><h3>VIGR · 3.1.2</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card"><h3>VIGR · 3.1.3</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -6003,15 +6005,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Great Hall",i)}</div>`:""}).join("");
  panel17("Ragnarök",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Warrior gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=33;
+const build20=34;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 3.1.2</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 3.1.3</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("3.1.3 · Great Hall","The raven and settings icons now sit directly on the artwork.")}
  ${box17("3.1.2 · Great Hall","Food, Scan and Fasting now share one row. Log food and water in Feast, and weight in Saga.")}
  ${box17("3.1.1 · Great Hall","A single steel divider separates shortcuts from daily stats.")}
  ${box17("3.1 · Across the realms","New artwork for each hall, a cleaner home screen and matching controls throughout VIGR.")}
@@ -6031,7 +6034,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("VIGR 3.1.2 is current")
+ }else if(manual)toast("VIGR 3.1.3 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
