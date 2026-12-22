@@ -911,6 +911,11 @@ html[data-realm]:not([data-realm=midgard]) #app :is(.axesBar img,.brand211){filt
 .hWeek div,.hWeek i{flex:1}
 .hWeek i{height:4px;border-radius:4px;background:#90abb957}
 .hWeek .complete{background:var(--ice);box-shadow:0 0 7px var(--ice)}
+/* Echo the diamond in the crest without adding height or intercepting taps. */
+.hStats{position:relative}
+.hStats:before,.hStats:after{content:"";position:absolute;pointer-events:none;top:0}
+.hStats:before{inset-inline:1%;height:1px;background:linear-gradient(90deg,transparent,#a4bccc60 24%,#b7d5e79e calc(50% - 8px),transparent calc(50% - 8px) calc(50% + 8px),#b7d5e79e calc(50% + 8px),#a4bccc60 76%,transparent)}
+.hStats:after{left:50%;width:6px;height:6px;transform:translate(-50%,-45%) rotate(45deg);background:linear-gradient(135deg,#deeff9,var(--ice) 52%,#51708a);box-shadow:0 0 6px var(--accent-soft)}
 .hQuick,.hStats,.hPair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
 .hQuick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.48cqh;font-size:clamp(12px,3.5cqw,16px);min-height:44px;padding:0}
 .hQuick svg{width:min(3.3cqh,25px);height:min(3.3cqh,25px)}
@@ -5901,7 +5906,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card"><h3>VIGR · 3.1.0</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card"><h3>VIGR · 3.1.1</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -6005,15 +6010,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Great Hall",i)}</div>`:""}).join("");
  panel17("Ragnarök",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Warrior gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=31;
+const build20=32;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 3.1.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 3.1.1</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("3.1.1 · Great Hall","A single steel divider separates shortcuts from daily stats.")}
  ${box17("3.1 · Across the realms","New artwork for each hall, a cleaner home screen and matching controls throughout VIGR.")}
  ${box17("3.0 · The Great Hall","A cinematic home screen, full-width workout button, live rune dial and new Nordic navigation.")}
  ${box17("2.1.1 · Great Hall","The greeting now uses Viking lettering. The same steel axes appear throughout VIGR.")}
@@ -6031,7 +6037,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("VIGR 3.1.0 is current")
+ }else if(manual)toast("VIGR 3.1.1 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
