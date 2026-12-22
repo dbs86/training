@@ -878,6 +878,106 @@ html[data-realm]:not([data-realm=midgard]) #app :is(.axesBar img,.brand211){filt
 .live15:has(.brand211){grid-template-columns:clamp(34px,10vw,49px) repeat(4,minmax(0,1fr));align-items:center}
 .live15 .brand211{width:88%;justify-self:end}
 .live15 span{min-width:0}
+</style><style>
+/* Great Hall. Size each section against the space left after the tab bar and safe areas. */
+#app .wrap.todayw{padding:0 0 var(--music-space,0px);container-type:size;max-width:580px}
+#app .wrap.todayw .hall3{--edge:4.2cqw;--rule:1px solid #a6cce344;--ice:var(--accent-text);display:grid;grid-template-columns:100%;grid-template-rows:54fr 8.5fr 11.5fr 14.5fr 11.5fr;gap:0;padding:0 var(--edge);isolation:isolate;color:#f6f9ff}
+.hHero{display:flex;flex-direction:column;position:relative;isolation:isolate;padding-top:env(safe-area-inset-top)}
+#app .hall3 .hHero .vrportrait{inset:0 calc(-1 * var(--edge)) 0;mask:none;opacity:1;background-size:cover;background-position:65% 20%;z-index:-1}
+#app .hall3 .hHero .vrportrait:after{background:linear-gradient(180deg,var(--bg),transparent 28%,transparent 51%,var(--bg) 98%),linear-gradient(90deg,#001325cc,transparent 75%)}
+#app .hall3 .hHero [style*="hall.webp"]{background-position:80% 20%}
+#app .hall3 .hHero [style*="hall.webp"]:after{background:linear-gradient(180deg,#00132522,transparent 45%,var(--bg) 98%)}
+.hHero .atmos{opacity:.46;bottom:18%}
+.hCrest{display:flex;align-items:center;gap:3%;height:clamp(44px,8.4cqh,80px);margin-inline:-1%}
+.hCrest span{height:1px;background:linear-gradient(90deg,#adc5d6,transparent);flex:1}
+.hCrest span:last-of-type{transform:scaleX(-1)}
+.hCrest span:before{content:"";display:block;width:5px;height:5px;background:#aac2d5;transform:translateY(-2px) rotate(45deg)}
+.hCrest img{width:min(24cqw,14cqh);filter:brightness(1.55) drop-shadow(0 3px 3px #000);clip-path:polygon(0 0,35% 0,50% 75%,65% 0,100% 0,100% 41%,73% 41%,52% 100%,48% 100%,27% 41%,0 41%)}
+.hCrest button{width:44px;height:44px;display:grid;place-items:center;padding:0}
+.hCrest i,.hallIcon,.hBird,.hFlow:before,.hall3 .vwheel:before{display:block;background-image:url(hall-icons.webp);background-repeat:no-repeat}
+.hCrest i{width:42px;aspect-ratio:1;background-size:852% auto;background-position:5.3% 2.7%;mask:radial-gradient(ellipse 52% 38%,black 60%,transparent)}
+.hCrest button:last-child i{background-position:97.8% 2.7%;mask:radial-gradient(circle,black 30%,transparent 52%)}
+.hHero :is(.greeting211,.hName,h2){font:400 min(5.4cqw,3.1cqh)/1.2 Stave,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 9px #001321;white-space:nowrap;overflow:hidden;width:59%;margin:0}
+.hHero .greeting211{margin-top:min(2.6cqh,5cqw)}
+.hall3 .hHero .hName{font-size:min(7cqw,4cqh)}
+.hSpace{flex:1}
+.hHero .notice{font-size:12px;max-height:40px}
+.hCode{font-size:clamp(10px,2.6cqw,14px);color:var(--ice);font-weight:650;letter-spacing:.15em;text-transform:uppercase;text-shadow:0 1px 4px #000}
+.hall3 .hHero h2{font-size:min(10cqw,5.35cqh);width:80%;margin:.8cqh 0 .2cqh;-webkit-text-stroke:.6px}
+.hFocus{font-size:clamp(12px,3.5cqw,17px);text-shadow:0 1px 4px #000}
+.hHero .hStart{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:clamp(6px,2.65cqh,24px);height:clamp(42px,6cqh,58px);font-size:clamp(17px,4.6cqw,22px);border:1px solid #8bccec75;box-shadow:inset 0 1px 1px #cff5ff75,0 3px 9px #0004;border-radius:9px;font-weight:650;color:white;background:repeating-linear-gradient(148deg,#e3faff08 0,transparent 1px 3px),linear-gradient(170deg,#fff3,transparent 42%,#0006),linear-gradient(140deg,var(--accent),var(--surface))}
+.hWeek,.hWeek div{display:flex;align-items:center;gap:5px}
+.hWeek{height:5.1cqh;min-height:25px;gap:6%;font-size:clamp(10px,3cqw,14px)}
+.hWeek div,.hWeek i{flex:1}
+.hWeek i{height:4px;border-radius:4px;background:#90abb957}
+.hWeek .complete{background:var(--ice);box-shadow:0 0 7px var(--ice)}
+.hQuick,.hStats,.hPair{border-top:var(--rule);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+.hQuick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.48cqh;font-size:clamp(12px,3.5cqw,16px);min-height:44px;padding:0}
+.hQuick svg{width:min(3.3cqh,25px);height:min(3.3cqh,25px)}
+.hQuick button+button,.hMetric+.hMetric,.hHalf+.hHalf{border-left:var(--rule)}
+.hMetric{padding:0 0 0 4cqw;display:grid;gap:.55cqh;text-align:left}
+.hMetric:first-child{padding-left:1.6cqw}
+.hMetric .tiny,.hHalf>div:last-child{text-transform:uppercase;font-weight:550;letter-spacing:.08em;font-size:clamp(10px,2.8cqw,13px)}
+.hMetric .v{font-size:min(5.35cqw,3.4cqh);font-weight:600;white-space:nowrap}
+.hMetric .small{font-size:clamp(10px,3cqw,15px);color:var(--ice)}
+.hMetric .v .small{color:inherit}
+.hMetric .mbar,.hGraph svg{width:85%;max-height:2cqh}
+.hMetric .mbar{height:5px}
+.hPair{grid-template-columns:1fr 1fr;border-bottom:var(--rule)}
+.hHalf{display:flex;align-items:center;gap:2cqw;padding:0;text-align:left;min-width:0}
+.hHalf small{display:block;letter-spacing:0;text-transform:none;font-weight:450;color:var(--ice);font-size:clamp(10px,3cqw,16px);margin-top:.5cqh}
+.hBird,.hall3 .vwheel{flex:none;width:min(23cqw,12.5cqh);aspect-ratio:1}
+.hBird{background-size:377% auto;background-position:0 61.45%;mask:radial-gradient(ellipse,black 45%,transparent 74%)}
+.hall3 .vwheel{background:#07111b;font-size:min(6cqw,3.4cqh)}
+.hall3 .vwheel:before{background-size:405.72% auto;background-position:35.2% 58.82%;opacity:.95;mask:radial-gradient(circle,transparent 32%,black 34% 60%,transparent 62%)}
+.hall3 .vwheel b{background:var(--ice);border-radius:50%;mask:radial-gradient(closest-side,transparent 93%,black 95%),conic-gradient(black var(--pct),transparent 0);mask-composite:intersect}
+.hall3 .vwheel i{display:none}
+.hFlow{position:relative;isolation:isolate;border-radius:9px;border:1px solid #a5d8ff24;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:0 3cqw;background:var(--surface);margin:1.45cqh 0;overflow:hidden}
+.hFlow:before{content:"";position:absolute;inset:0 0 0 22%;z-index:-1;background-position:left bottom;background-size:221% 487%;mask:linear-gradient(90deg,transparent,black 58%)}
+.hFlow svg{opacity:0}
+.hYoga h2{font:600 clamp(15px,4cqw,22px)/1.2 Inter,sans-serif;margin:0;letter-spacing:0}
+.hYoga .small{font-size:clamp(11px,3cqw,15px);color:var(--ice)}
+#app .nav button{gap:2px;color:#cedce6;padding-bottom:6px}
+#app .nav .on{color:var(--accent-text)}
+#app .nav .on:after{width:48%;box-shadow:0 0 7px var(--accent-text)}
+.hallIcon{width:clamp(39px,12vw,53px);aspect-ratio:108/75;background-size:788.89% auto;background-position:calc((var(--x) - 54) * 100% / 744) 28.3%;mask:radial-gradient(ellipse,black 55%,transparent 73%);filter:grayscale(1) brightness(1.35) contrast(1.04)}
+.on .hallIcon{filter:brightness(1.2)}
+#app .nav{padding-top:5px;background:var(--bg)}
+.hHero:has(.notice) .greeting211{margin-top:0}
+@container (height < 650px){
+.hHero .greeting211{margin-top:0}
+.hHero .hStart{margin-top:6px}
+.hHero:has(.notice) :is(.greeting211,.hName){font-size:14px}
+.hFlow{margin:4px 0}
+.hMetric{gap:2px}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:650px){
+#app .wrap.todayw{max-width:950px;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+#app .wrap.todayw .hall3{--edge:2cqw;grid-template-columns:1fr 1fr;grid-template-rows:21fr 26fr 30fr 23fr;column-gap:4cqw}
+.hHero{grid-area:1/1/5/2}
+.hHero .greeting211,.hall3 .hHero .hName{font-size:16px}
+.hall3 .hHero h2{font-size:26px}
+.hHalf small,.hHalf>div:last-child,.hMetric .tiny,.hWeek,.hMetric .small{font-size:11px}
+.hMetric{padding-left:2cqw}.hMetric .v{font-size:17px}.hQuick svg{width:17px;height:17px}
+.hCrest img{width:62px}.hCode,.hFocus{font-size:12px}.hFlow{margin:5px 0}.hYoga h2{font-size:16px}
+.hallIcon{width:36px}
+}
+#app .hall3 .hHero .vrportrait{top:env(safe-area-inset-top);background-position:65% top;mask:linear-gradient(transparent,#000 10%)}
+#app .hall3 .hHero .vrportrait:not([style*="hall.webp"]){top:calc(env(safe-area-inset-top) + 4.5cqh);mask:linear-gradient(transparent,#000 14%)}
+#app .hall3 .hHero .notice.slim:has([data-a=vrExport]){max-width:65%;width:max(182px,54%)}
+.hHalf>div:last-child{min-width:0;overflow-wrap:anywhere}
+.hHalf small{line-height:1.14}
+.hHero .greeting211,.hHero .hName{text-shadow:0 1px 4px #00111f,0 0 12px #00111fee}
+.hMetric .v{letter-spacing:-.03em}
+.hMetric{min-width:0}
+.hMetric .v .small{letter-spacing:0}
+.hHero .hCode{background:linear-gradient(90deg,#00132580,transparent 72%);align-self:stretch}
+.hHero .hStart:active,.hQuick button:active,.hHalf:active,.hMetric:active,.hFlow:active{filter:brightness(1.3);transform:scale(.985)}
+html[data-realm=muspelheim] :is(.hFlow:before,.hBird,.on .hallIcon){filter:sepia(.8) hue-rotate(315deg)}
+html[data-realm=asgard] :is(.hFlow:before,.hBird,.on .hallIcon){filter:sepia(.65)}
+@container (height < 630px){.hHalf small{font-size:10px}.hHero .notice.slim{font-size:11px}}
+@media(orientation:landscape) and (max-height:540px) and (min-width:650px){.hHalf small{font-size:11px}.hHalf>div:last-child{max-width:110px}}
+
 </style></head>
 <body>
 <div id="app"></div>
@@ -1699,48 +1799,41 @@ function vToday(){
   const fa=S.fast.active;const rd=dailyAdvice();const T=targets();const ft=totals(dayEntries(tk));
   const notice=hasOld()&&!S.oldImported&&!S.oldDismissed?`<div class="notice slim"><span class="ell" style="flex:1"><b>Bring over your old app's data</b></span><button class="btn sm" data-a="oldImport">Import</button><button class="del" data-a="oldDismiss" aria-label="Dismiss">×</button></div>`
     :showCi?`<div class="notice slim tap" data-a="openCheckin"><span class="ni">${ic("cal",15)}</span><span class="ell" style="flex:1"><b>War Council</b> <span class="muted">· ${esc(ci.tips[0].t)}</span></span><button class="del" data-a="ciDismiss" aria-label="Dismiss">×</button></div>`:backupDue()?backupNotice():"";
-  return `<div class="today">
-  <header class="vrhead crest141"><div class="axesBar">
-<button type="button" data-a="vrRaven" aria-label="Huginn assistant and daily briefing" title="Ask Huginn">
-<svg viewBox="0 0 40 40" aria-hidden="true">
-<defs><linearGradient id="silver202" x2=".28" y2="1"><stop stop-color="#f1f7fc"/><stop offset=".46" stop-color="#b7cede"/><stop offset=".75" stop-color="#799bb6"/><stop offset="1" stop-color="#c8dce9"/></linearGradient></defs>
-<path fill="url(#silver202)" d="M2 35Q6 29 7 18Q8 8 17 6Q25 4 30 11Q38 13 39 21L29 18L24 19L27 25L23 23L23 30L19 27L16 35L13 31L6 38L9 30Z"/>
-<path fill="#102333" d="M14 10Q22 5 29 13L24 16L20 15ZM28 14L36 18L27 16ZM8 27L15 13L12 24L20 17L13 29L15 23ZM17 27L21 19L21 25L20 23Z"/>
-<path fill="var(--accent-text)" d="M19 11L25 12L22 14Z"/>
-</svg></button>
-<span class="inlay202" aria-hidden="true"></span>
-<img src="axes.webp" alt="VIGR" width="77" height="46" fetchpriority="high">
-<span class="inlay202" aria-hidden="true"></span>
-<button type="button" data-a="go" data-v="settings" aria-label="Settings">
-<svg viewBox="0 0 40 40" aria-hidden="true">
-<path fill="url(#silver202)" fill-rule="evenodd" d="M33.58 16.61L38.42 16.75L38.42 23.25L33.58 23.39L32.00 27.21L35.32 30.73L30.73 35.32L27.21 32.00L23.39 33.58L23.25 38.42L16.75 38.42L16.61 33.58L12.79 32.00L9.27 35.32L4.68 30.73L8.00 27.21L6.42 23.39L1.58 23.25L1.58 16.75L6.42 16.61L8.00 12.79L4.68 9.27L9.27 4.68L12.79 8.00L16.61 6.42L16.75 1.58L23.25 1.58L23.39 6.42L27.21 8.00L30.73 4.68L35.32 9.27L32.00 12.79Z M20 10A10 10 0 1 0 20 30A10 10 0 1 0 20 10"/>
-<path d="M20 14L25 20L20 26L15 20Z" fill="none" stroke="var(--accent-text)" stroke-width="2.2"/>
-</svg></button></div>
-  <div class="ell greeting211" data-fit>${greet}${PROF().name?", "+esc(niceName(PROF().name)):""}</div></header>
-  ${notice}
-  <section class="feature">
-    ${skyFor(Number.isInteger(VP().equip20)&&trials20[VP().equip20] ? "reward-"+trials20[VP().equip20][2]+".webp" : vImage(next,off))}
-    <div class="eyebrow">${esc(vCode(p))} &nbsp; / &nbsp; ${weekLabel(p,w)}</div>
+  const pic=Number.isInteger(VP().equip20)&&trials20[VP().equip20] ? "reward-"+trials20[VP().equip20][2]+".webp" : vImage(next,off);
+  const name=niceName(PROF().name||"");
+  return `<div class="today hall3">
+  <section class="hHero">
+    ${skyFor(pic==="push.webp"?"hall.webp":pic)}
+    <header class="hCrest">
+      <button data-a="vrRaven" aria-label="Ask Huginn"><i></i></button>
+      <span></span><img class="brand211" src="axes.webp" alt="VIGR"><span></span>
+      <button data-a="go" data-v="settings" aria-label="Settings"><i></i></button>
+    </header>
+    <div class="greeting211" data-fit>${greet}${name?",":""}</div>
+    ${name?`<div class="hName" data-fit>${esc(name)}</div>`:""}
+    ${notice}
+    <div class="hSpace"></div>
+    <div class="hCode">${esc(vCode(p))} &nbsp; / &nbsp; ${weekLabel(p,w)}</div>
     <h2 data-fit>${off?off==="rest"?"Rest day":"Recovery":next?esc(next.name):"Week complete"}</h2>
-    <div class="focus ell">${off?"Scheduled · "+fmtDate(tk):next?esc(next.sub||""):"All sessions logged"}</div>
-    <button class="btn begin" ${off?'data-a="go" data-v="recover"':next?`data-a="openDay" data-d="${esc(next.id)}"`:'data-a="go" data-v="train"'}>${off?"Sanctuary":next?`<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1L15 8 3 15Z"/></svg>${current?"Resume":"Start workout"}`:"Review week"}</button>
-    <div class="weekline"><div>${core.map(d=>`<i class="${isSessionDone(p.id,w,d.id)?"complete":next===d&&!off?"next":""}"></i>`).join("")}</div><span>${doneN} of ${core.length} sessions</span></div>
+    <div class="hFocus ell">${off?"Scheduled · "+fmtDate(tk):next?esc(next.sub||""):"All sessions logged"}</div>
+    <button class="hStart begin" ${off?'data-a="go" data-v="recover"':next?`data-a="openDay" data-d="${esc(next.id)}"`:'data-a="go" data-v="train"'}>${off?"Sanctuary":next?`<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1L15 8 3 15Z"/></svg>${current?"Resume":"Start workout"}`:"Review week"}</button>
+    <div class="hWeek"><div>${core.map(d=>`<i class="${isSessionDone(p.id,w,d.id)?"complete":next===d&&!off?"next":""}"></i>`).join("")}</div><span>${doneN} of ${core.length} sessions</span></div>
   </section>
-  <div class="quick">
+  <div class="hQuick">
     <button data-a="addFood" data-today>${ic("food",17)} Log food</button>
     <button data-a="scanOpen" data-today>${ic("scan",17)} Scan</button>
     <button data-a="water" data-v="250" data-today><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2Z"/></svg>+250 ml</button>
   </div>
-  <div class="grid3">
-    <div class="card tap tile" data-a="go" data-v="body"><div class="tiny muted">Weight</div><div class="v num">${lb?kgU(lb.kg).toFixed(1):"—"}<span class="small muted"> ${S.unit}</span></div><div class="tsp">${spark(b.slice(-12).map(x=>kgU(x.kg)),84,18)}</div><div class="small muted ell">${wc!=null?`${fmtSigned(wc)} in 30d`:"Tap to log"}</div></div>
-    <div class="card tap tile" data-a="go" data-v="food"><div class="tiny muted">Food</div><div class="v num">${Math.round(ft.kcal)}<span class="small muted"> kcal</span></div><div class="mbar" style="margin:2px 0"><i style="width:${Math.min(100,ft.kcal/T.kcal*100)}%"></i></div><div class="small muted ell">${Math.max(0,Math.round(T.kcal-ft.kcal))} left</div></div>
-    <div class="card tap tile" data-a="go" data-v="fast"><div class="tiny muted">Fasting</div><div class="v num" data-live="fastMini">${fa?hhmm(Date.now()-fa.start).slice(0,-3):"—"}</div><div class="small muted ell">${(()=>{const fs=fastStreak();return fa?`Goal ${fa.goal}h${fs?` · ${fs}d streak`:""}`:fs?`${fs}-day streak`:"Not fasting";})()}</div></div>
+  <div class="hStats">
+    <button class="hMetric" data-a="go" data-v="body"><div class="tiny muted">Weight</div><div class="v num">${lb?kgU(lb.kg).toFixed(1):"—"}<span class="small muted"> ${S.unit}</span></div><div class="hGraph" ${wc==null?"hidden":""}>${spark(b.slice(-12).map(x=>kgU(x.kg)),84,18)}</div><div class="small muted ell" ${wc!=null?"hidden":""}>${wc!=null?`${fmtSigned(wc)} in 30d`:"Tap to log"}</div></button>
+    <button class="hMetric" data-a="go" data-v="food"><div class="tiny muted">Food</div><div class="v num">${Math.round(ft.kcal)}<span class="small muted"> kcal</span></div><div class="mbar" style="margin:2px 0"><i style="width:${Math.min(100,ft.kcal/T.kcal*100)}%"></i></div><div class="small muted ell" hidden>${Math.max(0,Math.round(T.kcal-ft.kcal))} left</div></button>
+    <button class="hMetric" data-a="go" data-v="fast"><div class="tiny muted">Fasting</div><div class="v num" data-live="fastMini">${fa?hhmm(Date.now()-fa.start).slice(0,-3):"—"}</div><div class="small muted ell">${(()=>{const fs=fastStreak();return fa?`Goal ${fa.goal}h${fs?` · ${fs}d streak`:""}`:fs?`${fs}-day streak`:"Not fasting";})()}</div></button>
   </div>
-  <div class="grid2 halves">
-    <button class="card half" data-a="go" data-v="recover">${vWheel(rd)}<div>Readiness<small>${rd?rd.adv.t:"Check in"}</small></div></button>
-    <button class="card half" data-a="go" data-v="brain"><img src="raven.webp" alt=""><div>Odin’s Wisdom<small>${bCount()}/${GAMES.length} puzzles</small></div></button>
+  <div class="hPair">
+    <button class="hHalf" data-a="go" data-v="recover">${vWheel(rd)}<div>Readiness<small>${rd?rd.adv.t:"Check in"}</small></div></button>
+    <button class="hHalf" data-a="go" data-v="brain"><i class="hBird"></i><div>Odin’s Wisdom<small>${bCount()}/${GAMES.length} puzzles</small></div></button>
   </div>
-  <button class="card flowcard" data-a="openYoga" data-f="${f.id}"><div class="ytitle"><h2>Morning yoga</h2><div class="small ell">${esc(f.name)} · ${yDone?"Done":Math.round(flowSecs(f)/60)+" min"}</div></div>${ic("chev",18)}</button>
+  <button class="hFlow" data-a="openYoga" data-f="${f.id}"><div class="hYoga"><h2>Morning yoga</h2><div class="small ell">${esc(f.name)} · ${yDone?"Done":Math.round(flowSecs(f)/60)+" min"}</div></div>${ic("chev",18)}</button>
 
   </div>`;
 }
@@ -5387,8 +5480,7 @@ function originalImage16(d,off){
 }
 function vWheel(rd,big=false){return `<div class="vwheel ${big?"big":""}" aria-label="Readiness ${rd?+rd.score:"not logged"}" style="--pct:${rd?+rd.score:0}%"><b><i></i></b>${rd?+rd.score:"–"}</div>`}
 function vNav(k){
- const paths={today:"M2 11 12 4l10 7M4 12l8-5 8 5v9H4zM9 21v-7h6v7M9 2l5 4M15 2l-5 4",train:"M4 19 16 7l2 2L6 21zM13 4l3-2 6 6-2 3zM13 4 7 6q0 4 5 5l3-4",food:"M2 12h20q-2 8-10 8T2 12M7 22h10M8 9Q6 7 8 5t0-3M13 9q-2-2 0-4t0-3M18 9q-2-2 0-4",recover:"M12 20Q3 12 12 2q9 10 0 18ZM12 20Q2 21 2 10l5 2M12 20q10 1 10-10l-5 2",progress:"M4 17 7 3h14l-1 5h-4M20 3l-4 17H3l-1-3h12l2 3M9 8h6m-7 4h5"};
- return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[k]}"/></svg>`
+ return `<i class="hallIcon" aria-hidden="true" style="--x:${({today:98,train:264,food:430,recover:599,progress:769})[k]}"></i>`
 }
 function vPanel(title,html,evolution=false){evolution=evolution||["The Raven","Odin’s Intelligence","The Blacksmith"].includes(title);openModal(`<div class="stack"><div class="row between"><h2>${title}</h2><button class="del" data-a="modalClose" aria-label="Close">×</button></div>${html}</div>`,evolution)}
 function vBtn(a,t){return `<button class="btn sm ghost" data-a="vr${a}">${t}</button>`}
@@ -5747,7 +5839,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card"><h3>VIGR · 2.1.1</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card"><h3>VIGR · 3.0.0</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -5851,15 +5943,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Great Hall",i)}</div>`:""}).join("");
  panel17("Ragnarök",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Warrior gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=29;
+const build20=30;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 2.1.1</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 3.0.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("3.0 · The Great Hall","A cinematic home screen, full-width workout button, live rune dial and new Nordic navigation.")}
  ${box17("2.1.1 · Great Hall","The greeting now uses Viking lettering. The same steel axes appear throughout VIGR.")}
  ${box17("2.1 · Huginn","Tap the raven for commands or your daily briefing. Review entries before saving. Tap Huginn during training to log a set. AI chat requires a private server.")}
  ${box17("2.0 · The Great Hall","<p>Updated Great Hall controls. Fixed workout history across cycles, quick set entries after app switching and shortcuts to today’s diary and check-in. Log sets one-handed, resume rests, track physique goals, check daily objectives in the Raven and earn three portraits in Ragnarök.</p><p>New backup checks and weekly reminders. Keep the app open during an update. Active sessions can be resumed.</p>")}
@@ -5875,7 +5968,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("VIGR 2.1.1 is current")
+ }else if(manual)toast("VIGR 3.0.0 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
