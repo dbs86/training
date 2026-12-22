@@ -826,9 +826,9 @@ for (const eventName of ["gesturestart","gesturechange"]) {
 html[data-realm=asgard]{--metal:sepia(.84) saturate(1.35) brightness(1.13)}
 html[data-realm=muspelheim]{--metal:sepia(.8) saturate(2.1) hue-rotate(314deg) brightness(1.13)}
 html[data-realm=niflheim]{--metal:saturate(.32) brightness(1.24)}
-html[data-realm]:not([data-realm=midgard]) #app .axesBar img{filter:var(--metal)}
+html[data-realm]:not([data-realm=midgard]) #app :is(.axesBar img,.brand211){filter:var(--metal)}
 
-#app .axesBar img,.metal20 img{mix-blend-mode:normal;--axe20:6% 0,11% 5%,17% 7%,22% 6%,28% 0,31% 0,50% 76%,69% 0,72% 0,78% 6%,83% 7%,89% 5%,94% 0,97% 10%,98% 23%,96% 35%,91% 47%,82% 58%,82% 38%,80% 28%,77% 22%,74% 20%,57% 79%,50% 99%,43% 79%,26% 20%,23% 22%,20% 28%,18% 38%,18% 58%,9% 47%,4% 35%,2% 23%,3% 10%;clip-path:polygon(var(--axe20));filter:brightness(1.55) drop-shadow(0 1px 4px #000)}
+#app .axesBar img,#app .brand211,.metal20 img{mix-blend-mode:normal;--axe20:6% 0,11% 5%,17% 7%,22% 6%,28% 0,31% 0,50% 76%,69% 0,72% 0,78% 6%,83% 7%,89% 5%,94% 0,97% 10%,98% 23%,96% 35%,91% 47%,82% 58%,82% 38%,80% 28%,77% 22%,74% 20%,57% 79%,50% 99%,43% 79%,26% 20%,23% 22%,20% 28%,18% 38%,18% 58%,9% 47%,4% 35%,2% 23%,3% 10%;clip-path:polygon(var(--axe20));filter:brightness(1.55) drop-shadow(0 1px 4px #000)}
 .metal20 img{mask-image:linear-gradient(90deg,black 50%,transparent 50%)}
 .metal20 img+img{mask-image:linear-gradient(90deg,transparent 50%,black 50%)}
 .today .notice.slim:has([data-a=vrExport]){max-width:56%;padding:3px 5px;gap:4px;font-size:12px}
@@ -870,6 +870,14 @@ html[data-realm]:not([data-realm=midgard]) #app .axesBar img{filter:var(--metal)
 #hug21 .hHead{position:sticky;top:-20px;z-index:1;background:var(--bg);box-shadow:0 0 0 7px var(--bg)}
 #hug21 .hAsk{position:sticky;bottom:0;box-shadow:0 0 0 5px var(--bg)}
 @media(max-height:680px){#hug21{gap:9px;font-size:14px}#hug21 .hTools{padding-bottom:2px}#hug21 .hAnswer,#hug21 .hUser{padding:10px 12px}#hug21 .hHead img{width:40px;height:40px}#hug21 .hHead h2{font-size:20px}}
+</style><style>
+#app .crest141>.greeting211,.ravenBrief h2.greeting211{font:400 clamp(20px,5.8vw,26px)/1.18 Stave,Inter,sans-serif;letter-spacing:.065em;word-spacing:.06em;text-transform:uppercase;font-synthesis:none;text-shadow:0 1px 5px #000,0 1px 12px var(--bg)}
+#app .today[data-fitmode] .crest141>.greeting211{font-size:clamp(18px,5vw,22px);line-height:1.1}
+.ravenBrief h2.greeting211{overflow-wrap:anywhere}
+.brand211{display:block;max-width:100%;height:auto;object-fit:contain}
+.live15:has(.brand211){grid-template-columns:clamp(34px,10vw,49px) repeat(4,minmax(0,1fr));align-items:center}
+.live15 .brand211{width:88%;justify-self:end}
+.live15 span{min-width:0}
 </style></head>
 <body>
 <div id="app"></div>
@@ -1670,23 +1678,10 @@ function nav(){
   const cur=U.view==="brain"?"today":U.view==="fast"?"food":["body","photos"].includes(U.view)?"progress":U.view==="log"?"recover":U.view==="yoga"?(U.yoga&&U.yoga.mob?"recover":"today"):["programmes","edit","editDay"].includes(U.view)?"train":U.view;
   return `<div class="nav"><div class="in">${t.map(([k,l])=>`<button data-a="go" data-v="${k}" class="${cur===k?"on":""}">${vNav(k)}<span>${l}</span></button>`).join("")}</div></div>`;
 }
+const brand211='<img class="brand211" src="axes.webp" alt="VIGR" width="52" height="31">';
 function topbar(title,sub,back,right){
   const rt=right!==undefined?right:(!back?`<button class="icon-btn" data-a="go" data-v="settings" aria-label="Settings">${ICON.gear}</button>`:"");
-  return `<div class="top topc"><div class="tside">${back?`<button class="icon-btn" data-a="${back}" aria-label="Back">${ICON.back}</button>`:`<svg class="axe141" width="43" height="34" role="img" aria-label="VIGR" viewBox="0 0 62 48">
-<defs>
-<linearGradient id="steel141" x2="0" y2="1"><stop stop-color="#fcfeff"/><stop offset=".42" stop-color="#d8efff"/><stop offset=".66" stop-color="#a3bdd2"/><stop offset="1" stop-color="#f3fbff"/></linearGradient>
-<linearGradient id="edge141" x2="1" y2=".5"><stop stop-color="#f8fdff"/><stop offset=".48" stop-color="#a3c3df"/><stop offset="1" stop-color="#527fa1"/></linearGradient>
-<g id="blade141">
-<path fill="url(#edge141)" d="M3 3Q9 8 19 3L22 10Q10 12 9 24Q0 15 3 3Z"/>
-<path fill="#fcfeff" d="M3 3Q4 13 9.7 20L9 24Q0 15 3 3Z"/>
-<path fill="#386384" d="M6 7Q11 9 16 6L17 9Q11 11 9.5 16Z"/>
-<path fill="url(#steel141)" d="M16 3.5L20 2L33 39L31 46H29Z"/>
-<path fill="#54bff2" d="M17 11L19.5 10L30.7 41L29 42Z"/>
-<path fill="#112c40" d="M16 12L21 10L22 12L17 14Z"/>
-</g>
-</defs>
-<use href="#blade141"/><use href="#blade141" transform="translate(62 0) scale(-1 1)"/>
-</svg>`}</div><div class="tmid"><div class="tiny muted ell">${sub||""}</div><h1 class="${back?"ell":"fit"}" ${back?"":"data-fit"}>${title}</h1></div><div class="tside r">${rt||""}</div></div>`;
+  return `<div class="top topc"><div class="tside">${back?`<button class="icon-btn" data-a="${back}" aria-label="Back">${ICON.back}</button>`:brand211}</div><div class="tmid"><div class="tiny muted ell">${sub||""}</div><h1 class="fit" data-fit>${title}</h1></div><div class="tside r">${rt||brand211}</div></div>`;
 }
 
 /* ---------- TODAY ---------- */
@@ -1721,7 +1716,7 @@ function vToday(){
 <path fill="url(#silver202)" fill-rule="evenodd" d="M33.58 16.61L38.42 16.75L38.42 23.25L33.58 23.39L32.00 27.21L35.32 30.73L30.73 35.32L27.21 32.00L23.39 33.58L23.25 38.42L16.75 38.42L16.61 33.58L12.79 32.00L9.27 35.32L4.68 30.73L8.00 27.21L6.42 23.39L1.58 23.25L1.58 16.75L6.42 16.61L8.00 12.79L4.68 9.27L9.27 4.68L12.79 8.00L16.61 6.42L16.75 1.58L23.25 1.58L23.39 6.42L27.21 8.00L30.73 4.68L35.32 9.27L32.00 12.79Z M20 10A10 10 0 1 0 20 30A10 10 0 1 0 20 10"/>
 <path d="M20 14L25 20L20 26L15 20Z" fill="none" stroke="var(--accent-text)" stroke-width="2.2"/>
 </svg></button></div>
-  <div class="ell">${greet}${PROF().name?", "+esc(niceName(PROF().name)):""}</div></header>
+  <div class="ell greeting211" data-fit>${greet}${PROF().name?", "+esc(niceName(PROF().name)):""}</div></header>
   ${notice}
   <section class="feature">
     ${skyFor(Number.isInteger(VP().equip20)&&trials20[VP().equip20] ? "reward-"+trials20[VP().equip20][2]+".webp" : vImage(next,off))}
@@ -1865,7 +1860,7 @@ function vYoga(){
     const f=flowById(U.yoga.flow);const p=f.poses[U.yoga.idx];const nx=f.poses[U.yoga.idx+1];
     const pct=1-U.yoga.left/p.s;const C=2*Math.PI*94;
     const elapsed=f.poses.slice(0,U.yoga.idx).reduce((a,x)=>a+x.s,0)+(p.s-U.yoga.left);
-    return `<div class="top"><button class="icon-btn" data-a="yogaStop" aria-label="Stop">${ICON.back}</button><div class="small muted num">${mmss(elapsed)} / ${mmss(flowSecs(f))}</div><div style="width:40px"></div></div>
+    return `<div class="top"><button class="icon-btn" data-a="yogaStop" aria-label="Stop">${ICON.back}</button><div class="small muted num">${mmss(elapsed)} / ${mmss(flowSecs(f))}</div>${brand211}</div>
     <div class="dots">${f.poses.map((_,i)=>`<i class="${i===U.yoga.idx?"on":i<U.yoga.idx?"dn":""}"></i>`).join("")}</div>
     <div class="yoga-stage"><div class="tiny muted">Pose ${U.yoga.idx+1} of ${f.poses.length}</div><div class="pose" style="margin-top:10px">${esc(p.n)}</div>
       <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="var(--line)" stroke-width="8"/><circle id="yring" cx="100" cy="100" r="94" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg>
@@ -5630,7 +5625,7 @@ function vRaven(){
  const change=rows.find(r=>r.sg?.flat&&r.sg.label==="Hold"&&!r.existing)||rows.find(r=>r.sg&&r.sg.label==="Increase"&&!r.existing)||rows.find(r=>r.sg||r.wt>0);
  const heading=off?off==="rest"?"Rest day":"Recovery day":day?day.name:"Week complete";
  const brief=off?"Your calendar has a "+off+" day scheduled. The next workout can wait.":!day?"All scheduled sessions are complete. Review your week in Odin’s Eye.":current?"Your session is in progress. Resume where you left off.":why;
- vPanel("The Raven",`<div class="ravenBrief"><div class="tiny">${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"})}</div><h2>Good ${hr<12?"morning":hr<18?"afternoon":"evening"}${name?", "+esc(name):""}</h2><div class="small">This week · ${a.week.length} workout${a.week.length===1?"":"s"} · ${sets} sets</div></div>
+ vPanel("The Raven",`<div class="ravenBrief"><div class="tiny">${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"})}</div><h2 class="greeting211">Good ${hr<12?"morning":hr<18?"afternoon":"evening"}${name?", "+esc(name):""}</h2><div class="small">This week · ${a.week.length} workout${a.week.length===1?"":"s"} · ${sets} sets</div></div>
  ${vBtn("Raven","Ask Huginn")}${command20()}<div class="card ravenDay"><div class="tiny">${current?"In progress":off?"Scheduled":day?"Up next":"This week"}</div><h2>${esc(heading)}</h2><p>${brief}</p>
  ${change?`<div class="liftTip"><b>${esc(change.name)} · ${change.wt>0?change.wt+" kg":"Set your weight"}</b><div class="small muted">${change.existing?"Saved session · Review your working weight in Coach.":esc(change.sg?.why||"")}</div></div>`:rows.length?"<p class='small muted'>Log your working weights and reps to start tracking progression.</p>":""}
  ${day?vBtn("RavenStart",current?"Resume workout":"Start workout"):vBtn("Eye","See this week")}</div>
@@ -5752,7 +5747,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card"><h3>VIGR · 2.1.0</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card"><h3>VIGR · 2.1.1</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -5856,15 +5851,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Great Hall",i)}</div>`:""}).join("");
  panel17("Ragnarök",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Warrior gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=28;
+const build20=29;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 2.1.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 2.1.1</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("2.1.1 · Great Hall","The greeting now uses Viking lettering. The same steel axes appear throughout VIGR.")}
  ${box17("2.1 · Huginn","Tap the raven for commands or your daily briefing. Review entries before saving. Tap Huginn during training to log a set. AI chat requires a private server.")}
  ${box17("2.0 · The Great Hall","<p>Updated Great Hall controls. Fixed workout history across cycles, quick set entries after app switching and shortcuts to today’s diary and check-in. Log sets one-handed, resume rests, track physique goals, check daily objectives in the Raven and earn three portraits in Ragnarök.</p><p>New backup checks and weekly reminders. Keep the app open during an update. Active sessions can be resumed.</p>")}
  ${box17("1.7 · Mjölnir","<p>Five-day programme, Valhalla, Mímir, the Armoury, Raid mode, Huginn, Banquet and live workout cues.</p>")}
@@ -5879,7 +5875,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("VIGR 2.1.0 is current")
+ }else if(manual)toast("VIGR 2.1.1 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
@@ -6318,7 +6314,7 @@ function vault14(){
 }
 async function offline14(){
  let text="Offline copy unavailable. Reload online to retry.";
- try{const reg=await navigator.serviceWorker.getRegistration(),names=await caches.keys(),name=names.find(n=>n==="dbs-cobalt-"+reg.scope+"vigr28"+(PRIVATE_ART?"private":"public"));if(name){const c=await caches.open(name);if((await c.match(new URL("index.html",reg.scope).href))?.headers.get("content-type")?.includes("text/html"))text="Offline app saved · online food searches still need a connection."}}catch{}
+ try{const reg=await navigator.serviceWorker.getRegistration(),names=await caches.keys(),name=names.find(n=>n==="dbs-cobalt-"+reg.scope+"vigr29"+(PRIVATE_ART?"private":"public"));if(name){const c=await caches.open(name);if((await c.match(new URL("index.html",reg.scope).href))?.headers.get("content-type")?.includes("text/html"))text="Offline app saved · online food searches still need a connection."}}catch{}
  if($("#cache14"))$("#cache14").textContent=text
 }
 async function restore14(txt){
@@ -6515,7 +6511,7 @@ function elapsed15(){return Math.max(0,Math.floor((Date.now()-(S.active?.start||
 function energy15(seconds,kg){return !kg||seconds>14400?"—":"≈"+Math.round(kg*3.5*seconds/3600)}
 function live15(st){
  const kg=kg15(),sec=elapsed15(),ratio=st.total?Math.round(st.done/st.total*100):0;
- return `<button class="live15" data-a="vrStats15" aria-label="Live session statistics and calorie estimate">
+ return `<button class="live15" data-a="vrStats15" aria-label="Live session statistics and calorie estimate">${brand211}
  <span><small>Time</small><b id="battleTime">${mmss(sec)}</b></span>
  <span><small>Kg lifted</small><b>${Math.round(st.vol).toLocaleString("en-GB")}</b></span>
  <span><small>Est. kcal</small><b id="energy15" data-kg="${kg}">${energy15(sec,kg)}</b></span>
