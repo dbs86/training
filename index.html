@@ -33,7 +33,7 @@ h1{font-size:30px}h2{font-size:21px}h3{font-size:17px}
 .num{font-variant-numeric:tabular-nums}
 .row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.wrapx{flex-wrap:wrap}
 .stack>*+*{margin-top:12px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.card{background:var(--ink31);border:1px solid transparent;border-radius:11px;padding:16px;box-shadow:0 6px 16px #0002}
 .card.tap{cursor:pointer;transition:transform .12s}.card.tap:active{transform:scale(.985)}
 .hero{background:var(--accent);color:var(--accent-ink);border:none}
 .hero .muted{color:inherit;opacity:.78}
@@ -881,7 +881,7 @@ html[data-realm]:not([data-realm=midgard]) #app :is(.axesBar img,.brand211){filt
 </style><style>
 /* Great Hall. Size each section against the space left after the tab bar and safe areas. */
 #app .wrap.todayw{padding:0 0 var(--music-space,0px);container-type:size;max-width:580px}
-#app .wrap.todayw .hall3{--edge:4.2cqw;--rule:1px solid #a6cce344;--ice:var(--accent-text);display:grid;grid-template-columns:100%;grid-template-rows:54fr 8.5fr 11.5fr 14.5fr 11.5fr;gap:0;padding:0 var(--edge);isolation:isolate;color:#f6f9ff}
+#app .wrap.todayw .hall3{--edge:4.2cqw;--ice:var(--accent-text);display:grid;grid-template-columns:100%;grid-template-rows:54fr 8.5fr 11.5fr 14.5fr 11.5fr;gap:0;padding:0 var(--edge);isolation:isolate;color:#f6f9ff}
 .hHero{display:flex;flex-direction:column;position:relative;isolation:isolate;padding-top:env(safe-area-inset-top)}
 #app .hall3 .hHero .vrportrait{inset:0 calc(-1 * var(--edge)) 0;mask:none;opacity:1;background-size:cover;background-position:65% 20%;z-index:-1}
 #app .hall3 .hHero .vrportrait:after{background:linear-gradient(180deg,var(--bg),transparent 28%,transparent 51%,var(--bg) 98%),linear-gradient(90deg,#001325cc,transparent 75%)}
@@ -894,7 +894,7 @@ html[data-realm]:not([data-realm=midgard]) #app :is(.axesBar img,.brand211){filt
 .hCrest span:before{content:"";display:block;width:5px;height:5px;background:#aac2d5;transform:translateY(-2px) rotate(45deg)}
 .hCrest img{width:min(24cqw,14cqh);filter:brightness(1.55) drop-shadow(0 3px 3px #000);clip-path:polygon(0 0,35% 0,50% 75%,65% 0,100% 0,100% 41%,73% 41%,52% 100%,48% 100%,27% 41%,0 41%)}
 .hCrest button{width:44px;height:44px;display:grid;place-items:center;padding:0}
-.hCrest i,.hallIcon,.hBird,.hFlow:before,.hall3 .vwheel:before{display:block;background-image:url(hall-icons.webp);background-repeat:no-repeat}
+.hCrest i,.hallIcon,.hBird,.hFlow:before,.vwheel:before{display:block;background-image:url(hall-icons.webp);background-repeat:no-repeat}
 .hCrest i{width:42px;aspect-ratio:1;background-size:852% auto;background-position:5.3% 2.7%;mask:radial-gradient(ellipse 52% 38%,black 60%,transparent)}
 .hCrest button:last-child i{background-position:97.8% 2.7%;mask:radial-gradient(circle,black 30%,transparent 52%)}
 .hHero :is(.greeting211,.hName,h2){font:400 min(5.4cqw,3.1cqh)/1.2 Stave,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 9px #001321;white-space:nowrap;overflow:hidden;width:59%;margin:0}
@@ -911,10 +911,10 @@ html[data-realm]:not([data-realm=midgard]) #app :is(.axesBar img,.brand211){filt
 .hWeek div,.hWeek i{flex:1}
 .hWeek i{height:4px;border-radius:4px;background:#90abb957}
 .hWeek .complete{background:var(--ice);box-shadow:0 0 7px var(--ice)}
-.hQuick,.hStats,.hPair{border-top:var(--rule);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+.hQuick,.hStats,.hPair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
 .hQuick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.48cqh;font-size:clamp(12px,3.5cqw,16px);min-height:44px;padding:0}
 .hQuick svg{width:min(3.3cqh,25px);height:min(3.3cqh,25px)}
-.hQuick button+button,.hMetric+.hMetric,.hHalf+.hHalf{border-left:var(--rule)}
+
 .hMetric{padding:0 0 0 4cqw;display:grid;gap:.55cqh;text-align:left}
 .hMetric:first-child{padding-left:1.6cqw}
 .hMetric .tiny,.hHalf>div:last-child{text-transform:uppercase;font-weight:550;letter-spacing:.08em;font-size:clamp(10px,2.8cqw,13px)}
@@ -923,15 +923,15 @@ html[data-realm]:not([data-realm=midgard]) #app :is(.axesBar img,.brand211){filt
 .hMetric .v .small{color:inherit}
 .hMetric .mbar,.hGraph svg{width:85%;max-height:2cqh}
 .hMetric .mbar{height:5px}
-.hPair{grid-template-columns:1fr 1fr;border-bottom:var(--rule)}
+.hPair{grid-template-columns:1fr 1fr;}
 .hHalf{display:flex;align-items:center;gap:2cqw;padding:0;text-align:left;min-width:0}
 .hHalf small{display:block;letter-spacing:0;text-transform:none;font-weight:450;color:var(--ice);font-size:clamp(10px,3cqw,16px);margin-top:.5cqh}
 .hBird,.hall3 .vwheel{flex:none;width:min(23cqw,12.5cqh);aspect-ratio:1}
 .hBird{background-size:377% auto;background-position:0 61.45%;mask:radial-gradient(ellipse,black 45%,transparent 74%)}
 .hall3 .vwheel{background:#07111b;font-size:min(6cqw,3.4cqh)}
-.hall3 .vwheel:before{background-size:405.72% auto;background-position:35.2% 58.82%;opacity:.95;mask:radial-gradient(circle,transparent 32%,black 34% 60%,transparent 62%)}
-.hall3 .vwheel b{background:var(--ice);border-radius:50%;mask:radial-gradient(closest-side,transparent 93%,black 95%),conic-gradient(black var(--pct),transparent 0);mask-composite:intersect}
-.hall3 .vwheel i{display:none}
+.vwheel:before{background-size:405.72% auto;background-position:35.2% 58.82%;opacity:.95;mask:radial-gradient(circle,transparent 32%,black 34% 60%,transparent 62%)}
+.vwheel b{background:var(--ice);border-radius:50%;mask:radial-gradient(closest-side,transparent 93%,black 95%),conic-gradient(black var(--pct),transparent 0);mask-composite:intersect}
+.vwheel i{display:none}
 .hFlow{position:relative;isolation:isolate;border-radius:9px;border:1px solid #a5d8ff24;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:0 3cqw;background:var(--surface);margin:1.45cqh 0;overflow:hidden}
 .hFlow:before{content:"";position:absolute;inset:0 0 0 22%;z-index:-1;background-position:left bottom;background-size:221% 487%;mask:linear-gradient(90deg,transparent,black 58%)}
 .hFlow svg{opacity:0}
@@ -977,6 +977,68 @@ html[data-realm=muspelheim] :is(.hFlow:before,.hBird,.on .hallIcon){filter:sepia
 html[data-realm=asgard] :is(.hFlow:before,.hBird,.on .hallIcon){filter:sepia(.65)}
 @container (height < 630px){.hHalf small{font-size:10px}.hHero .notice.slim{font-size:11px}}
 @media(orientation:landscape) and (max-height:540px) and (min-width:650px){.hHalf small{font-size:11px}.hHalf>div:last-child{max-width:110px}}
+
+</style><style>
+/* Realm artwork, shared materials and navigation */
+:root{
+ --steel31:repeating-linear-gradient(147deg,#eafaff08 0,transparent 1px 3px),linear-gradient(168deg,#fff2,transparent 40%,#0005),linear-gradient(135deg,var(--accent),var(--surface));
+ --slate31:linear-gradient(158deg,color-mix(in srgb,var(--surface2) 62%,var(--bg)),color-mix(in srgb,var(--surface) 60%,var(--bg)));
+ --ink31:linear-gradient(145deg,color-mix(in srgb,var(--surface) 80%,var(--bg)),color-mix(in srgb,var(--surface) 32%,var(--bg)));
+ --sheen31:inset 0 1px 0 #d6edff16,0 3px 10px #0002
+}
+#app:not([data-screen=today]){--scene:66.55%}
+#app:is([data-screen=train],[data-screen=programmes],[data-screen=edit],[data-screen=editDay],[data-screen=random],[data-screen=planGen],[data-screen=session]){--scene:.4%}
+#app:is([data-screen=food],[data-screen=fast]){--scene:33.5%}
+#app:is([data-screen=progress],[data-screen=body],[data-screen=photos],[data-screen=tests],[data-screen=settings],[data-screen=brain],[data-screen=bloods]){--scene:99.6%}
+#app .top{position:relative;isolation:isolate}
+#app .top.topc{min-height:clamp(77px,23vw,122px);margin-block:-12px 11px;gap:8px}
+#app .top:before{content:"";position:absolute;pointer-events:none;inset:-6px -16px;z-index:-1;background:url(halls31.webp) center var(--scene,66.55%)/100% 406% no-repeat;mask:linear-gradient(transparent,#000 16%,#000 66%,transparent)}
+#app .top:after{content:"";position:absolute;pointer-events:none;inset:-6px -16px;z-index:-1;background:linear-gradient(90deg,var(--bg),transparent 75%,#0006);mask:linear-gradient(transparent,#000 20% 75%,transparent)}
+html[data-realm=muspelheim] #app .top:before{filter:sepia(.85) hue-rotate(318deg) saturate(1.85)}
+html[data-realm=asgard] #app .top:before{filter:sepia(.5) hue-rotate(310deg) saturate(.8)}
+html[data-realm=niflheim] #app .top:before{filter:grayscale(.82)}
+#app .top .tmid{text-shadow:0 1px 4px #000,0 2px 14px #000}
+#app .top.topc h1{font-size:clamp(23px,6.9vw,34px)!important;letter-spacing:.06em}
+#app .top .tiny{color:#d3e8f7;margin-bottom:5px}
+#app .top .icon-btn{background:none;border:0;color:#e1effb;filter:drop-shadow(0 1px 4px #000)}
+#app .top .icon-btn[data-v=settings]{background:url(hall-icons.webp) 97.8% 2.7%/852% auto;mask:radial-gradient(circle,#000 30%,transparent 52%)}
+#app .top .icon-btn[data-v=settings] svg{display:none}
+#app .top .brand211{filter:brightness(1.9)}
+#app .wrap>.seg{background:none;padding:0;gap:1px}
+#app .wrap>.seg button{min-width:0;padding:0 2px;height:40px;font-size:clamp(11px,3.4vw,14px);font-weight:550}
+#app .wrap>.seg.s5 button{font-size:clamp(10px,3.05vw,13px)}
+#app .wrap>.seg .on{background:linear-gradient(transparent,var(--accent-soft));color:var(--accent-text);box-shadow:none;border-radius:6px;position:relative}
+#app .wrap>.seg .on:after{position:absolute;content:"";bottom:0;height:2px;background:currentColor;left:20%;right:20%;border-radius:3px;box-shadow:0 0 9px currentColor}
+.card,.stat,.seg,.btn,.hero17,.banner15{border-radius:11px}
+.waterKeys{border-top:0;padding-top:2px}
+.stat,.seg{background:color-mix(in srgb,var(--surface) 66%,var(--bg))}
+.btn:not(.ghost,.line,:disabled){background:var(--steel31);color:white;box-shadow:inset 0 1px 1px #dcf7ff77,0 3px 8px #0003;text-shadow:0 1px 4px #0008}
+.btn.ghost,.btn.line{background:var(--slate31);border-color:transparent;box-shadow:var(--sheen31);font-weight:590}
+.btn.sm{border-radius:9px}
+.btn.ghost:active,.btn.line:active,.card.tap:active{filter:brightness(1.35)}
+.sheet{background:linear-gradient(160deg,var(--surface),transparent 155px),var(--bg);box-shadow:0 -12px 45px #0006;border-radius:18px 18px 0 0}
+.modal:not(.evolution){background:#000a12b8;backdrop-filter:blur(5px)}
+.sheet>.row:first-child h2,.sheet>.stack>.row:first-child h2{letter-spacing:-.035em}
+.sheet .hero17,.banner15{box-shadow:var(--sheen31)}
+#app .pantryNav,#app .pantryNav button,.live15 span+span{border:none;background:none}
+#app .pantryNav{padding:0}
+#app .pantryNav button{color:var(--text);font-weight:500}
+#app .pantryNav svg{color:var(--accent-text)}
+#app .wrap>.bar17{background:var(--slate31);border:0;border-radius:10px}
+#app .wrap>.bar17 .btn.ghost{background:none;box-shadow:none;color:var(--accent-text)}
+#app .day{position:relative;isolation:isolate;overflow:hidden;min-height:90px;padding:14px 12px 14px 29%;background:var(--ink31)}
+#app .day .vthumb{position:absolute;inset:0 auto 0 0;z-index:-1;height:100%;width:34%;border-radius:0;mask:linear-gradient(90deg,black 25%,transparent)}
+#app .day.upnext{border-color:transparent;box-shadow:inset 3px 0 var(--accent-text);background:linear-gradient(110deg,var(--surface2),var(--surface))}
+#app .day h3{font-size:18px;line-height:1.2}
+#app .day .small{font-size:13px;line-height:1.4}
+#app .card:has(.programme-name){background:linear-gradient(105deg,var(--surface) 25%,transparent),linear-gradient(#00111b88,#00111baa),url(fjell.webp) center/cover}
+#app .live15{background:var(--slate31);border:none;box-shadow:var(--sheen31)}
+#app .live15 small{color:var(--muted);letter-spacing:.03em}
+#app[data-screen=session] .top:before{opacity:.54}
+#app .vrow{border:0}
+#app .bico{background:radial-gradient(ellipse,var(--accent-soft),transparent 72%);color:var(--accent-text)}
+@media(max-width:380px){#app .top:before,#app .top:after{inset-inline:-10px}#app .day{padding-left:26%}#app .day h3{font-size:16px}}
+@media(max-height:520px){#app .top.topc{min-height:56px}}
 
 </style></head>
 <body>
@@ -2084,7 +2146,7 @@ function vSettings(){
   const nOK=typeof Notification!=="undefined";const perm=nOK?Notification.permission:"unsupported";
   const sp=S.spotify;
   return `${topbar("Settings","VIGR","goToday")}
-  <div class="stack">${identity14()}<button id="flag20" hidden data-a="vrV20" data-task="update"></button><div class="grid2 x17">${btn20("changes","Bifröst · 2.0")}${btn20("preview","Replay opening")}</div>${realmRow16()}${vBtn("Vault","The Vault · Backup & transfer")}${vSettingsCard()}
+  <div class="stack">${identity14()}<button id="flag20" hidden data-a="vrV20" data-task="update"></button><div class="grid2 x17">${btn20("changes","Bifröst · 3.1")}${btn20("preview","Replay opening")}</div>${realmRow16()}${vBtn("Vault","The Vault · Backup & transfer")}${vSettingsCard()}
    <div class="card"><label class="l">You</label>
      <div class="grid2"><div><label class="l tiny">Name</label><input class="f" autocomplete="given-name" placeholder="Your first name" value="${esc(PROF().name||"")}" data-in="prof" data-k="name"></div><div><label class="l tiny">Age</label><input class="f num" inputmode="numeric" value="${PROF().age}" data-in="prof" data-k="age"></div></div>
      <label class="l tiny" style="margin-top:10px">Sex</label><div class="seg">${[["m","Male"],["f","Female"]].map(([k,l])=>`<button class="${PROF().sex===k?"on":""}" data-a="profSex" data-s="${k}">${l}</button>`).join("")}</div>
@@ -5839,7 +5901,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card"><h3>VIGR · 3.0.0</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card"><h3>VIGR · 3.1.0</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -5943,15 +6005,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Great Hall",i)}</div>`:""}).join("");
  panel17("Ragnarök",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Warrior gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=30;
+const build20=31;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 3.0.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 3.1.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("3.1 · Across the realms","New artwork for each hall, a cleaner home screen and matching controls throughout VIGR.")}
  ${box17("3.0 · The Great Hall","A cinematic home screen, full-width workout button, live rune dial and new Nordic navigation.")}
  ${box17("2.1.1 · Great Hall","The greeting now uses Viking lettering. The same steel axes appear throughout VIGR.")}
  ${box17("2.1 · Huginn","Tap the raven for commands or your daily briefing. Review entries before saving. Tap Huginn during training to log a set. AI chat requires a private server.")}
@@ -5968,7 +6031,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("VIGR 3.0.0 is current")
+ }else if(manual)toast("VIGR 3.1.0 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
