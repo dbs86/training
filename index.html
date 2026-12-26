@@ -1081,6 +1081,102 @@ button.pick40{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:lef
 #app .heat.year40{grid-template-columns:repeat(13,minmax(0,1fr))!important;gap:4px}
 #app .hCode.r40{font-size:clamp(10px,2.45cqw,13px);letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:360px){.actions40 .btn{font-size:12px}.move40{font-size:12px}.banner40{min-height:132px}}
+</style><style>
+/* VIGR 4.1 */
+:root{--soft41:color-mix(in srgb,var(--surface) 68%,var(--bg));--rule41:color-mix(in srgb,var(--muted) 18%,transparent)}
+#app,.sheet{font-variant-numeric:tabular-nums}
+#app .nav{background:color-mix(in srgb,var(--bg) 96%,transparent);border-top:1px solid var(--rule41);box-shadow:none}
+#app .nav .in button{color:var(--muted);gap:5px;font-size:clamp(10px,2.8vw,12px);font-weight:500;letter-spacing:.01em}
+#app .nav button svg{width:24px;height:24px;filter:none}
+#app .nav .in button.on{color:var(--accent-text)}
+#app .nav .on:after{display:none}
+#app .top.topc{margin-bottom:5px}
+#app .top:before{opacity:.72}
+#app .wrap>.seg{border-radius:0;border-bottom:1px solid var(--rule41);margin-bottom:10px}
+#app .wrap>.seg button.on{background:none;color:var(--text)}
+#app .wrap>.seg .on:after{color:var(--accent-text);box-shadow:none;left:12%;right:12%}
+#app .hHero .hStart,.btn:not(.ghost,.line,:disabled){background:var(--accent-text);color:#06121b;border:0;text-shadow:none;box-shadow:none;font-weight:680}
+#app .hHero .hStart{border-radius:10px;font-size:clamp(16px,4.15cqw,20px);letter-spacing:-.015em}
+#app .hWeek{color:#bccdda}
+#app .hWeek .next{background:var(--accent-text)}
+#app .hWeek .complete{background:var(--sage);box-shadow:none}
+#app .hHero .hCode{letter-spacing:.155em;font-size:clamp(10px,2.8cqw,13px);color:#d0e6f3}
+#app .hHalf>div:last-child{font-size:clamp(12px,3.38cqw,15px);letter-spacing:-.01em;text-transform:none;font-weight:620}
+#app .hHalf small{color:var(--muted)}
+#app .hFlow{box-shadow:none;border:none;border-radius:12px}
+#app .hStats .mbar{height:3px}
+#app .hScan svg{width:24px;height:24px}
+#app .wrap .card:not(.tap,.eTool,.day,.banner15,.hero17,.pick40,.evoCard):not([style*="background"]){background-color:var(--soft41);box-shadow:none;border-color:transparent}
+.btn.ghost,.btn.line{background:var(--surface);box-shadow:none;font-weight:550}
+#app .wrap .btn.ghost,.sheet .btn.ghost{box-shadow:none}
+#app .wrap>.stack{gap:13px}
+#app .rail41{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+#app .rail41 button,#app .lead41 .actions40 button,#app .forge41>.btn.ghost{display:flex;align-items:center;justify-content:center;gap:7px;padding:0;background:none;box-shadow:none;min-height:44px;font-size:14px;font-weight:550;color:var(--accent-text)}
+#app .title41,#app .rail41 h3{font-size:19px;font-weight:650;letter-spacing:-.032em}
+#app .title41{margin:12px 0 0}
+#app .wrap>.stack.forge41{gap:9px}
+#app .lead41{box-shadow:none;background:var(--soft41);border-radius:13px}
+#app .lead41 .actions40{padding:2px 6px;gap:0}
+#app .lead41 .actions40 button{font-size:13px}
+#app .lead41 .banner40{min-height:clamp(130px,35vw,180px)}
+#app .lead41 .banner40 h2{font-size:clamp(20px,6vw,30px)}
+#app .lineup41{display:grid;gap:0}
+#app .lineup41 .day{display:flex;align-items:center;gap:13px;min-height:82px;width:100%;text-align:left;border-radius:0;background:none;border:0;border-bottom:1px solid var(--rule41);padding:10px 0;box-shadow:none}
+#app .lineup41 .day .vthumb{position:static;mask:none;width:62px;height:62px;object-fit:cover;border-radius:10px;flex-shrink:0;object-position:70% 24%}
+#app .lineup41 .day h3{font-size:17px;font-weight:620;letter-spacing:-.02em}
+#app .lineup41 .day.upnext h3{color:var(--accent-text)}
+#app .lineup41 .day .small.ell{white-space:normal;margin-top:4px;font-size:12.5px}
+#app .lineup41 .day:after{position:static;content:"";display:block;height:8px;width:8px;flex:none;border:solid var(--muted);border-width:1.5px 1.5px 0 0;transform:rotate(45deg);background:none;margin-right:6px}
+.tools41{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#app .library40{background:linear-gradient(90deg,#03101cf5,#03101cd1 50%,#03101c33),linear-gradient(transparent 28%,#03101ccd),var(--cover) 75% 14%/cover;padding:19px 15px 14px}
+#app .library40 h3{font-size:21px;letter-spacing:-.03em}
+#app .library40 .actions40{margin-top:20px}
+#app .library40 .pill:not(.ok,.acc){padding:0;background:none;color:#ccdae3;border:none}
+#app .library40 .pill+.pill:not(.ok,.acc):before{content:"·";padding-right:6px}
+#app .card.dailyRings{background:var(--soft41);padding:18px 16px}
+.balance41{display:flex;align-items:end;justify-content:space-between;margin-bottom:10px}
+.balance41 small{font-size:12px;color:var(--muted);font-weight:500}
+.balance41 strong{display:block;font-size:33px;letter-spacing:-.045em;font-weight:620;line-height:1.24}
+.balance41 strong span,.balance41 .small{font-size:13px;letter-spacing:0;font-weight:500;padding-bottom:4px}
+.macro41{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:20px 0}
+.macro41>div{display:grid;grid-template-columns:auto auto;align-items:baseline;gap:5px 2px;font-size:12px;letter-spacing:-.015em}
+.macro41 b{text-align:right;font-size:13px}
+.macro41 small,.waterKeys small{color:var(--muted);font-size:11px;font-weight:450}
+.macro41 .mbar{grid-column:1/-1;height:3px;margin:0}
+.macro41 .mbar i,.dailyRings>.mbar i{background:var(--accent-text)}
+.waterKeys small{display:block;margin-top:2px}
+#app .waterKeys{font-size:14px;font-weight:550;border-top:1px solid var(--rule41);padding-top:12px}
+#app .waterKeys .btn{background:var(--surface2);color:var(--accent-text);padding:6px 10px;min-height:40px}
+#app .pantryNav{margin-top:-8px}
+#app .pantryNav button{color:var(--muted)}
+#app .eGrid .eTool{background:var(--soft41);border:none;box-shadow:none}
+#app .wrap .stat{background:transparent}
+@media(max-width:365px){.macro41{gap:12px}.macro41>div{grid-template-columns:1fr}.macro41 b{text-align:left}#app .waterKeys .btn{padding:5px;font-size:12px}#app .rail41 button{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.lineup41 .day,.hHero .hStart,.nav button{transition:opacity .14s ease,transform .14s ease}.lineup41 .day:active,.nav button:active{opacity:.68;transform:scale(.985)}}
+
+
+#app .hall3 .hHalf .hBird,#app .hall3 .hHalf .vwheel{width:min(19cqw,11cqh)}
+#app .hPair{column-gap:2%}
+#app .hHalf>div:last-child{font-size:clamp(11px,3.22cqw,15px)}
+#app .hMetric .idle41{font-size:clamp(15px,4.4cqw,19px);line-height:1.3}
+#app .hMetric .small.ell{color:var(--muted)}
+#app .hWeek .next{background:transparent;box-shadow:inset 0 0 0 1px var(--accent-text)}
+#app .hWeek .complete{background:var(--accent-text)}
+#app .live15{background:var(--surface);padding-block:9px;border-radius:10px}
+#app .wrap>.live15+.bar17{background:none;margin:0;padding:0;min-height:44px}
+#app .wrap>.live15+.bar17 button{padding-inline:4px}
+#app .wrap .swipe.card{background:none!important;padding:0;box-shadow:none;border:none}
+#app .swipe .coach17{padding:3px 0 3px 12px;border-left:2px solid var(--accent-text);border-radius:0;background:none}
+#app .swipe .note{background:none;padding:0;color:var(--muted);line-height:1.45}
+#app .swipe .workrow{background:var(--soft41)}
+#app .swipe .swap14{min-height:40px;margin:0}
+#app .footnav .btn:not(.ghost){background:var(--accent-text);color:#041420;text-shadow:none}
+#app .wrap .counter{margin-block:0}
+#app .wrap .dots{margin-bottom:13px}
+#app .forge41 .lineup41 .day{min-height:75px;padding:8px 0}
+#app .lineup41 .day .vthumb{height:56px;width:56px}
+@media(max-width:360px){#app .macro41>div{gap:3px}#app .hHalf>div:last-child{font-size:11px}}
+
 </style></head>
 <body>
 <div id="app"></div>
@@ -1483,15 +1579,13 @@ function locked40(p,w,d){return isSessionDone(p.id,w,d)||Object.values(S.logs?.[
 function btn40(a,label,attrs="",main=false){return `<button class="btn sm ${main?"":"ghost"}" data-a="yr40" data-op="${a}" ${attrs}>${label}</button>`}
 function banner40(w,sub,title,line){return `<div class="banner40" style="--pic40:url(${pic40(w)})"><small>${sub}</small><h2>${title}</h2><span>${line}</span></div>`}
 function forge40(p,w){
- const active=p.id===R40,n=active?w:W(P40),b=phase40(n),isBreak=paused40(p);
- const actions=`<div class="actions40"><button class="btn ghost sm" data-a="go" data-v="programmes">Library</button>${btn40("pause",isBreak?"Resume":"Pause")}${btn40("history","History")}</div>`;
- if(!active)return `<div class="hub40">${banner40(n,"2027 · 52 WEEKS","Ragnarök",n===1?"Starts 28 Dec 2026 · 5 days":"Resume at week "+n)}<div class="actions40">${btn40("preview","Preview",'data-p="'+R40+'"')}<button class="btn sm" data-a="pickProg" data-p="${R40}">${S.progWeek[R40]?"Resume":"Start"} Ragnarök</button></div></div>${actions}`;
- const cnt=count40(p,w),easy=isDeload(p,w);
- return `<div class="hub40">${banner40(w,"RAGNARÖK · WEEK "+w+" / 52",b.name,isBreak?"Paused · progress saved":cnt===5&&w===52?"Final week complete":cnt+"/5 sessions · "+(easy?"Deload":effort40(w)+" RIR"))}
- <div class="actions40">${btn40("year","52 weeks","",true)}${btn40("brief","Week guide")}${btn40("review","Review")}</div></div>
- ${actions}
+ const r=p.id===R40,b=phase40(w),paused=paused40(p),n=count40(p,w);
+ return `<div class="rail41"><button data-a="go" data-v="programmes">${ic("swap",16)} Programme library</button>${btn40("history","History")}</div>
+ ${r?`<div class="hub40 lead41">${banner40(w,"WEEK "+String(w).padStart(2,"0")+" / 52",b.name,paused?"Paused · progress saved":n+" of 5 sessions  ·  "+(isDeload(p,w)?"Recovery":effort40(w)+" RIR"))}
+ <div class="actions40">${btn40("year","52 weeks")}${btn40("brief","Week guide")}${btn40("review","Review")}</div></div>
  ${checkpoints40.includes(w)?btn40("light",lite40(w)?"Recovery week · switch to normal":"Recovery check · take a lighter week"):""}
- ${w===52&&cnt===5?'<button class="btn" data-a="cycleNew">Start another cycle</button>':""}`
+ ${w===52&&n===5?'<button class="btn" data-a="cycleNew">Start another cycle</button>':""}`:""}
+ ${paused?btn40("pause","Resume programme","",true):""}`
 }
 function showYear40(){
  const w=W(P40);
@@ -1501,7 +1595,7 @@ function showYear40(){
 }
 function preview40(p,w,m=60){
  const r=p.id===R40,b=phase40(w),modeBtns=day=>[35,60,75].map(x=>btn40(day?"launch":"preview",modes40[x]+" · "+x,`data-p="${esc(p.id)}" data-w="${w}" data-m="${x}" data-d="${day}"`,x===m)).join("");
- vPanel(esc(p.name),`${r?banner40(w,"WEEK "+w+" · "+date40(day40(w)),b.name,(isDeload(p,w)?"Recovery · ":"")+effort40(w)+" reps in reserve"):"<h3>Week "+w+"</h3>"}
+ vPanel(esc(p.name),`${p.id==="mjolnir"?bt17("guide","Programme guide"):""}${r?banner40(w,"WEEK "+w+" · "+date40(day40(w)),b.name,(isDeload(p,w)?"Recovery · ":"")+effort40(w)+" reps in reserve"):"<h3>Week "+w+"</h3>"}
  <div class="actions40">${w>1?btn40("preview","‹ Week",`data-p="${esc(p.id)}" data-w="${w-1}" data-m="${m}"`):""}${r?btn40("year","All phases"):""}${w<p.weeks?btn40("preview","Week ›",`data-p="${esc(p.id)}" data-w="${w+1}" data-m="${m}"`):""}</div>
  ${r?`<div class="small muted">${b.aim} · ${b.cardio}</div><div class="actions40">${modeBtns("")}</div>`:""}
  ${p.days.map((d,i)=>{const groups=r?template40(i,w,m,lite40(w)):sessionFor(p,d.id,w);return `<details class="card" ${i===0?"open":""}><summary>${esc(d.name)} · ${groups.reduce((a,g)=>a+g.ex.length,0)} exercises</summary>
@@ -2106,22 +2200,22 @@ function vToday(){
     ${name?`<div class="hName" data-fit>${esc(name)}</div>`:""}
     ${notice}
     <div class="hSpace"></div>
-    <div class="hCode ${p.id===R40?"r40":""}">${p.id===R40?`Ragnarök · W${w}/52 · ${phase40(w).name}`:`${esc(vCode(p))} &nbsp; / &nbsp; ${weekLabel(p,w)}`}</div>
+    <div class="hCode ${p.id===R40?"r40":""}">${p.id===R40?`Ragnarök  /  Week ${String(w).padStart(2,"0")}`:`${esc(vCode(p))} &nbsp; / &nbsp; ${weekLabel(p,w)}`}</div>
     <h2 data-fit>${off?off==="rest"?"Rest day":"Recovery":next?esc(next.name):paused40(p)?"Paused":p.id===R40&&w===52?"Complete":"Week complete"}</h2>
     <div class="hFocus ell">${off?"Scheduled · "+fmtDate(tk):next?esc(next.sub||""):paused40(p)?"Your week is saved":"All sessions logged"}</div>
     <button class="hStart begin" ${off?'data-a="go" data-v="recover"':next?`data-a="openDay" data-d="${esc(next.id)}"`:'data-a="go" data-v="train"'}>${off?"Sanctuary":next?`<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1L15 8 3 15Z"/></svg>${current?"Resume":"Start workout"}`:paused40(p)?"Open Forge":"Review week"}</button>
     <div class="hWeek"><div>${core.map(d=>`<i class="${isSessionDone(p.id,w,d.id)?"complete":next===d&&!off?"next":""}"></i>`).join("")}</div><span>${doneN} of ${core.length} sessions</span></div>
   </section>
   <div class="hStats">
-    <button class="hMetric" data-a="go" data-v="food"><div class="tiny muted">Food</div><div class="v num">${Math.round(ft.kcal)}<span class="small muted"> kcal</span></div><div class="mbar" style="margin:2px 0"><i style="width:${Math.min(100,ft.kcal/T.kcal*100)}%"></i></div><div class="small muted ell" hidden>${Math.max(0,Math.round(T.kcal-ft.kcal))} left</div></button>
-    <button class="hScan" data-a="scanOpen" data-today>${ic("scan",17)} Scan</button>
-    <button class="hMetric" data-a="go" data-v="fast"><div class="tiny muted">Fasting</div><div class="v num" data-live="fastMini">${fa?hhmm(Date.now()-fa.start).slice(0,-3):"—"}</div><div class="small muted ell">${(()=>{const fs=fastStreak();return fa?`Goal ${fa.goal}h${fs?` · ${fs}d streak`:""}`:fs?`${fs}-day streak`:"Not fasting";})()}</div></button>
+    <button class="hMetric" data-a="go" data-v="food"><div class="tiny muted">Nutrition</div><div class="v num">${Math.round(ft.kcal)}<span class="small muted"> kcal</span></div><div class="mbar" style="margin:2px 0"><i style="width:${Math.min(100,ft.kcal/T.kcal*100)}%"></i></div><div class="small muted ell" hidden>${Math.max(0,Math.round(T.kcal-ft.kcal))} left</div></button>
+    <button class="hScan" aria-label="Scan food barcode" data-a="scanOpen" data-today>${ic("scan",17)} Scan</button>
+    <button class="hMetric" data-a="go" data-v="fast"><div class="tiny muted">Fasting</div><div class="v num ${fa?"":"idle41"}" data-live="fastMini">${fa?hhmm(Date.now()-fa.start).slice(0,-3):"Inactive"}</div><div class="small muted ell">${(()=>{const fs=fastStreak();return fa?`Goal ${fa.goal}h${fs?` · ${fs}d streak`:""}`:fs?`${fs}-day streak`:"View timer";})()}</div></button>
   </div>
   <div class="hPair">
     <button class="hHalf" data-a="go" data-v="recover">${vWheel(rd)}<div>Readiness<small>${rd?rd.adv.t:"Check in"}</small></div></button>
     <button class="hHalf" data-a="go" data-v="brain"><i class="hBird"></i><div>Odin’s Wisdom<small>${bCount()}/${GAMES.length} puzzles</small></div></button>
   </div>
-  <button class="hFlow" data-a="openYoga" data-f="${f.id}"><div class="hYoga"><h2>Morning yoga</h2><div class="small ell">${esc(f.name)} · ${yDone?"Done":Math.round(flowSecs(f)/60)+" min"}</div></div>${ic("chev",18)}</button>
+  <button class="hFlow" data-a="openYoga" data-f="${f.id}"><div class="hYoga"><h2>${yDone?"Yoga complete":"Daily yoga"}</h2><div class="small ell">${esc(f.name)} · ${yDone?"Done":Math.round(flowSecs(f)/60)+" min"}</div></div>${ic("chev",18)}</button>
 
   </div>`;
 }
@@ -2132,8 +2226,8 @@ const todaysFlow=()=>FLOWS[dayIndex()%7];
 /* ---------- TRAIN ---------- */
 function vTrain(){
   const p=P(),w=W(p),b=blockIdx(p,w);
-  return `${topbar("Forge",esc(p.name)+" · "+weekLabel(p,w))}
-  <div class="stack">${forge40(p,w)}${vTools()}<div class="grid2 x17">${bt17("guide","Mjölnir · 12 weeks")}${bt17("arm","The Armoury")}</div>${vBtn("Forge14","Forge insights · Muscle recovery & plateaus")}
+  return `${topbar("Forge",esc(p.name))}
+  <div class="stack forge41">${forge40(p,w)}
    ${p.id===R40?"":`<div class="card">
      <div class="tiny muted">Programme</div><h2 class="ell programme-name" style="margin-top:4px">${esc(p.name)}</h2><div class="small muted ell">${esc(p.sub||p.days.map(d=>d.name).join(" · "))}</div>
      <div class="row" style="gap:8px;margin-top:12px"><button class="btn sm ghost" style="flex:1" data-a="go" data-v="programmes">${ic("swap",15)} Change</button><button class="btn sm ghost" style="flex:1" data-a="edOpen">✎ Edit</button></div>
@@ -2147,8 +2241,15 @@ function vTrain(){
     ${p.blocks?`<div class="row" style="gap:6px;margin-top:14px">${p.blocks.map(bl=>`<div style="flex:1"><div style="display:flex;gap:3px">${Array.from({length:bl.to-bl.from+1},(_,i)=>bl.from+i).map(x=>`<i style="flex:1;height:5px;border-radius:9px;display:block;background:${x<w?"var(--sage)":x===w?"var(--accent)":"var(--line)"}"></i>`).join("")}</div><div class="tiny muted" style="margin-top:6px;font-size:10.5px">${bl.name}</div></div>`).join("")}</div>`
       :`<div style="display:flex;gap:3px;margin-top:14px">${Array.from({length:p.weeks},(_,i)=>i+1).map(x=>`<i style="flex:1;height:5px;border-radius:9px;display:block;background:${x<w?"var(--sage)":x===w?"var(--accent)":"var(--line)"}"></i>`).join("")}</div>`}
    </div>`}
+   <div class="rail41"><h3>This week</h3>${vBtn("Calendar","Calendar")}</div>
+   <div class="lineup41">
    ${p.days.map((d,i)=>{const dn=isSessionDone(p.id,w,d.id);const n=sessionFor(p,d.id,w).reduce((a,g)=>a+g.ex.length,0);const ld=lastDone(p.id,d.id);
-     return `<div class="card tap day ${!dn&&p.days.find(x=>!isSessionDone(p.id,w,x.id))===d?"upnext":""} ${dn?"done":""}" data-a="openDay" data-d="${d.id}"><img class="vthumb" src="${vImage(d)}" alt=""><div style="flex:1;min-width:0"><div class="row between"><h3 class="ell">${esc(d.name)}</h3>${d.optional?`<span class="pill">Optional</span>`:dn?`<span class="pill ok">Done</span>`:ld?`<span class="small muted">${fmtShort(ld)}</span>`:""}</div><div class="small muted ell">${esc(d.sub||"")} · ${n} exercises</div></div></div>`;}).join("")}
+     return `<button type="button" class="card tap day ${!paused40(p)&&!dn&&dayPlan(p).next===d?"upnext":""} ${dn?"done":""}" data-a="openDay" data-d="${d.id}"><img class="vthumb" src="${vImage(d)}" alt=""><div style="flex:1;min-width:0"><div class="row between"><h3 class="ell">${esc(d.name)}</h3>${d.optional?`<span class="pill">Optional</span>`:dn?`<span class="pill ok">Done</span>`:ld?`<span class="small muted">${fmtShort(ld)}</span>`:""}</div><div class="small muted ell">${esc(d.sub||"")} · ${n} exercises</div></div></button>`;}).join("")}
+   </div>
+   ${p.id===R40?"":`<button class="btn ghost" data-a="pickProg" data-p="${R40}">${S.progWeek[R40]?"Resume":"Start"} Ragnarök</button>`}
+   <h3 class="title41">Training tools</h3>
+   <div class="tools41">${vBtn("Search","Exercises")}${vBtn("Smith","Blacksmith")}${bt17("arm","The Armoury")}${vBtn("Forge14","Forge insights")}</div>
+   ${paused40(p)?"":btn40("pause","Pause programme")}
    <button class="card tap row" style="gap:12px;text-align:left;width:100%;padding:12px 14px" data-a="go" data-v="random"><span class="bico">⚄</span><div style="flex:1;min-width:0"><div style="font-weight:700">Quick workout</div><div class="small muted">Make me a workout now: push, pull, legs and more</div></div><span class="muted">${ic("chev",18)}</span></button>
    ${spTrainCard(p,w)}
    <button class="card tap row" style="gap:12px;text-align:left;width:100%;padding:12px 14px" data-a="go" data-v="brain"><span class="bico">✎</span><div style="flex:1;min-width:0"><div style="font-weight:700">Odin’s Wisdom</div><div class="small muted">${bCount()}/${GAMES.length} puzzles today${bStreak()?` · ${bStreak()}-day streak`:""}</div></div><span class="muted">${ic("chev",18)}</span></button>
@@ -2159,11 +2260,12 @@ function vTrain(){
 function vProgrammes(){
   return `${topbar("Library","Programmes","goTrain","")}
   <div class="stack">
+   <div class="rail41"><h3>Programmes</h3>${btn40("compare","Compare")}</div>
    <button class="card tap row" style="gap:12px;text-align:left;width:100%;padding:14px" data-a="pgOpen"><span class="bico">＋</span><div style="flex:1;min-width:0"><div style="font-weight:700">Create a plan</div><div class="small muted">Pick your goal, days and kit. The app builds the full programme.</div></div><span class="muted">${ic("chev",18)}</span></button>
-   <div class="actions40">${btn40("compare","Compare") }${btn40("history","History")}</div>
+
    ${allProgs().map((p,idx)=>{const on=p.id===S.prog;const w=S.progWeek[p.id];const n=S.completions.filter(c=>c.prog===p.id).length;
-     const cover=p.id===R40?pic40(W(p)):["fjell","push","full","legs","conditioning","pull","arms","recovery"][idx%8]+".webp";
-     return `<div class="library40" style="--cover:url(${cover})">
+     const cover=p.id===R40?pic40(W(p)):p.id==="mjolnir"?"phase40-6.webp":["fjell","push","full","legs","conditioning","pull","arms","recovery"][idx%8]+".webp";
+     return `<div class="library40" data-plan="${esc(p.id)}" style="--cover:url(${cover})">
       <div class="row between"><h3 class="ell programme-name">${esc(p.name)}</h3>${on?`<span class="pill acc">Active</span>`:p.custom?`<button class="del" data-a="delProg" data-p="${p.id}" aria-label="Delete">×</button>`:""}</div>
       <div class="small muted ell" style="margin-top:3px">${esc(p.sub||p.days.map(d=>d.name).join(" · "))}</div>
       <div class="row wrapx" style="gap:6px;margin-top:10px"><span class="pill">${p.weeks} weeks</span><span class="pill">${coreDays(p).length} days${p.days.some(d=>d.optional)?" + optional":""}</span>${p.blocks?`<span class="pill">${p.blocks.length} blocks</span>`:""}${w?`<span class="pill ok">Week ${w}</span>`:""}${n?`<span class="pill">${plural(n,"session")}</span>`:""}</div>
@@ -2179,7 +2281,7 @@ function vProgrammes(){
 function vSession(){
   const p=P(),w=W(p);const d=p.days.find(x=>x.id===U.day);const gs=sessionFor(p,d.id,w);
   U.step=Math.max(0,Math.min(gs.length-1,Number.isInteger(U.step)?U.step:0));
-  const stats=sessionStatsP(p,d.id,w),dashboard=live15(stats)+bar17(p,d,w,gs);const head=`<div class="top"><div class="row" style="min-width:0"><button class="icon-btn" data-a="goTrain" aria-label="Back">${ICON.back}</button><div style="min-width:0"><div class="tiny muted ell">${p.id==="random"?"Trials":weekLabel(p,w)}</div><h1 class="ell">${esc(d.name)}</h1></div></div>
+  const stats=sessionStatsP(p,d.id,w),dashboard=live15(stats)+bar17(p,d,w,gs);const head=`<div class="top"><div class="row" style="min-width:0"><button class="icon-btn" data-a="goTrain" aria-label="Back">${ICON.back}</button><div style="min-width:0"><div class="tiny muted ell">${p.id==="random"?"Trials":p.id===R40?"Week "+w:weekLabel(p,w)}</div><h1 class="ell">${esc(d.name)}</h1></div></div>
    <button class="icon-btn" style="flex:none;font-size:18px;font-weight:700" data-a="spOpen" data-d="${d.id}" aria-label="Session playlist">♫</button><div class="seg" style="width:150px;flex:none"><button class="${U.mode==="coach"?"on":""}" data-a="mode" data-m="coach">Coach</button><button class="${U.mode==="overview"?"on":""}" data-a="mode" data-m="overview">Overview</button></div></div>`+dashboard;
   if(U.mode==="overview"){
     return head+`<div class="stack">${gs.map((g,i)=>{const dn=itemDone(p.id,d.id,w,g);
@@ -2194,9 +2296,9 @@ function vSession(){
   const g=gs[U.step];
   const rdy=dailyAdvice();const rban=rdy&&(rdy.score<55||rdy.adv.t==="Hold increases")&&U.step===0?`<div class="note" style="margin:-4px 0 12px;border-left:3px solid ${rdy.adv.c}">Readiness ${rdy.score} · ${esc(rdy.adv.t)}. ${esc(rdy.adv.x)}</div>`:"";
 
-  const dots=rban+`<div class="row between counter"><span>Group ${U.step+1} of ${gs.length}</span><span>${stats.total?Math.round(100*stats.done/stats.total):0}%</span></div>`+`<div class="dots" style="margin-bottom:14px">${gs.map((x,i)=>`<i class="${i===U.step?"on":itemDone(p.id,d.id,w,x)?"dn":""}" data-a="jump" data-i="${i}"></i>`).join("")}</div>`;
+  const dots=rban+`<div class="row between counter"><span>${p.id===R40?"Exercise":"Group"} ${U.step+1} of ${gs.length}</span><span>${stats.total?Math.round(100*stats.done/stats.total):0}%</span></div>`+`<div class="dots" style="margin-bottom:14px">${gs.map((x,i)=>`<i class="${i===U.step?"on":itemDone(p.id,d.id,w,x)?"dn":""}" data-a="jump" data-i="${i}"></i>`).join("")}</div>`;
   const body=`<div class="card swipe">
-    <div class="row between"><span class="ss-tag">${esc(g.label||"Exercise "+(U.step+1)+" of "+gs.length)}${g.kind&&g.label!==g.kind?` · ${esc(g.kind)}`:""}</span><span class="small muted">${g.ex.length>1&&g.ex.every(e=>e.rest==null)?(g.rest?"Rest "+mmss(g.rest)+" after round":"No rest"):g.ex.length===1?(restFor(g,0)?"Rest "+mmss(restFor(g,0)):"No rest"):""}</span></div>
+    <div class="row between"><span class="ss-tag">${esc(g.label||(p.id===R40?"Straight sets":"Exercise "+(U.step+1)+" of "+gs.length))}${g.kind&&g.label!==g.kind?` · ${esc(g.kind)}`:""}</span><span class="small muted">${g.ex.length>1&&g.ex.every(e=>e.rest==null)?(g.rest?"Rest "+mmss(g.rest)+" after round":"No rest"):g.ex.length===1?(restFor(g,0)?"Rest "+mmss(restFor(g,0)):"No rest"):""}</span></div>
     ${g.note?`<div class="note">${esc(g.note)}</div>`:""}
     ${g.ex.map((e,ei)=>exBlock(p,w,d.id,e,ei,g)).join(`<div class="link-down">${g.ex.length>1&&g.ex.every(x=>x.rest==null)?"↓ Straight into":""}</div>`)}
   </div>
@@ -2228,7 +2330,7 @@ function exBlock(p,w,day,e,ei,g){
   return `<div class="ex-head" style="margin-top:12px"><button class="exname" data-a="exSheet" data-ex="${esc(e.n)}" data-u="${e.u}" data-t="${esc(e.s+" × "+e.r)}"><h2>${esc(nm)} <span class="muted" style="display:inline-block;vertical-align:-2px">${ic("info",16)}</span></h2><div class="small muted" style="margin-top:2px">${e.s} × ${esc(e.r)}${kg?" · kg":e.u==="time"?" · timed":e.u==="len"?" · distance":" · bodyweight"}${e.rest!=null&&e.rest>0?` · rest ${e.rest}s`:""}</div></button>${rec?`<span class="pill acc num" title="Best set">${ic("trophy",13)} ${rec.w}×${rec.r}</span>`:""}</div>
    ${e.note?`<div class="note">${esc(e.note)}</div>`:""}${niggleBanner(nm)}${live17(p,w,day,e,en,pv)}
    ${(kg||bw)&&!doneSets(en).length&&!S.completions.some(c=>c.prog===p.id&&c.week===w&&c.day===day&&(c.cyc||1)===cycOf(p.id))?`<button class="swap14" data-a="vrSwitch14" data-i="${ei}">${ic("swap",14)} ${e.original?"Swapped · "+esc(e.original):"Swap equipment"}</button>`:""}
-   ${kg?`<div class="workrow"><div><div class="small" style="font-weight:700">Working weight ${up?`<span class="pill ok" style="padding:2px 8px">+${up} kg</span>`:""}</div>${en.sugg?`<div class="small muted">${esc(en.sugg)}</div>`:pv?"":`<div class="small muted">First time — set your weight</div>`}</div>
+   ${kg?`<div class="workrow"><div><div class="small" style="font-weight:700">Working weight ${up?`<span class="pill ok" style="padding:2px 8px">+${up} kg</span>`:""}</div>${en.sugg?`<div class="small muted">${esc(en.sugg)}</div>`:pv?"":`<div class="small muted">Set your load</div>`}</div>
       <div class="wctl"><button class="pm" data-a="workAdj" data-ex="${esc(e.n)}" data-d="-${incFor(e.n)}" aria-label="Less">−</button><input inputmode="decimal" class="num" value="${esc(en.work||"")}" placeholder="—" data-in="work" data-ex="${esc(e.n)}"><button class="pm" data-a="workAdj" data-ex="${esc(e.n)}" data-d="${incFor(e.n)}" aria-label="More">+</button></div></div>
      ${work>=20&&isBarbell(e.n)?`<div class="hint num">${isBarbell(e.n)&&work>=20?`<span><b>Plates</b> ${(plates(work)||[]).join(" + ")||"bar only"}${plates(work)&&plates(work).length?" a side":""}</span>`:""}</div>`:""}`:""}
    ${bwHint?`<div class="small muted" style="margin-top:6px">${esc(bwHint)}</div>`:""}
@@ -2272,7 +2374,7 @@ function vProgress(){
   const act=activity();
   const core=coreDays(p).length;
   return `${topbar("Saga",esc(p.name))}
-  <div class="stack"><div class="grid2 x17">${bt17("campaign","Valhalla · 12 weeks")}${bt17("mimir","Mímir · Review")}</div>${vSaga()}
+  <div class="stack">${VP().ranks===false?"":evoCard()}<h3 class="title41">Training record</h3>
    <div class="card tap" data-a="openCheckin"><div class="row between"><div style="min-width:0"><div class="tiny muted">War Council</div><h3 style="margin-top:4px" class="ell">${esc(ci.tips[0].t)}</h3><div class="small muted">${ci.range}</div></div><span class="muted">${ic("chev",18)}</span></div></div>
    <div class="card">
      <div class="grid3"><div class="stat"><div class="tiny muted">Streak</div><div class="v num">${wk}<span class="small muted"> wk</span></div></div><div class="stat"><div class="tiny muted">Sessions</div><div class="v num">${comps.length}</div></div><div class="stat"><div class="tiny muted">Volume</div><div class="v num">${fv.v}<span class="small muted"> ${fv.u}</span></div></div></div>
@@ -2280,6 +2382,8 @@ function vProgress(){
      <div class="heat ${p.id===R40?"year40":""}" style="grid-template-columns:repeat(${p.weeks},1fr)">${Array.from({length:p.weeks},(_,i)=>{const c=comps.filter(x=>x.prog===p.id&&x.week===i+1).length;const lv=c===0?0:Math.min(1,c/core);return `<i title="Week ${i+1}: ${c}" style="background:${c?`color-mix(in srgb, var(--accent) ${Math.round(25+lv*75)}%, var(--surface2))`:"var(--surface2)"};${i+1===w?"outline:2px solid var(--text);outline-offset:1px":""}"></i>`;}).join("")}</div>
      <div class="row between tiny muted" style="margin-top:6px"><span>Wk 1</span><span>Wk ${p.weeks}</span></div>
    </div>
+   <h3 class="title41">Reviews</h3>
+   <div class="grid2 x17">${bt17("campaign","Valhalla · 12 weeks")}${bt17("mimir","Mímir · Review")}</div>${vSaga()}
    ${keyNumbersCard()}
    ${testsCard()}
    <div class="grid2"><button class="card tap" style="text-align:left" data-a="go" data-v="photos"><div style="color:var(--accent-text)">${ic("camera",22)}</div><h3 style="margin-top:6px">Photos</h3><div class="small muted">Front · side · back</div></button><button class="card tap" style="text-align:left" data-a="go" data-v="body"><div style="color:var(--accent-text)">${ic("body",22)}</div><h3 style="margin-top:6px">Body stats</h3><div class="small muted">Weight · BF · BMI</div></button></div>
@@ -2375,7 +2479,7 @@ function vSettings(){
   const nOK=typeof Notification!=="undefined";const perm=nOK?Notification.permission:"unsupported";
   const sp=S.spotify;
   return `${topbar("Settings","VIGR","goToday")}
-  <div class="stack">${identity14()}<button id="flag20" hidden data-a="vrV20" data-task="update"></button><div class="grid2 x17">${btn20("changes","Bifröst · 4.0")}${btn20("preview","Replay opening")}</div>${realmRow16()}${vBtn("Vault","The Vault · Backup & transfer")}${vSettingsCard()}
+  <div class="stack">${identity14()}<button id="flag20" hidden data-a="vrV20" data-task="update"></button><div class="grid2 x17">${btn20("changes","Bifröst · 4.1")}${btn20("preview","Replay opening")}</div>${realmRow16()}${vBtn("Vault","The Vault · Backup & transfer")}${vSettingsCard()}
    <div class="card"><label class="l">You</label>
      <div class="grid2"><div><label class="l tiny">Name</label><input class="f" autocomplete="given-name" placeholder="Your first name" value="${esc(PROF().name||"")}" data-in="prof" data-k="name"></div><div><label class="l tiny">Age</label><input class="f num" inputmode="numeric" value="${PROF().age}" data-in="prof" data-k="age"></div></div>
      <label class="l tiny" style="margin-top:10px">Sex</label><div class="seg">${[["m","Male"],["f","Female"]].map(([k,l])=>`<button class="${PROF().sex===k?"on":""}" data-a="profSex" data-s="${k}">${l}</button>`).join("")}</div>
@@ -2571,7 +2675,7 @@ function vFood(){
   if(tab==="fast")return topbar("Feast","Fasting")+seg+vFast(true);
   if(tab==="plan")return topbar("Feast","Nutrition plan")+seg+vNutritionPlan();
   if(tab==="micros")return topbar("Feast","Vitamins, minerals & supplements")+seg+vMicros();
-  return topbar("Feast",U.foodDate&&U.foodDate!==todayKey()?fmtDate(U.foodDate):"Today")+seg+'<div class="bar17">'+bt17("banquet","The Banquet")+"<small>Meals & targets</small></div>"+vDiary();
+  return topbar("Feast",U.foodDate&&U.foodDate!==todayKey()?fmtDate(U.foodDate):"Today")+seg+vDiary();
 }
 function macroBar(l,v,t,u="g"){const pct=t?Math.min(1,v/t):0;const over=t&&v>t*1.05;return `<div><div class="row between small"><b>${l}</b><span class="muted num">${Math.round(v)}/${t}${u}</span></div><div class="mbar"><i style="width:${pct*100}%;${over?"background:var(--muted)":""}"></i></div></div>`;}
 function vDiary(){
@@ -2579,9 +2683,11 @@ function vDiary(){
   const left=T.kcal-t.kcal;const w=f.water[k]||0;
   return `<div class="stack">
    <div class="row between"><button class="icon-btn" data-a="foodDay" data-d="-1" aria-label="Previous day">${ICON.back}</button><div class="small" style="font-weight:700">${k===todayKey()?"Today":fmtDate(k)}</div><button class="icon-btn" data-a="foodDay" data-d="1" ${k>=todayKey()?"disabled style='opacity:.35'":""} aria-label="Next day">${ic("chev",20)}</button></div>
-   <div class="pantryNav">${[["Kitchen","Kitchen","M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21"],["Menus","Eating out","M5 3V8Q5 12 11 8V3M8 3V21M19 21V3Q14 6 15 13H19"],["Tavern","Tavern","M4 6H17V21H4ZM17 8H21V16H17M8 10V17M13 10V17M4 6Q2 1 8 3Q12 0 14 3Q20 2 17 6"],["Week","Budget","M3 4V21H22M8 17V11M13 17V5M18 17V8"]].map(([k,l,path])=>`<button data-a="px${k}"><svg viewBox="0 0 24 24"><path d="${path}"/></svg>${l}</button>`).join("")}</div>
+
    ${feastRings(t,T,w)}${list.some(e=>e.partial)?'<small class="muted">Some items have no published macros. Daily macro totals are partial.</small>':""}
    <div class="grid2"><button class="btn" data-a="scanOpen">${ic("scan",18)} Scan barcode</button><button class="btn ghost" data-a="addFood">+ Add food</button></div>
+   <div class="rail41"><h3>Meals</h3>${bt17("banquet","The Banquet")}</div>
+   <div class="pantryNav">${[["Kitchen","Kitchen","M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21"],["Menus","Eating out","M5 3V8Q5 12 11 8V3M8 3V21M19 21V3Q14 6 15 13H19"],["Tavern","Tavern","M4 6H17V21H4ZM17 8H21V16H17M8 10V17M13 10V17M4 6Q2 1 8 3Q12 0 14 3Q20 2 17 6"],["Week","Budget","M3 4V21H22M8 17V11M13 17V5M18 17V8"]].map(([k,l,path])=>`<button data-a="px${k}"><svg viewBox="0 0 24 24"><path d="${path}"/></svg>${l}</button>`).join("")}</div>
    ${MEALS.map(m=>{const ml=list.filter(e=>e.meal===m.id);const mt=totals(ml);const tgt=Math.round(T.kcal*m.pct);
      return `<div class="card"><div class="row between"><div><h3>${m.name}</h3><div class="small muted">${m.sub} · ${m.pct?`${Math.round(mt.kcal)}/${tgt} kcal`:`${Math.round(mt.kcal)} kcal`}</div></div><div class="row" style="gap:6px">${!ml.length?`<button class="mini" data-a="repeatMeal" data-m="${m.id}" title="Repeat yesterday" aria-label="Repeat yesterday">↻</button>`:""}<button class="mini" data-a="addFood" data-m="${m.id}" aria-label="Add to ${m.name}">+</button></div></div>
       ${ml.length?`<div class="list" style="margin-top:6px">${ml.map(e=>`<div class="li"><button style="text-align:left;flex:1;min-width:0" data-a="editEntry" data-id="${e.id}"><div class="ell" style="font-weight:600">${esc(e.name)}</div><div class="small muted ell num">${esc(e.amt||"")} · ${e.partial?"Partial nutrition":`P ${n1(e.p)} · C ${n1(e.c)} · F ${n1(e.f)}`}${e.units!=null&&e.alcohol?" · "+e.units.toFixed(2)+" units":""}</div></button><span class="num" style="font-weight:700;white-space:nowrap">${Math.round(e.kcal)}</span><button class="del" data-a="delEntry" data-id="${e.id}" aria-label="Delete">×</button></div>`).join("")}</div>`:""}</div>`;}).join("")}
@@ -4146,7 +4252,7 @@ function vRecover(){
   if(tab==="sauna")return topbar("Sanctuary","Sauna")+seg+vSauna();
   if(tab==="habits")return topbar("Sanctuary","Habits & reminders")+seg+vHabits();
   if(tab==="mobility")return topbar("Sanctuary","Mobility library")+seg+vMobility();
-  return topbar("Sanctuary","Readiness & sleep")+seg+'<div class="bar17">'+bt17("hug","Huginn · Import Health")+"<small>Apple Shortcuts</small></div>"+vCheckin();
+  return topbar("Sanctuary","Readiness & sleep")+seg+vCheckin();
 }
 function slider(f,v,lo,hi){return `<div class="dots5">${[1,2,3,4,5].map(n=>`<button class="${+v===n?"on":""}" data-a="recPick" data-f="${f}" data-n="${n}">${n}</button>`).join("")}</div><div class="row between tiny muted" style="margin-top:4px"><span>${lo}</span><span>${hi}</span></div>`;}
 function vCheckin(){
@@ -4156,8 +4262,8 @@ function vCheckin(){
    <div class="row between"><button class="icon-btn" data-a="recDay" data-d="-1" aria-label="Previous day">${ICON.back}</button><div class="small" style="font-weight:700">${k===todayKey()?"Today":fmtDate(k)}</div><button class="icon-btn" data-a="recDay" data-d="1" ${k>=todayKey()?"disabled style='opacity:.35'":""} aria-label="Next day">${ic("chev",20)}</button></div>
    <div class="card"><div class="row" style="gap:16px">${vWheel(R,true)}
      <div style="flex:1;min-width:0">${R?`<h3 style="color:${R.adv.c}">${R.adv.t}</h3><div class="small muted" style="margin-top:4px">${esc(R.adv.x)}</div>${R.score<75?`<div class="small" style="margin-top:6px">Biggest drag: <b>${esc(R.low)}</b></div>`:""}`:`<h3>Check in</h3><div class="small muted" style="margin-top:4px">Add last night's sleep and your watch numbers to get today's score.</div>`}</div></div>
-     <div class="spark14">${last14.map(x=>{const r=readiness(x);return `<i title="${x}" style="height:${r?Math.max(8,r.score):4}%;background:${r?r.adv.c:"var(--line)"};opacity:${x===k?1:.65}"></i>`;}).join("")}</div><div class="tiny muted" style="text-align:center;margin-top:4px">Last 14 days</div></div>
-   ${k===todayKey()?`<div class="vbuttons">${vBtn("Odin","Odin’s Intelligence")}${vBtn("Raven","The Raven")}</div>`:""}
+     ${last14.some(x=>readiness(x))?`<div class="spark14">${last14.map(x=>{const r=readiness(x);return `<i title="${x}" style="height:${r?Math.max(8,r.score):4}%;background:${r?r.adv.c:"var(--line)"};opacity:${x===k?1:.65}"></i>`;}).join("")}</div><div class="tiny muted" style="text-align:center;margin-top:4px">Last 14 days</div>`:""}</div>
+
    <div class="card"><div class="row between"><label class="l" style="margin:0">Last night</label><div class="row" style="gap:6px"><button class="btn sm" data-a="healthPaste">Paste from Health</button><button class="icon-btn sm" data-a="healthHow" aria-label="How to set up">${ic("info",16)}</button></div></div>
      <div class="sleeprow">
       <div class="sbig"><input class="bare num" inputmode="numeric" placeholder="—" value="${d.score??""}" data-in="rec" data-f="score" aria-label="Sleep score"><span>Sleep score</span></div>
@@ -4173,6 +4279,8 @@ function vCheckin(){
    <div class="card"><label class="l">Heart & steps</label>
      <div class="grid3"><div><label class="l tiny">Resting HR</label><input class="f num" inputmode="numeric" placeholder="bpm" value="${d.rhr??""}" data-in="rec" data-f="rhr"></div><div><label class="l tiny">HRV</label><input class="f num" inputmode="numeric" placeholder="ms" value="${d.hrv??""}" data-in="rec" data-f="hrv"></div><div><label class="l tiny">Steps</label><input class="f num" inputmode="numeric" placeholder="0" value="${d.steps??""}" data-in="rec" data-f="steps"></div></div>
      <div class="small muted" style="margin-top:8px">Compared with your own 14-day average.</div></div>
+   <div class="rail41"><h3>Apple Health</h3>${bt17("hug","Import with Huginn")}</div>
+   ${k===todayKey()?`<div class="vbuttons">${vBtn("Odin","Odin’s Intelligence")}${vBtn("Raven","The Raven")}</div>`:""}
    <div class="card stack"><div><label class="l">Sleep quality</label>${slider("sq",d.sq,"Awful","Great")}</div><div><label class="l">Muscle soreness</label>${slider("sore",d.sore,"None","Very sore")}</div><div><label class="l">Energy</label>${slider("energy",d.energy,"Drained","Buzzing")}</div><div><label class="l">Stress</label>${slider("stress",d.stress,"Calm","Maxed")}</div></div>
    ${nigglesCard()}
    <div class="small muted" style="text-align:center">When readiness is under 55, new working-weight suggestions drop about 10%.</div>
@@ -5790,7 +5898,14 @@ function originalImage16(d,off){
 }
 function vWheel(rd,big=false){return `<div class="vwheel ${big?"big":""}" aria-label="Readiness ${rd?+rd.score:"not logged"}" style="--pct:${rd?+rd.score:0}%"><b><i></i></b>${rd?+rd.score:"–"}</div>`}
 function vNav(k){
- return `<i class="hallIcon" aria-hidden="true" style="--x:${({today:98,train:264,food:430,recover:599,progress:769})[k]}"></i>`
+ const path={
+ today:"M2 11 12 3 22 11M5 9v11h14V9M10 20v-6l2-2 2 2v6M3 3l9 7 9-7",
+ train:"M2 6h20l-2 4-5 2-1 4 4 2v1H6v-1l4-2-1-4C5 12 3 10 2 6ZM9 12h6M4 3h9",
+ food:"M2 10h20c-.5 5-4 9-10 9S2.5 15 2 10ZM8 21h8M8 7c2-2-2-2 0-5M12 7c2-2-2-2 0-5M16 7c2-2-2-2 0-5",
+ recover:"M1 19 9 5l5 8 3-5 6 11H1ZM6 11l3 1 2-3M10 19l4-6",
+ progress:"M3 13h18l-4 6H7l-4-6Zm0 0-1-3h2M21 13l1-4h-2M12 13V2M14 4l5 7h-5ZM10 5l-4 6h4Z"
+ }[k];
+ return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>`
 }
 function vPanel(title,html,evolution=false){evolution=evolution||["The Raven","Odin’s Intelligence","The Blacksmith"].includes(title);openModal(`<div class="stack"><div class="row between"><h2>${title}</h2><button class="del" data-a="modalClose" aria-label="Close">×</button></div>${html}</div>`,evolution)}
 function vBtn(a,t){return `<button class="btn sm ghost" data-a="vr${a}">${t}</button>`}
@@ -5858,7 +5973,7 @@ function evoCard(clickable=true){
  <span class="mbar"><i style="width:${next?100*(level-levels[i])/(next-levels[i]):100}%"></i></span>
  <span class="small">${next?names[i+1]+" in "+(next-level)+" level"+(next-level===1?"":"s"):"Highest rank attained"}</span></${tag}>`
 }
-function vSaga(){return `${S.progWeek[R40]?btn40("review","Ragnarök · 2027 review"):""}${VP().ranks===false?"":evoCard()}<div class="grid2 x17">${btn20("physic","Viking Physique")}${btn20("challenges","Monthly trials")}</div>
+function vSaga(){return `${S.progWeek[R40]?btn40("review","Ragnarök · 2027 review"):""}<h3 class="title41">Milestones</h3><div class="grid2 x17">${btn20("physic","Viking Physique")}${btn20("challenges","Monthly trials")}</div>
  <div class="eGrid">${[["Hall","Trophy hall","Trophies & records","Z"],["Chronicle","The Chronicle","Sunday report","O"],["Smith","The Blacksmith","Next weights","T"],["Story","The Saga","Your timeline","D"]].map(([k,t,x,r])=>`<button class="card eTool" data-a="vr${k}"><span aria-hidden="true">${r}</span><b>${t}</b><small>${x}</small></button>`).join("")}</div>
  <button class="banner15" data-a="vrLegends15"><div class="tiny">Lifetime records</div><h2>Hall of Legends</h2><small>Medals, milestones & strongest lifts ›</small></button>
  ${trialCard13()}<div class="vbuttons">${vBtn("Compare","Compare sessions")}${vBtn("Raven","The Raven")}</div>${vHeat()}`}
@@ -6113,9 +6228,12 @@ function goalRing(label,value,target,unit,colour){
  return `<div class="goalRing" style="--pct:${pct*100}%;--ink:${colour}"><div class="dialFace">${runeDial(pct)}<strong class="num">${fmt(value)}</strong></div><b>${label}</b><small>of ${fmt(target)} ${unit}</small></div>`
 }
 function feastRings(t,T,w){
- return `<div class="card dailyRings"><div class="row between"><b>Daily targets</b><span class="small muted">Fibre ${n1(t.fib)} / 30 g</span></div><div class="targetGrid">${goalRing("Protein",t.p,T.p,"g","#93d8ff")}${goalRing("Carbs",t.c,T.c,"g","#a0d9c6")}${goalRing("Fat",t.f,T.f,"g","#f0c485")}${goalRing("Water",w,T.water,"L","#70c6f4")}</div>
- <div class="energy"><div class="row between small"><b>${Math.round(t.kcal)} / ${T.kcal} kcal</b><span class="muted">${Math.abs(Math.round(T.kcal-t.kcal))} ${t.kcal>T.kcal?"over":"left"}</span></div><div class="mbar"><i style="width:${Math.min(100,t.kcal/T.kcal*100)}%"></i></div></div>
- <div class="row between waterKeys"><b>Water</b><button class="btn sm ghost" data-a="water" data-v="-250" aria-label="Remove 250 ml of water" ${w?"":"disabled"}>−250</button><button class="btn sm ghost" data-a="water" data-v="250">+250</button><button class="btn sm ghost" data-a="water" data-v="500">+500 ml</button></div></div>`
+ const diff=Math.round(T.kcal-t.kcal);
+ return `<div class="card dailyRings">
+ <div class="balance41"><div><small>Calories ${diff<0?"over":"left"}</small><strong class="num">${Math.abs(diff)} <span>kcal</span></strong></div><div class="small muted">${Math.round(t.kcal)} / ${T.kcal} kcal</div></div>
+ <div class="mbar"><i style="width:${Math.min(100,t.kcal/T.kcal*100)}%"></i></div>
+ <div class="macro41">${[["Protein",t.p,T.p],["Carbs",t.c,T.c],["Fat",t.f,T.f],["Fibre",t.fib,30]].map(([label,v,target])=>`<div><span>${label}</span><b>${n1(v)}<small> / ${target}g</small></b><div class="mbar"><i style="width:${target?Math.min(100,v/target*100):0}%"></i></div></div>`).join("")}</div>
+ <div class="row between waterKeys"><div>Water<small>${+(w/1000).toFixed(2)} / ${+(T.water/1000).toFixed(2)} L</small></div><button class="btn sm ghost" data-a="water" data-v="-250" aria-label="Remove 250 ml of water" ${w?"":"disabled"}>−250</button><button class="btn sm ghost" data-a="water" data-v="250">+250</button><button class="btn sm ghost" data-a="water" data-v="500">+500 ml</button></div></div>`
 }
 const skies152=new Map();
 function weather152(sky){
@@ -6165,7 +6283,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card"><h3>VIGR · 4.0.0</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card"><h3>VIGR · 4.1.0</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -6269,15 +6387,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Great Hall",i)}</div>`:""}).join("");
  panel17("Monthly trials",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Warrior gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=37;
+const build20=38;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 4.0.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 4.1.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("4.1 · Forge","Find Mjölnir alongside your other plans in the programme library. Training, nutrition, recovery and progress have new layouts.")}
  ${box17("4.0 · Ragnarök","52 weeks from 28 December 2026. Open Forge to choose Ragnarök or continue your current programme. Explore the library, compare plans and try standalone workouts.")}
  ${box17("3.1.5 · Warrior Evolution","Tap an unlocked portrait to open it. Tap × to return.")}
  ${box17("3.1.4 · Warrior portraits","Open an unlocked rank in Warrior Evolution to view the full photo. The Great Hall crest and greeting now sit lower.")}
@@ -6301,7 +6420,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("VIGR 4.0.0 is current")
+ }else if(manual)toast("VIGR 4.1.0 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
@@ -7108,7 +7227,7 @@ function live17(p,w,day,e,en,pv){
  const delta=old?.done&&+old.r&&+last.r&&(+old.w||0)===(+last.w||0)?+last.r-old.r:null;
  const compare=last?label(last)+(old?.done?" vs "+label(old):"")+(delta!==null?" · "+(delta>0?"+":"")+delta+" reps":""):"Aim for "+e.r;
  let cue=!min?"Follow the target and stay in control.":sets.length>=e.s?"Complete":isDeload(p,w)?"Keep it easy this week.":!last?(p.id===R40?"Leave "+effort40(w)+" clean reps in reserve.":"Leave two good reps in reserve."):+en.rpe>=9||+last.r<min?"Rest fully. Ease the load or stop if form slips.":+last.r>=max?"Repeat with control. Keep weight steady.":"Try "+Math.min(max,+last.r+1)+" reps if form allows.";
- return `<div class="coach17"><small>BERSERKER · ${esc(compare)}</small><div>${esc(cue)}</div></div>`
+ return `<div class="coach17"><small>${esc(compare)}</small><div>${esc(cue)}</div></div>`
 }
 function comps17(a,b=todayKey()){return S.completions.filter(c=>c.sets>0&&keyOf(c.date)>=a&&keyOf(c.date)<=b)}
 function latest17(list,k,from=""){return list.filter(x=>x.date>=from&&x.date<=k).sort((a,b)=>a.date.localeCompare(b.date)).at(-1)}
