@@ -1060,6 +1060,27 @@ html[data-realm=niflheim] #app .top:before{filter:grayscale(.82)}
 @media(max-width:380px){#app .top:before,#app .top:after{inset-inline:-10px}#app .day{padding-left:26%}#app .day h3{font-size:16px}}
 @media(max-height:520px){#app .top.topc{min-height:56px}}
 
+</style><style>.hub40{overflow:hidden;border-radius:14px;background:var(--ink31);box-shadow:var(--sheen31)}
+.banner40{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:154px;padding:18px 16px;color:white;background:linear-gradient(90deg,#020d1df5 0%,#021225c9 39%,#030f1c05 84%),var(--pic40) right 17%/cover}
+.banner40 small{color:#bfdfef;font-size:11px;font-weight:650;letter-spacing:.12em}
+.banner40 h2{font:400 clamp(22px,6.8vw,32px)/1.24 Stave,Inter,sans-serif;text-transform:uppercase;max-width:73%;margin:9px 0;letter-spacing:.055em;text-shadow:0 1px 5px #000}
+.banner40 span{max-width:67%;font-size:13px;line-height:1.4;text-shadow:0 1px 5px #000}
+.actions40,.weeks40{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
+.hub40 .actions40,.weeks40{padding:9px}
+.actions40 .btn,.weeks40 .btn{flex:1;min-width:0;height:auto;min-height:42px;white-space:normal;font-size:13px;padding:6px 4px;line-height:1.25}
+.weeks40{display:grid;grid-template-columns:repeat(4,1fr)}
+button.pick40{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:left;align-items:baseline}
+.pick40 span,.move40 small{color:var(--accent-text);font-size:13px}
+.pick40 small{color:var(--muted);grid-column:1/-1;font-size:13px}
+.move40{display:flex;justify-content:space-between;gap:10px;padding:10px 0;font-size:13px;line-height:1.4}
+.move40 b{flex:none;font-weight:550}
+.sheet details summary{cursor:pointer;line-height:1.4;font-weight:600}
+.library40{background:linear-gradient(95deg,var(--bg),#010b18d6 50%,#010b1845),var(--cover) right 18%/cover;color:white;padding:17px;border-radius:12px}
+.library40 .muted{color:#dce7f0}
+.library40 .actions40{margin-top:12px}
+#app .heat.year40{grid-template-columns:repeat(13,minmax(0,1fr))!important;gap:4px}
+#app .hCode.r40{font-size:clamp(10px,2.45cqw,13px);letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:360px){.actions40 .btn{font-size:12px}.move40{font-size:12px}.banner40{min-height:132px}}
 </style></head>
 <body>
 <div id="app"></div>
@@ -1377,7 +1398,194 @@ thunder17("hinge","Hinge","Sat · Posterior chain & carries",[
 ["Trap Bar Deadlift",3,["5–6","4–5","5–6"],180,"Reset between reps. No grinding."],["Bulgarian Split Squat",3,"8–10 /leg",120,"Use support as needed. Log reps on one side."],["Barbell Hip Thrust",2,build17,100],["Lying Leg Curl",3,"10–15",75],["Leg Extension",2,"12–15",75],["Seated Calf Raise",3,"12–18",60],["Farmer's Carry",3,"30 s",75,"Choose a load you can carry tall. Clear your path first.","time"]])
 ]};
 
-const BUILTIN=[P_V1,P_THUNDER,P_2027,P_TAC,P_SEAL,P_ARN,P_CENA,P_V2,P_PPL3,P_SCULPT,P_MSW,P_AMW];
+/* Ragnarök · the phase templates are pure. Active choices belong to each cycle/week/day. */
+const R40="ragnarok27",start40="2026-12-28";
+const phases40=[
+ [1,4,"The Awakening","Baseline","Find repeatable loads. Record your waist, average weight and usual food intake.","2 × 20 min brisk walks","Establish maintenance",[3,2,2,2]],
+ [5,12,"The Forge","Recomposition","Keep pressing and squatting consistent. Build repetitions before adding weight.","2 × 25 min easy cardio","Maintenance or a small deficit",[3,2,1,2,3,2,1,4]],
+ [13,20,"The Berserker","Strength","Use safeties on heavy lifts. Deadlifts lead Týr. Keep at least one clean rep in hand.","2 × 20 min easy cardio","Maintenance",[3,2,2,2,2,2,1,4]],
+ [21,26,"Fenrir","Definition","Protect strength and reduce accessory work if recovery dips. Review your waist trend.","3 × 25 min brisk walks","Small deficit if still appropriate",[3,2,2,2,2,4]],
+ [27,32,"The Einherjar","Athleticism","Move light loads crisply. End power work when speed or landing quality drops.","2 × 25 min plus sled work","Maintenance",[3,3,2,2,2,4]],
+ [33,40,"The Titan","Muscle growth","Add reps on supported presses and rows. Only add volume when recovered.","2 × 20 min easy cardio","Small surplus if waist is stable",[3,2,2,2,2,1,1,4]],
+ [41,48,"The Allfather","Refinement","Prioritise quality reps on the big lifts. Compare your strongest sets against spring.","2 × 25 min easy cardio","Review waist and strength before adjusting",[3,2,2,2,2,2,1,4]],
+ [49,52,"Ragnarök","Assessment","Repeat your opening lifts. Compare controlled sets, waist and fitness. No max attempts.","2 × 20 min easy cardio","Maintenance and review",[2,2,3,5]]
+].map(([from,to,name,short,aim,cardio,food,effort])=>({from,to,name,short,aim,cardio,food,effort}));
+const checkpoints40=[4,8,16,24,30,36,44],modes40={35:"Raid",60:"Battle",75:"Conquest"};
+const dayDefs40=[
+ ["thor","Thor","Upper strength","push"],
+ ["jorm","Jörmungandr","Lower strength & core","legs"],
+ ["surtr","Surtr","Chest · Shoulders · Triceps","arms"],
+ ["fenrir","Fenrir","Back · Traps · Biceps","pull"],
+ ["tyr","Týr","Legs · Power · Core","full"]
+];
+const P40={id:R40,name:"Ragnarök",source:"VIGR",weeks:52,sub:"2027 · Strength, size & athleticism",blocks:phases40,deload:[12,20,26,32,40,48,52],
+ days:dayDefs40.map(([id,name,sub],i)=>({id,name,sub,build:b=>template40(i,phases40[b-1]?.from||1,60)}))};
+function phase40(w){return phases40.find(x=>x.from<=w&&w<=x.to)||phases40[0]}
+function effort40(w){const b=phase40(w);return lite40(w)?4:b.effort[w-b.from]}
+function template40(i,w,minutes,light=false){
+ const b=phases40.indexOf(phase40(w)),strong=b===2||b===6,power=b===4,size=b===5,cut=b===3,del=light||P40.deload.includes(w);
+ const heavy=strong?"4–6":size?"8–12":"6–8",build=strong?"6–8":size?"10–12":"8–10";
+ const core=["Hanging Knee Raise","Hanging Leg Raise","Pallof Press","Hanging Leg Raise","Side Plank","Weighted Reverse Crunch","Hanging Leg Raise","Hanging Knee Raise"][b];
+ const abs=["Kneeling Cable Crunch","Weighted Cable Crunch","Weighted Cable Crunch","Ab Wheel Rollout","Farmer’s Carry","Cable Crunch","Ab Wheel Rollout","Kneeling Cable Crunch"][b];
+ const jump=["Low Box Jump",3,"3",90,"Step back down. Stop when speed drops. Use easy sled pushes instead if unfamiliar.","bw"];
+ const dead=["Barbell Deadlift",2,"3–5",180,"Brace before each rep. Reset on the floor. No grinders."];
+ const rows=[
+ [[strong?"Paused Bench Press":size?"Flat Dumbbell Press":power?"Speed Bench Press":"Barbell Bench Press",3,power?"4":heavy,150,power?"Light load, crisp reps. Stop before slowing.":"Use safety arms or a spotter. Keep the touch point consistent."],
+ [strong?"Weighted Pull-up":"Pull-up",3,strong?"4–6":"6–10",120,strong?"Log added load only. Use bodyweight if needed.":"Use assistance if needed. Keep it consistent.",strong?"kg":"bw"],
+ ["Incline Bench Dumbbell Press",3,build,120,"Use a modest incline. Log each dumbbell."],
+ ["Chest Supported Row",3,build,105,"Keep your chest on the pad."],["Dumbbell Lateral Raise",2,"12–20",60],["EZ Bar Curl",2,"10–12",75]],
+ [[strong?"Paused Back Squat":"Barbell Back Squat",3,heavy,180,"Set safety pins. Brace before descending to a repeatable depth."],
+ strong?["Lying Leg Curl",2,"8–12",90]:power?["Kettlebell Swing",3,"6",90,"Only if familiar. Drive through the hips."]:["Barbell Romanian Deadlift",3,"8–10",120,"Hinge until hamstrings load. Keep the bar close."],
+ ["Leg Press",2,"10–12",105],["Seated Leg Curl",3,"10–15",75],["Standing Calf Raise",3,"10–15",60],
+ [core,2,power?"20 s / side":strong?"10 / side":"10–15",60,power?"One timed hold per side.":"Control the return.",strong||size?"kg":"bw"]],
+ [[size?"Incline Machine Press":"Incline Barbell Bench Press",3,strong?"5–7":"8–10",120,"Use a spotter or safety arms for barbell work."],
+ ["Machine Chest Press",3,"8–12",105],[b===1?"Cable Fly":"Pec Deck",2,"12–15",75],
+ [strong?"Barbell Overhead Press":power?"Landmine Press":size?"Seated Dumbbell Shoulder Press":"Machine Shoulder Press",2,strong?"6–8":power?"8 / side":"8–12",105],
+ ["Cable Lateral Raise",3,"12–20",60],["Overhead Cable Triceps Extension",3,"10–15",75]],
+ [[strong?"Chin-up":"Neutral Grip Lat Pulldown",3,strong?"5–8":"8–12",105,"Keep the torso steady.",strong?"bw":"kg"],
+ ["Chest Supported T-Bar Row",3,build,120],[size?"Single Arm Cable Row":"Seated Cable Row",2,size?"10–12 / side":"10–12",90],
+ ["Reverse Pec Deck",3,"12–20",75],["Dumbbell Shrug",2,"10–15",75],["Incline Dumbbell Curl",2,"10–15",75],["Hammer Curl",2,"10–15",60]],
+ [strong?dead:jump,["Hack Squat",3,build,120,"Use a Smith squat if unavailable."],
+ [power?"Dumbbell Step-up":"Bulgarian Split Squat",2,"8–10 / side",105,"Complete both sides before resting."],
+ power?["Sled Push",3,"15 m",90,"One 15 m run per set. Record runs, not reps.","bw"]:["Hip Thrust",2,"8–12",105],
+ ["Lying Leg Curl",3,"10–15",75],["Seated Calf Raise",2,"12–20",60],[abs,3,power?"20 m":"10–15",60,power?"One controlled carry per set.":"Control the return.",power||abs.startsWith("Ab Wheel")?"bw":"kg"]]
+ ][i];
+ let list=rows;
+ if(minutes===35){
+ const picks=[[[0,3],[1,3],[3,2],[4,2]],[[0,3],[1,2],[3,2],[4,2]],[[0,3],[1,2],[4,3],[5,2]],[[0,3],[1,3],[3,2],[6,2]],strong?[[0,2],[1,2],[4,2],[6,2]]:[[1,3],[3,2],[4,2],[6,2]]][i];
+ list=picks.map(([k,s])=>[rows[k][0],s,...rows[k].slice(2)])
+ }else{
+ list=rows.filter((r,k)=>!(i===4&&((strong&&k===3)||(cut&&k===0)))&&!(power&&((i===3&&k===4)||(i===2&&k===2))));
+ if(strong||cut||power)list.forEach((r,k)=>{if(k>1&&r[1]===3)r[1]=2});
+ if(b===1&&i===0)list.push(["Rope Triceps Pushdown",2,"12–15",60]);
+ if(size&&w>=35&&[0,2].includes(i))list[4][1]++;
+ if(minutes===75&&!del)list=list.concat([
+ [["Rope Triceps Pushdown",2,"10–15",75],["Farmer’s Carry",2,"20 m",75,"One carry per set.","bw"]],
+ [["Tibialis Raise",2,"15–20",60,"Keep heels planted.","bw"],["Pallof Press",2,"10 / side",60]],
+ [["Single Arm Triceps Extension",2,"12 / side",60],["Dumbbell Lateral Raise",2,"12–20",60]],
+ [["Straight Arm Pulldown",2,"10–15",75],["Reverse Curl",2,"10–15",60]],
+ [["Sled Push",4,"15 m",90,"One run per set.","bw"],["Ab Wheel Rollout",2,"8–12",60,"Shorten range as needed.","bw"]]
+ ][i].filter(x=>!list.some(y=>y[0]===x[0])))
+ }
+ if(del)list=list.filter(x=>!["Low Box Jump","Sled Push","Kettlebell Swing"].includes(x[0]));
+ return list.map(([n,s,r,rest,note,u])=>G(rest,E(n,del?Math.max(1,s-1):s,r,n==="Side Plank"?"time":r.endsWith(" m")?"len":u,note)))
+}
+function state40(){return S.year40??={}}
+function key40(w,id=""){return cycOf(R40)+"|"+w+"|"+id}
+function mode40(w,id){return state40().modes?.[key40(w,id)]||60}
+function lite40(w){return !!state40().light?.[key40(w)]}
+function pic40(w){return PRIVATE_ART?"phase40-"+phases40.indexOf(phase40(w))+".webp":"ship.webp"}
+function day40(w){return shiftDay(start40,(w-1)*7)}
+function date40(k){return toDate(k).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function paused40(p){return !!S.breaks40?.[p.id]}
+function count40(p,w){return coreDays(p).filter(d=>isSessionDone(p.id,w,d.id)).length}
+function locked40(p,w,d){return isSessionDone(p.id,w,d)||Object.values(S.logs?.[p.id]?.[w]?.[d]||{}).some(e=>e?.sets?.some(x=>x?.done||x?.w||x?.r))}
+function btn40(a,label,attrs="",main=false){return `<button class="btn sm ${main?"":"ghost"}" data-a="yr40" data-op="${a}" ${attrs}>${label}</button>`}
+function banner40(w,sub,title,line){return `<div class="banner40" style="--pic40:url(${pic40(w)})"><small>${sub}</small><h2>${title}</h2><span>${line}</span></div>`}
+function forge40(p,w){
+ const active=p.id===R40,n=active?w:W(P40),b=phase40(n),isBreak=paused40(p);
+ const actions=`<div class="actions40"><button class="btn ghost sm" data-a="go" data-v="programmes">Library</button>${btn40("pause",isBreak?"Resume":"Pause")}${btn40("history","History")}</div>`;
+ if(!active)return `<div class="hub40">${banner40(n,"2027 · 52 WEEKS","Ragnarök",n===1?"Starts 28 Dec 2026 · 5 days":"Resume at week "+n)}<div class="actions40">${btn40("preview","Preview",'data-p="'+R40+'"')}<button class="btn sm" data-a="pickProg" data-p="${R40}">${S.progWeek[R40]?"Resume":"Start"} Ragnarök</button></div></div>${actions}`;
+ const cnt=count40(p,w),easy=isDeload(p,w);
+ return `<div class="hub40">${banner40(w,"RAGNARÖK · WEEK "+w+" / 52",b.name,isBreak?"Paused · progress saved":cnt===5&&w===52?"Final week complete":cnt+"/5 sessions · "+(easy?"Deload":effort40(w)+" RIR"))}
+ <div class="actions40">${btn40("year","52 weeks","",true)}${btn40("brief","Week guide")}${btn40("review","Review")}</div></div>
+ ${actions}
+ ${checkpoints40.includes(w)?btn40("light",lite40(w)?"Recovery week · switch to normal":"Recovery check · take a lighter week"):""}
+ ${w===52&&cnt===5?'<button class="btn" data-a="cycleNew">Start another cycle</button>':""}`
+}
+function showYear40(){
+ const w=W(P40);
+ vPanel("Ragnarök · 2027",`<div class="small muted">28 Dec 2026 – 26 Dec 2027 · Target dates stay fixed. Your training week advances after five logged sessions, even if your schedule shifts.</div>
+ ${phases40.map(b=>`<div class="hub40">${banner40(b.from,"WEEKS "+b.from+"–"+b.to,b.name,b.short)}
+ <div class="weeks40">${Array.from({length:b.to-b.from+1},(_,k)=>{let x=k+b.from;return btn40("preview",x+(count40(P40,x)===5?" ✓":""),'data-p="'+R40+'" data-w="'+x+'"',x===w)}).join("")}</div></div>`).join("")}`,true)
+}
+function preview40(p,w,m=60){
+ const r=p.id===R40,b=phase40(w),modeBtns=day=>[35,60,75].map(x=>btn40(day?"launch":"preview",modes40[x]+" · "+x,`data-p="${esc(p.id)}" data-w="${w}" data-m="${x}" data-d="${day}"`,x===m)).join("");
+ vPanel(esc(p.name),`${r?banner40(w,"WEEK "+w+" · "+date40(day40(w)),b.name,(isDeload(p,w)?"Recovery · ":"")+effort40(w)+" reps in reserve"):"<h3>Week "+w+"</h3>"}
+ <div class="actions40">${w>1?btn40("preview","‹ Week",`data-p="${esc(p.id)}" data-w="${w-1}" data-m="${m}"`):""}${r?btn40("year","All phases"):""}${w<p.weeks?btn40("preview","Week ›",`data-p="${esc(p.id)}" data-w="${w+1}" data-m="${m}"`):""}</div>
+ ${r?`<div class="small muted">${b.aim} · ${b.cardio}</div><div class="actions40">${modeBtns("")}</div>`:""}
+ ${p.days.map((d,i)=>{const groups=r?template40(i,w,m,lite40(w)):sessionFor(p,d.id,w);return `<details class="card" ${i===0?"open":""}><summary>${esc(d.name)} · ${groups.reduce((a,g)=>a+g.ex.length,0)} exercises</summary>
+ ${groups.flatMap(g=>g.ex.map((e,k)=>`<div class="move40"><span>${esc(e.n)}</span><b>${e.s} × ${esc(String(e.r))}<small> ${restFor(g,k)}s</small></b></div>`)).join("")}
+ ${groups.length?btn40("solo","Standalone workout",`data-p="${esc(p.id)}" data-w="${w}" data-i="${i}" data-m="${m}"`):""}</details>`}).join("")}
+ <div class="small muted">Standalone sessions count in history without advancing a programme. Selecting a programme resumes its saved week.</div>
+ ${p.id===S.prog?"":`<button class="btn" data-a="pickProg" data-p="${esc(p.id)}">Choose ${esc(p.name)}</button>`}`,true)
+}
+function choose40(id){
+ const w=W(P40),i=P40.days.findIndex(d=>d.id===id),b=phase40(w);
+ if(i<0)return;
+ const last=state40().last||60;
+ vPanel(P40.days[i].name,`${banner40(w,b.name.toUpperCase()+" · WEEK "+w,P40.days[i].name,P40.days[i].sub)}
+ <div class="small muted">Straight sets · ${isDeload(P40,w)?"Easy week":effort40(w)+" reps in reserve"}. Allow 5–8 minutes to warm up. Finish all sets before moving on.</div>
+ ${[35,60,75].map(m=>{const gs=template40(i,w,m,lite40(w));return `<button class="card pick40" data-a="yr40" data-op="launch" data-d="${id}" data-m="${m}"><b>${modes40[m]} · ${m} min</b><span>${gs.reduce((a,g)=>a+g.ex[0].s,0)} sets ›</span><small>${m===35?"Essentials":m===60?"Full session":isDeload(P40,w)?"Recovery volume · take longer rests":"Extra work if recovered"}${m===last?" · Preferred":""}</small></button>`}).join("")}
+ ${btn40("brief","Warm-up & week guide")}`)
+}
+function brief40(){
+ const w=W(P40),b=phase40(w);
+ vPanel("Week "+w,`${banner40(w,date40(day40(w)),b.name,b.short)}
+ <div class="card"><h3>${isDeload(P40,w)?"Recovery week":effort40(w)+" reps in reserve"}</h3><p>${b.aim}</p><p>RIR means clean reps you could still do. ${isDeload(P40,w)?"Use lighter loads, fewer sets and leave 4–5 clean reps.":"Aim for RPE "+(10-effort40(w))+" on your last set. Record it before advancing."} Power work ends as soon as speed drops.</p></div>
+ <div class="card"><h3>Before lifting · 5–8 min</h3><p>Start with two easy minutes on a bike. Upper days add shoulder circles and scapular push-ups. Lower days add ankle rocks, hip hinges and bodyweight squats. Build to your first lift in 2–4 lighter sets. Use safety pins or a spotter.</p><p>Choose loads by effort. Log each dumbbell separately. Only increase once all sets hit the top of the range with clean form and the planned reserve. Stop painful movements.</p></div>
+ <div class="card"><h3>Recovery & conditioning</h3><p>${b.cardio}. Suggested rhythm · Mon Thor, Tue Jörmungandr, Wed recovery, Thu Surtr, Fri Fenrir, Sat Týr, Sun rest. Use Calendar to move sessions. Missed days stay next in line.</p><p>Heavy work shift or poor sleep? Pick Raid. After a longer break recalibrate loads. Never double up to catch up.</p></div>
+ <div class="card"><h3>Feast</h3><p>${b.food}. Log regular meals, daily weight and a weekly waist measurement. Compare two weeks before changing targets. No automatic calorie changes.</p></div>
+ <div class="actions40">${btn40("preview","This week's lifts",'data-p="'+R40+'"')}${btn40("review","Review trends")}</div>`,true)
+}
+function review40(){
+ const k=todayKey(),w=W(P40),list=S.completions.filter(x=>x.prog===R40&&x.sets>0&&(+x.cyc||1)===cycOf(R40));
+ const trend=(a,key,u)=>{const xs=a.filter(x=>x.date>=start40&&x.date<=k&&+x[key]>0).sort((x,y)=>x.date.localeCompare(y.date));return xs.length?+xs[0][key]+" → "+(+xs.at(-1)[key])+" "+u:"No entries"};
+ const dates=Array.from({length:14},(_,i)=>shiftDay(k,i-13)),foods=dates.map(x=>totals(dayEntries(x))).filter(x=>x.kcal>0);
+ const avg=(xs,key)=>xs.length?xs.reduce((a,x)=>a+Number(x[key]),0)/xs.length:null;
+ const weights=S.body.filter(x=>dates.includes(x.date)&&x.kg>0),a=weights.filter(x=>x.date<dates[7]),b=weights.filter(x=>x.date>=dates[7]);
+ const diff=a.length>=4&&b.length>=4?avg(b,"kg")-avg(a,"kg"):null;
+ const advice=diff==null||foods.length<12?"Log meals consistently and weigh in at least four times each week to compare trends.":diff<-.45?"Weight is trending down. Review energy, recovery and performance before reducing intake further.":diff>.35?"Weight is trending up. Compare your waist and training performance before increasing intake.":"Weight is fairly steady. If strength is holding and waist is improving, stay the course.";
+ vPanel("Ragnarök · Review",`${banner40(w,"CYCLE "+cycOf(R40),phase40(w).name,list.length+" of 260 sessions")}
+ <div class="card"><h3>Last 14 days</h3>${row17("Days with food logged",foods.length+" / 14")}${foods.length?row17("Average logged",Math.round(avg(foods,"kcal"))+" kcal · "+Math.round(avg(foods,"p"))+" g protein"):""}${diff!=null?row17("Weekly mean change",diff.toFixed(2)+" kg"):""}<p class="small">${advice}</p><small>${phase40(w).food}. Review targets in Feast → Plan.</small></div>
+ <div class="card"><h3>Since 28 Dec 2026</h3>${row17("Bodyweight",trend(S.body,"kg","kg"))}${row17("Waist",trend(MX().waist,"cm","cm"))}</div>
+ ${[1,2,3,4].map(q=>{
+ const c=list.filter(x=>x.week>(q-1)*13&&x.week<=q*13),records=Object.create(null);
+ for(const x of c)for(const [n,e] of Object.entries(S.logs?.[R40]?.[x.week]?.[x.day]||{})){if(!e?.sets)continue;const t=topOf(e);if(t.w>0&&t.r&&(!records[n]||t.w>records[n].w))records[n]=t}
+ return `<details class="card" ${Math.ceil(w/13)===q?"open":""}><summary>Quarter ${q} · ${c.length} / 65</summary>${row17("Training time",Math.round(c.reduce((a,x)=>a+(x.dur||0),0)/60)+" min")}${row17("Working sets",c.reduce((a,x)=>a+x.sets,0))}${Object.entries(records).map(([n,t])=>row17(esc(n),t.w+" kg × "+t.r)).join("")}</details>`
+ }).join("")}`,true)
+}
+function history40(){
+ vPanel("Programme history",`<div class="small muted">Sessions stay with their programme and cycle. Standalone work is listed under Trials.</div>${[...new Set(S.completions.map(c=>c.prog))].map(id=>{
+ const p=progById(id),cs=S.completions.filter(c=>c.prog===id);
+ return `<details class="card"><summary>${esc(p.name)} · ${cs.length}</summary>${cs.slice().reverse().map(c=>`<button class="vrow" data-a="yr40" data-op="past" data-id="${esc(c.id)}"><span>${esc(p.days.find(x=>x.id===c.day)?.name||c.day)}<small>Cycle ${c.cyc||1} · Week ${c.week} · ${c.sets} sets</small></span>${fmtDate(todayKey(toDate(c.date)))}</button>`).join("")}</details>`
+ }).join("")||"<p>Your completed workouts will appear here.</p>"}`,true)
+}
+function compare40(){
+ vPanel("Compare programmes",`<div class="small muted">Typical week · working sets include optional conditioning within core days.</div>${allProgs().map(p=>{const days=coreDays(p),n=days.reduce((a,d)=>a+sessionFor(p,d.id,1).flatMap(g=>g.ex).reduce((sum,e)=>sum+Number(e.s||0),0),0);return `<button class="card pick40" data-a="yr40" data-op="preview" data-p="${esc(p.id)}"><b>${esc(p.name)}</b><span>${p.weeks} weeks</span><small>${days.length} days · ${n} sets · ${esc(p.sub||"Custom")}</small></button>`}).join("")}`,true)
+}
+function act40(d){
+ const p=P(),w=W(p);
+ const other=allProgs().find(q=>q.id===d.p)||p;
+ const week=Math.min(other.weeks,Math.max(1,+d.w||W(other))),m=+d.m||60;
+ switch(d.op){
+ case "pause":{
+ const holds=S.breaks40??={};if(holds[p.id]){delete holds[p.id];if(S.active?.key.startsWith(p.id+"|")&&S.active.held40!=null){S.active.start=Date.now()-S.active.held40;delete S.active.held40}}
+ else{holds[p.id]=todayKey();if(S.active?.key.startsWith(p.id+"|"))S.active.held40=Date.now()-S.active.start}
+ save();render();return toast(paused40(p)?"Paused · progress saved":"Programme resumed")}
+ case "history":return history40();
+ case "past":{const c=S.completions.find(x=>x.id===d.id);if(c){closeModal();openSummary(summaryFor(c))}return}
+ case "compare":return compare40();
+ case "year":return showYear40();
+ case "preview":return preview40(other,week,m);
+ case "review":return review40();
+ case "brief":return brief40();
+ case "light":{
+ if(P40.days.some(x=>locked40(p,w,x.id)))return toast("Week already started · keep logged sets");
+ const l=state40().light??={};l[key40(w)]=!l[key40(w)];save();render();return}
+ case "launch":{
+ if(p.id!==R40||!modes40[m]||!p.days.some(x=>x.id===d.d))return;
+ const st=state40();(st.modes??={})[key40(w,d.d)]=m;st.last=m;save();closeModal();openDay(d.d,true);return}
+ case "solo":{
+ const day=other.days[+d.i];if(!day)return;
+ const groups=other.id===R40?template40(+d.i,week,m,lite40(week)):sessionFor(other,day.id,week);
+ if(!groups.length)return;
+ const id="r"+uid();rProg().days.push({id,name:day.name,sub:other.name+" · Week "+week,groups:JSON.parse(JSON.stringify(groups))});
+ closeModal();save();openRandomDay(id);return}
+ }
+}
+
+const BUILTIN=[P40,P_V1,P_THUNDER,P_2027,P_TAC,P_SEAL,P_ARN,P_CENA,P_V2,P_PPL3,P_SCULPT,P_MSW,P_AMW];
 
 const YP=(n,s)=>({n,s});
 const FLOWS=[
@@ -1609,7 +1817,7 @@ const weekStart=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate(
 /* ================= STORE ================= */
 const KEY="dbspplx_v2";
 const DEF={v:3,edition:1,theme:"dark",style:"dbs",accent:null,font:"dbs",unit:"kg",height:178,targetKg:84,targetBf:12,
-  prog:"pplx1",progWeek:{pplx1:1},logs:{},completions:[],swaps:{},customProgs:[],active:null,
+  prog:R40,progWeek:{[R40]:1,pplx1:1},logs:{},completions:[],swaps:{},customProgs:[],active:null,
   yoga:{},cardio:[],stretch:[],body:[],fast:{active:null,goal:16,history:[]},fastView:"elapsed",
   checkinSeen:"",notif:false,spotify:{clientId:"",tokens:null},oldImported:false,oldDismissed:false};
 let S;
@@ -1648,9 +1856,14 @@ const P=()=>progById(U.progOverride||S.prog);
 const W=(p=P())=>Math.min(p.weeks,Math.max(1,S.progWeek[p.id]||1));
 const coreDays=p=>p.days.filter(d=>!d.optional);
 function blockIdx(p,w){if(!p.blocks)return null;const i=p.blocks.findIndex(b=>w>=b.from&&w<=b.to);return i<0?p.blocks.length:i+1;}
-const isDeload=(p,w)=>!!(p.deload&&p.deload.includes(w));
+const isDeload=(p,w)=>(p.id===R40&&lite40(w))||!!(p.deload&&p.deload.includes(w));
 function weekLabel(p=P(),w=W(p)){const b=blockIdx(p,w);return `${cycOf(p.id)>1?`Cycle ${cycOf(p.id)} · `:""}Week ${w}${b?` · ${p.blocks[b-1].name}`:""}${isDeload(p,w)?" · Deload":""}`;}
 function sessionFor(p,dayId,w){
+  if(p.id===R40){
+    const i=P40.days.findIndex(d=>d.id===dayId);
+    if(i<0)return [];
+    return template40(i,w,mode40(w,dayId),lite40(w)).map(g=>({...g,ex:g.ex.map(e=>substitute14(p,w,dayId,e))}))
+  }
   const d=p.days.find(x=>x.id===dayId);if(!d)return [];
   const ov=S.edits?.[p.id]?.groups?.[edKey(p,blockIdx(p,w),d.id)]?.[d.id];
   const gs=ov||(d.build?d.build(p.blocks?blockIdx(p,w):w):(d.groups||[])).filter(g=>!g.wu);
@@ -1871,7 +2084,7 @@ function vToday(){
   const hr=new Date().getHours();const greet=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
   const f=todaysFlow();const yDone=!!S.yoga[todayKey()];const ys=yogaStreak();
   const p=P(),w=W(p);const core=coreDays(p);
-  const {current,off,next}=dayPlan(p);
+  const {current,off,next}=paused40(p)?{}:dayPlan(p);
   const doneN=core.filter(d=>isSessionDone(p.id,w,d.id)).length;
   const act=activity();const st=streakOf(act);
   const now=new Date();const ws0=weekStart(now);const tk=todayKey(now);const wk=Array.from({length:7},(_,i)=>{const d=new Date(ws0);d.setDate(ws0.getDate()+i);return d;});
@@ -1879,7 +2092,7 @@ function vToday(){
   const fa=S.fast.active;const rd=dailyAdvice();const T=targets();const ft=totals(dayEntries(tk));
   const notice=hasOld()&&!S.oldImported&&!S.oldDismissed?`<div class="notice slim"><span class="ell" style="flex:1"><b>Bring over your old app's data</b></span><button class="btn sm" data-a="oldImport">Import</button><button class="del" data-a="oldDismiss" aria-label="Dismiss">×</button></div>`
     :showCi?`<div class="notice slim tap" data-a="openCheckin"><span class="ni">${ic("cal",15)}</span><span class="ell" style="flex:1"><b>War Council</b> <span class="muted">· ${esc(ci.tips[0].t)}</span></span><button class="del" data-a="ciDismiss" aria-label="Dismiss">×</button></div>`:backupDue()?backupNotice():"";
-  const pic=Number.isInteger(VP().equip20)&&trials20[VP().equip20] ? "reward-"+trials20[VP().equip20][2]+".webp" : vImage(next,off);
+  const pic=p.id===R40&&next?.id==="thor"&&!off&&realm16()==="midgard"&&!Number.isInteger(VP().equip20)?pic40(w):Number.isInteger(VP().equip20)&&trials20[VP().equip20] ? "reward-"+trials20[VP().equip20][2]+".webp" : vImage(next,off);
   const name=niceName(PROF().name||"");
   return `<div class="today hall3">
   <section class="hHero">
@@ -1893,10 +2106,10 @@ function vToday(){
     ${name?`<div class="hName" data-fit>${esc(name)}</div>`:""}
     ${notice}
     <div class="hSpace"></div>
-    <div class="hCode">${esc(vCode(p))} &nbsp; / &nbsp; ${weekLabel(p,w)}</div>
-    <h2 data-fit>${off?off==="rest"?"Rest day":"Recovery":next?esc(next.name):"Week complete"}</h2>
-    <div class="hFocus ell">${off?"Scheduled · "+fmtDate(tk):next?esc(next.sub||""):"All sessions logged"}</div>
-    <button class="hStart begin" ${off?'data-a="go" data-v="recover"':next?`data-a="openDay" data-d="${esc(next.id)}"`:'data-a="go" data-v="train"'}>${off?"Sanctuary":next?`<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1L15 8 3 15Z"/></svg>${current?"Resume":"Start workout"}`:"Review week"}</button>
+    <div class="hCode ${p.id===R40?"r40":""}">${p.id===R40?`Ragnarök · W${w}/52 · ${phase40(w).name}`:`${esc(vCode(p))} &nbsp; / &nbsp; ${weekLabel(p,w)}`}</div>
+    <h2 data-fit>${off?off==="rest"?"Rest day":"Recovery":next?esc(next.name):paused40(p)?"Paused":p.id===R40&&w===52?"Complete":"Week complete"}</h2>
+    <div class="hFocus ell">${off?"Scheduled · "+fmtDate(tk):next?esc(next.sub||""):paused40(p)?"Your week is saved":"All sessions logged"}</div>
+    <button class="hStart begin" ${off?'data-a="go" data-v="recover"':next?`data-a="openDay" data-d="${esc(next.id)}"`:'data-a="go" data-v="train"'}>${off?"Sanctuary":next?`<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1L15 8 3 15Z"/></svg>${current?"Resume":"Start workout"}`:paused40(p)?"Open Forge":"Review week"}</button>
     <div class="hWeek"><div>${core.map(d=>`<i class="${isSessionDone(p.id,w,d.id)?"complete":next===d&&!off?"next":""}"></i>`).join("")}</div><span>${doneN} of ${core.length} sessions</span></div>
   </section>
   <div class="hStats">
@@ -1920,8 +2133,8 @@ const todaysFlow=()=>FLOWS[dayIndex()%7];
 function vTrain(){
   const p=P(),w=W(p),b=blockIdx(p,w);
   return `${topbar("Forge",esc(p.name)+" · "+weekLabel(p,w))}
-  <div class="stack">${vTools()}<div class="grid2 x17">${bt17("guide","Mjölnir · 12 weeks")}${bt17("arm","The Armoury")}</div>${vBtn("Forge14","Forge insights · Muscle recovery & plateaus")}
-   <div class="card">
+  <div class="stack">${forge40(p,w)}${vTools()}<div class="grid2 x17">${bt17("guide","Mjölnir · 12 weeks")}${bt17("arm","The Armoury")}</div>${vBtn("Forge14","Forge insights · Muscle recovery & plateaus")}
+   ${p.id===R40?"":`<div class="card">
      <div class="tiny muted">Programme</div><h2 class="ell programme-name" style="margin-top:4px">${esc(p.name)}</h2><div class="small muted ell">${esc(p.sub||p.days.map(d=>d.name).join(" · "))}</div>
      <div class="row" style="gap:8px;margin-top:12px"><button class="btn sm ghost" style="flex:1" data-a="go" data-v="programmes">${ic("swap",15)} Change</button><button class="btn sm ghost" style="flex:1" data-a="edOpen">✎ Edit</button></div>
    </div>
@@ -1933,7 +2146,7 @@ function vTrain(){
     ${isDeload(p,w)?`<div class="note" style="margin-top:12px">Deload week — one set fewer, ~65% loads (already suggested). Move well, leave fresh.</div>`:""}
     ${p.blocks?`<div class="row" style="gap:6px;margin-top:14px">${p.blocks.map(bl=>`<div style="flex:1"><div style="display:flex;gap:3px">${Array.from({length:bl.to-bl.from+1},(_,i)=>bl.from+i).map(x=>`<i style="flex:1;height:5px;border-radius:9px;display:block;background:${x<w?"var(--sage)":x===w?"var(--accent)":"var(--line)"}"></i>`).join("")}</div><div class="tiny muted" style="margin-top:6px;font-size:10.5px">${bl.name}</div></div>`).join("")}</div>`
       :`<div style="display:flex;gap:3px;margin-top:14px">${Array.from({length:p.weeks},(_,i)=>i+1).map(x=>`<i style="flex:1;height:5px;border-radius:9px;display:block;background:${x<w?"var(--sage)":x===w?"var(--accent)":"var(--line)"}"></i>`).join("")}</div>`}
-   </div>
+   </div>`}
    ${p.days.map((d,i)=>{const dn=isSessionDone(p.id,w,d.id);const n=sessionFor(p,d.id,w).reduce((a,g)=>a+g.ex.length,0);const ld=lastDone(p.id,d.id);
      return `<div class="card tap day ${!dn&&p.days.find(x=>!isSessionDone(p.id,w,x.id))===d?"upnext":""} ${dn?"done":""}" data-a="openDay" data-d="${d.id}"><img class="vthumb" src="${vImage(d)}" alt=""><div style="flex:1;min-width:0"><div class="row between"><h3 class="ell">${esc(d.name)}</h3>${d.optional?`<span class="pill">Optional</span>`:dn?`<span class="pill ok">Done</span>`:ld?`<span class="small muted">${fmtShort(ld)}</span>`:""}</div><div class="small muted ell">${esc(d.sub||"")} · ${n} exercises</div></div></div>`;}).join("")}
    <button class="card tap row" style="gap:12px;text-align:left;width:100%;padding:12px 14px" data-a="go" data-v="random"><span class="bico">⚄</span><div style="flex:1;min-width:0"><div style="font-weight:700">Quick workout</div><div class="small muted">Make me a workout now: push, pull, legs and more</div></div><span class="muted">${ic("chev",18)}</span></button>
@@ -1944,14 +2157,17 @@ function vTrain(){
 
 /* ---------- PROGRAMMES ---------- */
 function vProgrammes(){
-  return `${topbar("Programmes","Choose your cycle","goTrain","")}
+  return `${topbar("Library","Programmes","goTrain","")}
   <div class="stack">
    <button class="card tap row" style="gap:12px;text-align:left;width:100%;padding:14px" data-a="pgOpen"><span class="bico">＋</span><div style="flex:1;min-width:0"><div style="font-weight:700">Create a plan</div><div class="small muted">Pick your goal, days and kit. The app builds the full programme.</div></div><span class="muted">${ic("chev",18)}</span></button>
-   ${allProgs().map(p=>{const on=p.id===S.prog;const w=S.progWeek[p.id];const n=S.completions.filter(c=>c.prog===p.id).length;
-     return `<div class="card ${on?"":"tap"}" ${on?"":`data-a="pickProg" data-p="${p.id}"`} style="${on?"border-color:var(--accent-text)":""}">
+   <div class="actions40">${btn40("compare","Compare") }${btn40("history","History")}</div>
+   ${allProgs().map((p,idx)=>{const on=p.id===S.prog;const w=S.progWeek[p.id];const n=S.completions.filter(c=>c.prog===p.id).length;
+     const cover=p.id===R40?pic40(W(p)):["fjell","push","full","legs","conditioning","pull","arms","recovery"][idx%8]+".webp";
+     return `<div class="library40" style="--cover:url(${cover})">
       <div class="row between"><h3 class="ell programme-name">${esc(p.name)}</h3>${on?`<span class="pill acc">Active</span>`:p.custom?`<button class="del" data-a="delProg" data-p="${p.id}" aria-label="Delete">×</button>`:""}</div>
       <div class="small muted ell" style="margin-top:3px">${esc(p.sub||p.days.map(d=>d.name).join(" · "))}</div>
       <div class="row wrapx" style="gap:6px;margin-top:10px"><span class="pill">${p.weeks} weeks</span><span class="pill">${coreDays(p).length} days${p.days.some(d=>d.optional)?" + optional":""}</span>${p.blocks?`<span class="pill">${p.blocks.length} blocks</span>`:""}${w?`<span class="pill ok">Week ${w}</span>`:""}${n?`<span class="pill">${plural(n,"session")}</span>`:""}</div>
+      <div class="actions40">${btn40("preview","Preview",`data-p="${esc(p.id)}"`)}${on?btn40("pause",paused40(p)?"Resume":"Pause"):`<button class="btn sm" data-a="pickProg" data-p="${esc(p.id)}">${w?"Resume":"Choose"}</button>`}</div>
      </div>`;}).join("")}
    <div class="card"><h3>Add a programme</h3><div class="small muted" style="margin:6px 0 12px">Build one by hand in the editor, or load a programme file. Use a programme JSON file exported from DBS.</div>
      <div class="row wrapx" style="gap:8px"><button class="btn sm" data-a="progNew">+ Build new</button><button class="btn sm ghost" data-a="progImport">Paste programme</button><label class="btn sm ghost" style="cursor:pointer">Choose file<input type="file" accept=".json,application/json" data-file="prog" style="display:none"></label></div></div>
@@ -1970,7 +2186,7 @@ function vSession(){
       return `<div class="card tap" data-a="jump" data-i="${i}"><div class="row between"><span class="ss-tag">${esc(g.label||"Exercise "+(i+1))}</span>${dn?`<span class="pill ok">Done</span>`:`<span class="small muted">${g.rest?mmss(g.rest)+" rest":""}</span>`}</div>
         ${g.ex.map(e=>{const en=peek(p.id,w,d.id,e.n);return `<div class="row between" style="margin-top:8px;gap:8px"><span class="ell" style="font-weight:600">${esc(dispName(p.id,d.id,e.n))}</span><span class="small muted num" style="white-space:nowrap">${e.s} × ${esc(e.r)}${en&&parseFloat(en.work)>0?` · ${en.work}kg`:""}</span></div>`;}).join("")}</div>`;}).join("")}
       <button class="btn block ghost" data-a="spOpen" data-d="${d.id}">♫ Session playlist</button>
-      <button class="btn block ghost" data-a="edDayFromSession" data-d="${d.id}">✎ Edit this day</button>
+      ${p.id===R40?btn40("brief","Week guide"):`<button class="btn block ghost" data-a="edDayFromSession" data-d="${d.id}">✎ Edit this day</button>`}
       <textarea class="f" placeholder="Session notes" data-in="sessNote">${esc(S.logs?.[p.id]?.[w]?.[d.id]?._note||"")}</textarea>
       ${finishBtn(p,w,d)}</div>`;
   }
@@ -2061,7 +2277,7 @@ function vProgress(){
    <div class="card">
      <div class="grid3"><div class="stat"><div class="tiny muted">Streak</div><div class="v num">${wk}<span class="small muted"> wk</span></div></div><div class="stat"><div class="tiny muted">Sessions</div><div class="v num">${comps.length}</div></div><div class="stat"><div class="tiny muted">Volume</div><div class="v num">${fv.v}<span class="small muted"> ${fv.u}</span></div></div></div>
      <div class="tiny muted" style="margin-top:14px">${esc(p.name)} · sessions per week</div>
-     <div class="heat" style="grid-template-columns:repeat(${p.weeks},1fr)">${Array.from({length:p.weeks},(_,i)=>{const c=comps.filter(x=>x.prog===p.id&&x.week===i+1).length;const lv=c===0?0:Math.min(1,c/core);return `<i title="Week ${i+1}: ${c}" style="background:${c?`color-mix(in srgb, var(--accent) ${Math.round(25+lv*75)}%, var(--surface2))`:"var(--surface2)"};${i+1===w?"outline:2px solid var(--text);outline-offset:1px":""}"></i>`;}).join("")}</div>
+     <div class="heat ${p.id===R40?"year40":""}" style="grid-template-columns:repeat(${p.weeks},1fr)">${Array.from({length:p.weeks},(_,i)=>{const c=comps.filter(x=>x.prog===p.id&&x.week===i+1).length;const lv=c===0?0:Math.min(1,c/core);return `<i title="Week ${i+1}: ${c}" style="background:${c?`color-mix(in srgb, var(--accent) ${Math.round(25+lv*75)}%, var(--surface2))`:"var(--surface2)"};${i+1===w?"outline:2px solid var(--text);outline-offset:1px":""}"></i>`;}).join("")}</div>
      <div class="row between tiny muted" style="margin-top:6px"><span>Wk 1</span><span>Wk ${p.weeks}</span></div>
    </div>
    ${keyNumbersCard()}
@@ -2159,7 +2375,7 @@ function vSettings(){
   const nOK=typeof Notification!=="undefined";const perm=nOK?Notification.permission:"unsupported";
   const sp=S.spotify;
   return `${topbar("Settings","VIGR","goToday")}
-  <div class="stack">${identity14()}<button id="flag20" hidden data-a="vrV20" data-task="update"></button><div class="grid2 x17">${btn20("changes","Bifröst · 3.1")}${btn20("preview","Replay opening")}</div>${realmRow16()}${vBtn("Vault","The Vault · Backup & transfer")}${vSettingsCard()}
+  <div class="stack">${identity14()}<button id="flag20" hidden data-a="vrV20" data-task="update"></button><div class="grid2 x17">${btn20("changes","Bifröst · 4.0")}${btn20("preview","Replay opening")}</div>${realmRow16()}${vBtn("Vault","The Vault · Backup & transfer")}${vSettingsCard()}
    <div class="card"><label class="l">You</label>
      <div class="grid2"><div><label class="l tiny">Name</label><input class="f" autocomplete="given-name" placeholder="Your first name" value="${esc(PROF().name||"")}" data-in="prof" data-k="name"></div><div><label class="l tiny">Age</label><input class="f num" inputmode="numeric" value="${PROF().age}" data-in="prof" data-k="age"></div></div>
      <label class="l tiny" style="margin-top:10px">Sex</label><div class="seg">${[["m","Male"],["f","Female"]].map(([k,l])=>`<button class="${PROF().sex===k?"on":""}" data-a="profSex" data-s="${k}">${l}</button>`).join("")}</div>
@@ -2376,6 +2592,7 @@ function vDiary(){
 function vNutritionPlan(){
   const f=FD();const pl=f.plan;const c=calcPlan();const T=targets();
   return `<div class="stack">
+   ${S.prog===R40?btn40("review","Ragnarök · 14-day review"):""}
    <div class="card"><label class="l">Goal</label><div class="seg">${GOALS.map(g=>`<button class="${pl.goal===g.id?"on":""}" data-a="planGoal" data-g="${g.id}">${g.name}</button>`).join("")}</div><div class="small muted" style="margin-top:8px">${esc(c.goal.why)}</div>
     <div class="grid3" style="margin-top:12px"><div><label class="l">Weight</label><input class="f num" disabled value="${n1(c.kg)} kg" style="background:var(--surface2);opacity:1"></div><div><label class="l">Height cm</label><input class="f" inputmode="numeric" value="${S.height}" data-in="cfg" data-k="height"></div><div><label class="l">Age</label><input class="f" inputmode="numeric" value="${PROF().age}" data-in="planAge"></div></div>
     <label class="l" style="margin-top:12px">Training</label><div class="seg">${ACTS.map(a=>`<button class="${pl.act===a.v?"on":""}" data-a="planAct" data-v="${a.v}">${a.l.split(" ")[0]}</button>`).join("")}</div>
@@ -5334,17 +5551,32 @@ function finishYoga(){if(U.yoga.mob){const f=flowById(U.yoga.flow);S.stretch.pus
   S.yoga[todayKey()]=U.yoga.flow;save();U.yoga=null;beep();render();openModal(`<div style="text-align:center;padding:10px 0"><div style="color:var(--sage);display:inline-block;width:48px;height:48px">${ICON.lotus}</div><h2 style="margin-top:8px">Flow complete</h2><div class="muted" style="margin-top:6px">${yogaStreak()} day streak. Good start.</div><button class="btn block" style="margin-top:18px" data-a="modalClose">Done</button></div>`);}
 
 /* ================= SESSION ACTIONS ================= */
-function openDay(id){const p=P(),w=W(p);U.view="session";U.day=id;U.mode="coach";U.sessPRs=[];prepSession(p,id,w);
+function openDay(id,chosen=false){const p=P(),w=W(p);
+ if(paused40(p)){toast("Resume this programme in Forge first");return}
+ const key40a=[p.id,w,id].join("|");
+ if(p.id===R40&&!chosen&&S.active?.key!==key40a&&!S.parked40?.[key40a]&&!locked40(p,w,id))return choose40(id);
+ if(S.active&&S.active.key!==key40a){
+   (S.parked40??={})[S.active.key]={...S.active,elapsed40:S.active.held40??Math.max(0,Date.now()-S.active.start)};
+   S.active=null
+ }
+ if(S.parked40?.[key40a]){const old=S.parked40[key40a];S.active={...old,start:Date.now()-old.elapsed40};delete S.active.held40;delete S.parked40[key40a]}
+ U.view="session";U.day=id;U.mode="coach";U.sessPRs=[];prepSession(p,id,w);
   const gs=sessionFor(p,id,w);const i=gs.findIndex(g=>!itemDone(p.id,id,w,g));U.step=i<0?0:i;
   const key=`${p.id}|${w}|${id}`;if(!S.active||S.active.key!==key){S.active={key,start:Date.now()};save();}resume20(S.active);
   window.scrollTo(0,0);render();}
 function finishSession(dayId){
   const p=P(),w=W(p);const d=p.days.find(x=>x.id===dayId);if(isSessionDone(p.id,w,dayId))return toast("Session already completed");
   const st=sessionStats(p.id,dayId,w);
+  if(p.id===R40&&!st.done)return toast("Log a working set before finishing");
   const key=`${p.id}|${w}|${dayId}`;let dur=S.active&&S.active.key===key?Math.round((Date.now()-S.active.start)/1000):null;if(dur&&dur>4*3600)dur=null;
   const prevSame=[...S.completions].reverse().find(c=>c.prog===p.id&&c.day===dayId&&c.volume>0);
   const comp={id:uid(),date:new Date().toISOString(),prog:p.id,cyc:cycOf(p.id),week:w,day:dayId,volume:st.vol,dur,sets:st.done,total:st.total,prs:U.sessPRs.slice()};
-  if(S.active?.key===key&&S.active.raid17)comp.raid17=S.active.raid17;const before15=awards15();comp.muscles=vMuscles(comp);const rank=vRank().i;S.completions.push(comp);S.active=null;save();
+  if(S.active?.key===key&&S.active.raid17)comp.raid17=S.active.raid17;const before15=awards15();comp.muscles=vMuscles(comp);const rank=vRank().i;S.completions.push(comp);S.active=null;
+  if(p.id===R40){
+    comp.mode40=mode40(w,dayId);
+    if(w<52&&count40(p,w)===5)S.progWeek[R40]=w+1;
+  }
+  save();
   U.rest=null;U.view=p.id==="random"?"random":"train";render();const summary=summaryFor(comp);if(VP().ranks!==false&&vRank().i>rank){summary.workout15=summary.eyebrow;summary.unlock=vRank().i;summary.eyebrow="Rank unlocked · "+vRank().names[vRank().i];}openSummary(summary);
  const prizes=awards15().flatMap((x,j)=>x&&!before15[j]?[{j}]:[]);if(summary.unlock!=null)prizes.unshift({rank:summary.unlock});show15(prizes);
   vSound("shield");vib([100,60,90]);
@@ -5371,6 +5603,7 @@ document.addEventListener("click",ev=>{
   if(!el)return;if(sheet&&el.dataset.a==="modalBg")return;
   const a=el.dataset.a,d=el.dataset;const p=P();
   if(a==="showPortrait"){showPortrait(Number(d.rank));return}
+  if(a==="yr40"){act40(d);return}
   if(vAction(a,d,el))return;if(edAction(a,d,el))return;
   if(el.hasAttribute("data-today")){U.foodDate=todayKey();U.foodTab="diary";if(a==="water")toast("Added 250 ml");}
   if(foodAction(a,d))return;
@@ -5418,7 +5651,8 @@ document.addEventListener("click",ev=>{
    case "cycleYes":{S.cycle=S.cycle||{};const n=cycOf(p.id);if(S.logs[p.id]){S.logs[p.id+"#"+n]=S.logs[p.id];delete S.logs[p.id];}if(S.active?.key?.startsWith(p.id+"|")){S.active=null;U.rest=null}S.cycle[p.id]=n+1;S.progWeek[p.id]=1;save();closeModal();window.scrollTo(0,0);render();toast(`Cycle ${n+1} · week 1`);break;}
    case "advanceYes":S.progWeek[p.id]=Math.min(p.weeks,W(p)+1);save();closeModal();render();break;
    case "pickProg":{const np=progById(d.p);confirmBox(`Switch to ${esc(np.name)}?`,"Switch","pickProgYes",`<div class="small muted" style="margin-top:8px">${S.progWeek[np.id]?`You'll pick up at week ${S.progWeek[np.id]}.`:"Starts at week 1."} Your other programmes keep their progress.</div>`);U.pendingProg=d.p;break;}
-   case "pickProgYes":S.prog=U.pendingProg;S.progWeek[S.prog]=S.progWeek[S.prog]||1;save();closeModal();U.view="train";window.scrollTo(0,0);render();toast(`${P().name} active`);break;
+   case "pickProgYes":S.prog=U.pendingProg;
+    if(paused40(P())){delete S.breaks40[S.prog];if(S.active?.key.startsWith(S.prog+"|")&&S.active.held40!=null){S.active.start=Date.now()-S.active.held40;delete S.active.held40}}S.progWeek[S.prog]=S.progWeek[S.prog]||1;save();closeModal();U.view="train";window.scrollTo(0,0);render();toast(`${P().name} active`);break;
    case "delProg":U.pendingProg=d.p;confirmBox("Delete this programme?","Delete","delProgYes",`<div class="small muted" style="margin-top:8px">Its logs stay in your backup data.</div>`);break;
    case "delProgYes":S.customProgs=S.customProgs.filter(x=>x.id!==U.pendingProg);if(S.prog===U.pendingProg)S.prog="pplx1";save();closeModal();render();break;
    case "progImport":openModal(`<h2>Paste programme</h2><form data-form="prog" class="stack" style="margin-top:14px"><textarea class="f" name="json" style="min-height:200px" placeholder='{"name":"My plan","weeks":8,"days":[{"name":"Upper","groups":[{"rest":90,"ex":[{"n":"Bench Press","s":4,"r":"6"}]}]}]}'></textarea><div class="row" style="gap:10px"><button type="button" class="btn ghost" style="flex:1" data-a="modalClose">Cancel</button><button class="btn" style="flex:2">Add programme</button></div></form>`);break;
@@ -5548,7 +5782,7 @@ function originalImage16(d,off){
  if(!PRIVATE_ART)return "ship.webp";
  if(d?.id&&!off){
  const p=P(),i=p.days.findIndex(x=>x.id===d.id);
- const pics={mjolnir:["push","legs","conditioning","arms","full"],tactical:["full","arms","push","legs","conditioning"],seal:["conditioning","push","full","arms","pull"],sculpt:["legs","push","full","pull","conditioning"],cena:["legs","push","arms","full","pull"],arnold:["full","arms","legs","pull","push","conditioning"]};
+ const pics={ragnarok27:dayDefs40.map(x=>x[3]),mjolnir:["push","legs","conditioning","arms","full"],tactical:["full","arms","push","legs","conditioning"],seal:["conditioning","push","full","arms","pull"],sculpt:["legs","push","full","pull","conditioning"],cena:["legs","push","arms","full","pull"],arnold:["full","arms","legs","pull","push","conditioning"]};
  if(pics[p.id]?.[i])return pics[p.id][i]+".webp"
  }
  const n=d?.name||"";
@@ -5624,7 +5858,7 @@ function evoCard(clickable=true){
  <span class="mbar"><i style="width:${next?100*(level-levels[i])/(next-levels[i]):100}%"></i></span>
  <span class="small">${next?names[i+1]+" in "+(next-level)+" level"+(next-level===1?"":"s"):"Highest rank attained"}</span></${tag}>`
 }
-function vSaga(){return `${VP().ranks===false?"":evoCard()}<div class="grid2 x17">${btn20("physic","Viking Physique")}${btn20("challenges","Ragnarök")}</div>
+function vSaga(){return `${S.progWeek[R40]?btn40("review","Ragnarök · 2027 review"):""}${VP().ranks===false?"":evoCard()}<div class="grid2 x17">${btn20("physic","Viking Physique")}${btn20("challenges","Monthly trials")}</div>
  <div class="eGrid">${[["Hall","Trophy hall","Trophies & records","Z"],["Chronicle","The Chronicle","Sunday report","O"],["Smith","The Blacksmith","Next weights","T"],["Story","The Saga","Your timeline","D"]].map(([k,t,x,r])=>`<button class="card eTool" data-a="vr${k}"><span aria-hidden="true">${r}</span><b>${t}</b><small>${x}</small></button>`).join("")}</div>
  <button class="banner15" data-a="vrLegends15"><div class="tiny">Lifetime records</div><h2>Hall of Legends</h2><small>Medals, milestones & strongest lifts ›</small></button>
  ${trialCard13()}<div class="vbuttons">${vBtn("Compare","Compare sessions")}${vBtn("Raven","The Raven")}</div>${vHeat()}`}
@@ -5677,7 +5911,7 @@ function runeDial(pct){
 }
 function dayPlan(p){
  const w=W(p),slot=vSlot(p,todayKey()),open=d=>!isSessionDone(p.id,w,d.id);
- const current=p.days.find(d=>S.active?.key===[p.id,w,d.id].join("|")&&open(d));
+ const current=p.days.find(d=>S.active?.key===[p.id,w,d.id].join("|")&&open(d))||p.days.find(d=>S.parked40?.[[p.id,w,d.id].join("|")]&&open(d));
  const off=!current&&["rest","recovery"].includes(slot)?slot:"";
  const next=current||p.days.find(d=>"d"+d.id===slot&&open(d))||coreDays(p).find(open)||p.days.find(d=>d.optional&&open(d));
  return {current,off,next}
@@ -5716,7 +5950,7 @@ function smithHistory(p,e,w,day){
    const uniform=full&&weights.every(x=>x===weights[0]);
    const missed=lo?reps.filter(x=>x<lo).length:0;
    const total=reps.reduce((a,b)=>a+b,0);
-   out.push({j,prev,sets,weights,reps,lo,hi,count,full,known,uniform,missed,total,top:topOf(en).w});
+   out.push({j,prev,rpe:Number(en.rpe),sets,weights,reps,lo,hi,count,full,known,uniform,missed,total,top:topOf(en).w});
   }
  }
  return out
@@ -5738,10 +5972,11 @@ function smithLoad(p,e,w,day,signals=odinSignals()){
   else if(now!==last.hi||firstNum(e.r)!==last.lo||Number(last.count)!==Number(e.s)){
    const adj=now>last.hi?Math.floor(est1RM(base,Math.min(...last.reps))/(1+now/30)/inc)*inc:base;
    sg=offer(Math.min(base,Math.max(inc,adj)),"New target","The programme changed to "+e.s+" × "+e.r+". Check the new target.");
-  }else if(last.reps.every(x=>x>=last.hi))sg=offer(+(base+inc).toFixed(2),"Increase","All "+last.count+" sets reached "+last.hi+" reps at "+base+" kg.");
+  }else if(p.id===R40&&(!last.rpe||last.rpe>10-effort40(last.j)))sg=offer(base,"Hold","Record your final RPE and keep the planned reserve before increasing.");
+  else if(last.reps.every(x=>x>=last.hi))sg=offer(+(base+inc).toFixed(2),"Increase","All "+last.count+" sets reached "+last.hi+" reps at "+base+" kg.");
   else sg=offer(base,"Hold","Build towards "+last.hi+" reps on every set.");
   if(flat&&sg.label==="Hold")sg.why+=" Plateau across three sessions. Aim for one more total rep.";
- }else if(!last&&dispName(p.id,day,e.n)===e.n){
+ }else if(!last&&p.id!==R40&&dispName(p.id,day,e.n)===e.n){
   const prior=latestAnywhere(sameAs(e.n));
   if(prior&&prior.pid!==p.id&&prior.top&&(!prior.entry.liftName||prior.entry.liftName===prior.name)&&doneSets(prior.entry).every(s=>+s.r>0&&+s.w>0)){
    const ref=crossSuggest(p,e,w);
@@ -5930,7 +6165,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card"><h3>VIGR · 3.1.5</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card"><h3>VIGR · 4.0.0</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -6032,17 +6267,18 @@ function challenge20(){
  return `<div class="card"><div class="bar20" style="color:${e?.win?"#eab966":"var(--accent-text)"}">${badge20(i)}<h3>${name}</h3>${e?.win?"Earned":e?count+" / "+n:btn20("join","Join",i)}</div><p>${desc}${e&&i!==1?" · "+e.goal+(i===0?" steps":" g"):""}</p>${e?`<progress max="${n}" value="${count}"></progress>`:""}</div>`
  }).join("");
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Great Hall",i)}</div>`:""}).join("");
- panel17("Ragnarök",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Warrior gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
+ panel17("Monthly trials",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Warrior gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=36;
+const build20=37;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 3.1.5</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 4.0.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("4.0 · Ragnarök","52 weeks from 28 December 2026. Open Forge to choose Ragnarök or continue your current programme. Explore the library, compare plans and try standalone workouts.")}
  ${box17("3.1.5 · Warrior Evolution","Tap an unlocked portrait to open it. Tap × to return.")}
  ${box17("3.1.4 · Warrior portraits","Open an unlocked rank in Warrior Evolution to view the full photo. The Great Hall crest and greeting now sit lower.")}
  ${box17("3.1.3 · Great Hall","The raven and settings icons now sit directly on the artwork.")}
@@ -6065,7 +6301,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("VIGR 3.1.5 is current")
+ }else if(manual)toast("VIGR 4.0.0 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
@@ -6857,10 +7093,11 @@ function raid17(p,d,w,groups){
 }
 function eta17(p,d,w,gs){
  let sec=Math.max(0,((U.rest?.end||0)-Date.now())/1000);
- gs.forEach(g=>{let add=0;g.ex.forEach((e,i)=>{let rem=Math.max(0,e.s-doneSets(peek(p.id,w,d,e.n)).length);add+=rem*(restFor(g,i)+(/min\b/.test(e.r)?60*parseFloat(e.r):45))});if(add)sec+=add+(p.id==="mjolnir"&&d==="engine"?0:45)});
+ gs.forEach(g=>{let add=0;g.ex.forEach((e,i)=>{let rem=Math.max(0,e.s-doneSets(peek(p.id,w,d,e.n)).length);if(p.id===R40&&rem)add-=restFor(g,i);add+=rem*(restFor(g,i)+(/min\b/.test(e.r)?60*parseFloat(e.r):45))});if(add)sec+=add+(p.id==="mjolnir"&&d==="engine"?0:45)});
  return new Date(Date.now()+sec*1000).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})
 }
 function bar17(p,d,w,gs){
+ if(p.id===R40)return `<div class="bar17">${btn40("brief",modes40[mode40(w,d.id)]+" · "+mode40(w,d.id)+"m")}<small>${isDeload(p,w)?"Easy":effort40(w)+" RIR"}</small><span>Finish <b id="eta20">${eta17(p,d.id,w,gs)}</b></span></div>`;
  const raid=S.active?.raid17;
  return `<div class="bar17">${bt17("raid",raid?"Raid · "+raid+" min":"Raid mode")}<button class="btn sm ghost ask21" data-a="vrRaven">Huginn</button><span>Est. finish <b id="eta20">${eta17(p,d.id,w,gs)}</b></span></div>`
 }
@@ -6870,7 +7107,7 @@ function live17(p,w,day,e,en,pv){
  const label=s=>(s.w?s.w+" kg × ":"")+(s.r||"—");
  const delta=old?.done&&+old.r&&+last.r&&(+old.w||0)===(+last.w||0)?+last.r-old.r:null;
  const compare=last?label(last)+(old?.done?" vs "+label(old):"")+(delta!==null?" · "+(delta>0?"+":"")+delta+" reps":""):"Aim for "+e.r;
- let cue=!min?"Follow the target and stay in control.":sets.length>=e.s?"Complete":isDeload(p,w)?"Keep it easy this week.":!last?"Leave two good reps in reserve.":+en.rpe>=9||+last.r<min?"Rest fully. Ease the load or stop if form slips.":+last.r>=max?"Repeat with control. Keep weight steady.":"Try "+Math.min(max,+last.r+1)+" reps if form allows.";
+ let cue=!min?"Follow the target and stay in control.":sets.length>=e.s?"Complete":isDeload(p,w)?"Keep it easy this week.":!last?(p.id===R40?"Leave "+effort40(w)+" clean reps in reserve.":"Leave two good reps in reserve."):+en.rpe>=9||+last.r<min?"Rest fully. Ease the load or stop if form slips.":+last.r>=max?"Repeat with control. Keep weight steady.":"Try "+Math.min(max,+last.r+1)+" reps if form allows.";
  return `<div class="coach17"><small>BERSERKER · ${esc(compare)}</small><div>${esc(cue)}</div></div>`
 }
 function comps17(a,b=todayKey()){return S.completions.filter(c=>c.sets>0&&keyOf(c.date)>=a&&keyOf(c.date)<=b)}
@@ -7229,6 +7466,7 @@ function history(q){
  return rows.slice(0,6).join("\n\n")||"No completed "+lift+" sets with weights and reps found"+(week?" last week.":".")
 }
 function workout(minutes){
+ if(P().id===R40&&minutes!=null)return show(msg("Choose Raid (35), Battle (60) or Conquest (75) when starting your next Ragnarök workout in Forge."));
  if(minutes!=null&&![20,30,45].includes(minutes))return show(msg("Raid offers 20, 30 or 45 minute sessions.")+chips(["20 minutes","30 minutes","45 minutes"]));
  const p=P(),{off,next}=dayPlan(p),inSession=active20(),d=inSession?p.days.find(x=>x.id===U.day):next;
  if(!inSession&&off)return show(msg("Today is scheduled for "+off+". Open Forge if you want to choose another session."));
