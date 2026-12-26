@@ -1,4 +1,12 @@
-# VIGR 5.0.0 · GitHub
+# VIGR 6.0.0 · GitHub
+
+## Adaptive coaching
+
+Open a fresh Ragnarök day and choose Coach check-in. Review the sets before accepting. Alternatively, choose a duration directly to use the programme as written. Changes apply to that session. Use Calendar to change a rest day. After repeated fatigue, Forge can offer a lighter unstarted week.
+
+Record RPE and technique under the set rows. Tap the increment control to match the available equipment. For dumbbells, use one dumbbell's weight. Always review suggested loads. Check-in and measurement data remain in the local app and its backups.
+
+Saga shows the Sunday report, rolling four-week comparison, physique tracker and 14-day food review. Reports are calculated on opening. Nutrition compares two complete seven-day windows ending yesterday. Suggestions require repeated weigh-ins, waist readings, consistent food logs and comparable lifts. Any proposed change needs confirmation and can be undone from the same screen before editing the plan. This feature is for general fitness and does not evaluate medical suitability.
 
 See [Huginn](HUGINN.md) for voice, commands and optional server setup.
 
@@ -28,7 +36,7 @@ Tap Up next in Battle Mode to jump to your next unlogged set. Test the War Horn 
 
 Saga contains Warrior Evolution, Valhalla, The Chronicle, The Blacksmith and the timeline. Start a workout and select Battle mode to enlarge the set controls. Turn on War Horn in Settings for rest alerts. Your level starts at 1, increases for each completed workout with logged sets and each active week and stops at 100. Rank thresholds are 1, 10, 25, 50, 75 and 100.
 
-Extract the contents into the web root on HTTPS. Keep all files together, including the icons directory. Back up current data from Settings before updating. Retain the previous address to keep local logs on the same device. Reload online to cache the new version and check for VIGR 5.0.0 in Settings.
+Extract the contents into the web root on HTTPS. Keep all files together, including the icons directory. Back up current data from Settings before updating. Retain the previous address to keep local logs on the same device. Reload online to cache the new version and check for VIGR 6.0.0 in Settings.
 
 In Add food, choose My foods and filter by Food, Drinks or Beer & cider. Choose a serving size or enter your own quantity. Where a brewer supplies only calories, missing macros are excluded from totals.
 
