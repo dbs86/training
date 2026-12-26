@@ -1423,6 +1423,39 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--accent-text);
 
 </style><style>
 .c60{display:grid;gap:10px;min-width:0}.c60 .btn,.feedback60 .btn{min-height:44px}.c60 p,.feedback60 small{margin:0;color:var(--muted);line-height:1.5;font-size:14px}.c60 label{font-size:13px;min-width:0}.c60 select{width:100%;margin-top:5px}.feedback60{margin-top:16px}.feedback60 small,.c60 small{display:block;color:var(--muted);margin-top:6px}.c60 .vrow{width:100%;text-align:left;overflow-wrap:anywhere;gap:8px}.c60 .vrow b{text-align:right}.c60 .vrow span{min-width:0}
+</style><style>
+#app .wrap .card.start61{width:100%;text-align:left;padding:16px 18px;background:linear-gradient(97deg,var(--surface) 5%,#08131de3 51%,transparent),url(fjell.webp) center/cover!important;color:white;gap:6px}
+.start61 small{color:var(--accent-text);font-size:10px;letter-spacing:.15em;font-weight:620}
+.start61 h3{font-size:21px}.start61>span{font-size:13px;color:#c3d3e0}
+.start61 .mbar{margin:6px 0 0;height:3px}
+.journey61{display:grid;gap:14px}.journey61>*{min-width:0}
+.journey61>.btn{min-height:44px}
+.journey61 .vrow:disabled{opacity:.65}
+.metric61{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-bottom:1px solid var(--line);padding:7px 0;align-items:center;font-size:14px}
+.metric61>div{overflow-wrap:anywhere}.metric61>div+div{text-align:right;font-variant-numeric:tabular-nums}
+.metric61>div+div small{color:var(--accent-text)}
+.medal61{margin:14px auto;background:var(--surface);color:var(--accent-text);justify-items:center}
+#err61{color:var(--accent-text)}
+.chart61{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin-block:4px}
+.chart61 i{display:grid;place-items:center;aspect-ratio:1;border-radius:4px;font-size:10px;font-style:normal;color:var(--text);background:color-mix(in srgb,var(--accent) var(--fill),var(--surface2))}
+@media print{
+ #overlay:has(.journey61) .chart61{grid-template-columns:repeat(26,minmax(0,1fr));break-inside:avoid}
+ #overlay:has(.journey61) .chart61 i{border:1px solid #ced5da;max-height:17px}
+ #overlay:has(.journey61) .journey61 .metric61{padding:4px 0;font-size:12px}
+ #overlay:has(.journey61) .metric61 small{display:inline;font-size:11px;margin-left:6px}
+ #overlay:has(.journey61) .journey61 .vrow{font-size:12px;padding:4px 0;min-height:0}
+ #overlay:has(.journey61) .journey61 p{font-size:12px;margin-block:5px}
+ #overlay:has(.journey61) .journey61 .banner40 h2{font-size:24px;margin-block:4px}
+
+ html:has(.journey61),body:has(.journey61){height:auto!important;overflow:visible!important;position:static!important;background:white!important;color:#12232e!important}
+ body:has(.journey61)>:not(#overlay){display:none!important}
+ #overlay:has(.journey61),#overlay:has(.journey61) :is(.modal,.sheet,.stack,.journey61,.card,.banner40){display:block!important;background:white!important;position:static!important;height:auto!important;overflow:visible!important;max-height:none!important;max-width:none!important;padding:0!important;margin:0!important;box-shadow:none!important;transform:none!important;animation:none!important}
+ #overlay:has(.journey61) *{color:#12232e!important;text-shadow:none!important}
+ #overlay:has(.journey61) :is(button,.actions40,.backupLine,.journey61>.card:last-child:has([data-a=vrExport])){display:none!important}
+ #overlay:has(.journey61) :is(.vrow,.metric61){break-inside:avoid;padding:5px 0}
+ #overlay:has(.journey61) h3{margin-top:18px;break-after:avoid}
+ #overlay:has(.journey61) .banner40{min-height:0!important}
+}
 </style></head>
 <body>
 <div id="app"></div>
@@ -2873,6 +2906,164 @@ function vYoga(){
 }
 
 /* ---------- PROGRESS ---------- */
+
+/* A calendar year from the start of Ragnarök. Snapshot fields stay independent of subsequent logs. */
+const fields61=[
+ ["kg","Body weight","kg",30,300],["Waist","Waist","cm",40,200],["Chest","Chest","cm",10,300],
+ ["Shoulders","Shoulders","cm",10,300],["Upper arm","Upper arm","cm",5,150],["Thigh","Thigh","cm",5,200],
+ ["Calf","Calf","cm",5,150],["rhr","Resting heart rate","bpm",20,240],["sleep","Average sleep","h",.1,24]
+];
+const dates61=[30,90,180,365];
+function day61(k=todayKey()){return 1+Math.round((Date.parse(k+"T00:00:00Z")-Date.parse(start40+"T00:00:00Z"))/86400000)}
+function button61(op,label,value="",main=false){return `<button class="btn sm ${main?"":"ghost"}" data-a="journey61" data-op="${op}" data-val="${value}">${label}</button>`}
+function data61(key,end,start=start40){
+ if(key==="sleep"){
+ const nights=days60(end,7).filter(k=>end===start40||k>start40).map(k=>+recDay(k)?.sleep).filter(x=>x>0&&x<=24);
+ return nights.length?{v:+avg60(nights).toFixed(2),date:end,nights:nights.length}:null
+ }
+ if(key==="rhr"){
+ const k=Object.keys(RECD().days).filter(k=>k>=start&&k<=end&&+recDay(k)?.rhr>0).sort().at(-1);
+ return k?{v:+recDay(k).rhr,date:k}:null
+ }
+ const weight=key==="kg",field=weight?"kg":"cm";
+ const x=(weight?S.body:measures13(key)).filter(x=>x.date>=start&&x.date<=end&&+x[field]>0).sort(byDay13).at(-1);
+ return x?{v:+x[field],date:x.date}:null
+}
+function edit61(){
+ const locked=todayKey()<start40,base=S.origin61||{};
+ const first=data61("sleep",start40);
+ vPanel("Day One",`<div class="card c60"><h3>${date40(start40)}</h3>
+ <p>${locked?"Opens on Monday. Take your measurements in the morning, before training.":"Enter readings from 28 December only. Leave unknowns blank and fill them in later."}</p>
+ <p>Use the same tape positions each time. Sleep is the average of the seven nights ending that morning. ${first?first.nights+" nights logged.":""}</p></div>
+ <div class="grid2 c60">${fields61.map(([key,name,unit,min,max],i)=>{
+ const x=base[key]??(locked?null:data61(key,start40,start40)?.v);
+ return `<label>${name} · ${unit}<input type="text" class="f" id="measure61-${i}" inputmode="decimal" autocomplete="off" placeholder="—" value="${x>0?+x:""}" ${locked?"disabled":""}></label>`
+ }).join("")}</div>
+ <small class="muted">Saving keeps a separate starting record. Missing entries in your weight, tape and resting heart rate logs will be filled for Day One. Existing logs stay untouched. Editing this snapshot changes the comparison only.</small>
+ <div role="alert" id="err61"></div>
+ ${locked?"":button61("save",S.origin61?"Save corrections":"Save Day One","",true)}
+ ${button61("open","Back to timeline")}`,true)
+}
+function save61(){
+ if(todayKey()<start40)return;
+ const snap={};
+ for(const [i,[key,name,unit,min,max]] of fields61.entries()){
+ const field=$("#measure61-"+i),v=field.value.trim().replace(",",".");if(!v)continue;
+ if(!/^\d+(\.\d{1,2})?$/.test(v)||+v<min||+v>max||key==="rhr"&&!Number.isInteger(+v)){
+ $("#err61").textContent="Check "+name.toLowerCase()+" · "+min+"–"+max+" "+unit;field.focus();return}
+ snap[key]=+v
+ }
+ if(!Object.keys(snap).length){$("#err61").textContent="Add at least one reading.";return}
+ for(const [key,v] of Object.entries(snap)){
+ if(key==="sleep"||S.origin61?.[key]!=null||data61(key,start40,start40))continue;
+ if(key==="rhr"){(RECD().days[start40]??={}).rhr=v;continue}
+ const list=key==="kg"?S.body:measures13(key);
+ const old=list.find(x=>x.date===start40),r=old||{id:uid(),date:start40};
+ r[key==="kg"?"kg":"cm"]=v;if(!old)list.push(r)
+ }
+ S.origin61=snap;S.originChanged61=Date.now();delete S.backupSnooze;save();render();journey61();toast("Day One saved")
+}
+function sessions61(end){
+ return S.completions.filter(c=>c.prog===R40&&c.sets>0&&todayKey(toDate(c.date))>=start40&&todayKey(toDate(c.date))<=end).sort((a,b)=>+toDate(a.date)-toDate(b.date))
+}
+function lifts61(list){
+ const lifts=new Map(),wins=[];
+ for(const c of list){
+ const first=+c.week===1&&(+c.cyc||1)===1;
+ for(const [key,e] of Object.entries(log60(c))){
+ if(!Array.isArray(e?.sets))continue;
+ const name=e.liftName||key,sets=doneSets(e).map(x=>({w:+x.w,r:+x.r})).filter(x=>x.w>0&&x.r>0&&Number.isFinite(x.w)&&Number.isInteger(x.r)).sort((a,b)=>b.w-a.w||b.r-a.r);
+ if(!sets.length)continue;
+ const prev=lifts.get(name);
+ if(first){
+ if(!prev||sets[0].w>prev.base.w||sets[0].w===prev.base.w&&sets[0].r>prev.base.r)lifts.set(name,{name,base:sets[0],best:sets[0]});
+ }else if(prev){
+ const best=sets.find(x=>x.r>=prev.base.r);
+ if(best&&(best.w>prev.best.w||best.w===prev.best.w&&best.r>prev.best.r)){
+ wins.push({id:c.id,name,base:prev.base,best});prev.best=best
+ }
+ }
+ }}
+ return {rows:[...lifts.values()],wins}
+}
+function gain61(x){
+ const weight=+(x.best.w-x.base.w).toFixed(2);
+ return weight?"+"+weight+" kg":"+"+(x.best.r-x.base.r)+((x.best.r-x.base.r)===1?" rep":" reps")
+}
+function celebrate61(id){
+ const c=S.completions.find(x=>x.id===id);if(!c||c.prog!==R40||c.week===1)return "";
+ const end=todayKey(toDate(c.date));if(day61(end)>364)return "";
+ const wins=lifts61(sessions61(end)).wins.filter(x=>x.id===id);
+ return wins.length?`<div class="card c60 medal61" role="status">${ic("trophy",22)}<h3>New Ragnarök best</h3>${wins.map(x=>row17(x.name,gain61(x)+" vs week one")).join("")}</div>`:""
+}
+function card61(){
+ const n=day61(),b=S.origin61,day=dates61.find(x=>n<x);
+ return `<button class="card c60 start61" data-a="journey61" data-op="open">
+ <small>RAGNARÖK  /  ${n<1?"28 DEC 2026":n>=365?"YEAR ONE":"DAY "+n+" OF 365"}</small>
+ <h3>${b?"Your transformation":"Day One baseline"} &nbsp;›</h3>
+ <span>${n<1?"Preview your assessment":!b?"Record your starting measurements":day?"Next milestone · Day "+day:"View annual report"}</span>
+ <span class="mbar"><i style="width:${Math.min(100,Math.max(0,n)*100/365)}%"></i></span></button>`
+}
+function metrics61(end){
+ const base=S.origin61||{};
+ return `<div class="card c60"><h3>Body & recovery</h3><p>Starting value → latest recorded by ${date40(end)}. Sleep uses up to seven nights. A dash means no reading.</p>
+ ${fields61.map(([key,label,u])=>{
+ const x=end>=start40?data61(key,end,shiftDay(start40,1)):null,v=+base[key]||null;
+ const cur=key==="sleep"&&end===start40?null:x;
+ return `<div class="metric61"><div>${label} <small>${u}</small><small>${cur?cur.nights?cur.nights+" nights":date40(cur.date):""}</small></div><div>${v??"—"} → ${cur?.v??"—"}<small>${cur&&v?delta60(cur.v-v,u==="h"?" h":""):""}</small></div></div>`
+ }).join("")}</div>`
+}
+function journey61(milestone=0){
+ const n=day61(),limit=milestone||Math.min(n,365);
+ if(milestone&&(!dates61.includes(milestone)||milestone>n))return;
+ const end=shiftDay(start40,limit-1),list=sessions61(limit===365?shiftDay(end,-1):end),{wins,rows}=lifts61(list);
+ const sum=k=>list.reduce((a,c)=>a+(+c[k]||0),0);
+ const active=new Set(list.map(c=>Math.floor((day61(todayKey(toDate(c.date)))-1)/7)));
+ const done=new Set(list.map(c=>c.week+"|"+c.day));
+ const elapsed=Math.min(52,Math.ceil(limit/7)),weekly=Array(52).fill(0);
+ for(const c of list)weekly[Math.floor((day61(todayKey(toDate(c.date)))-1)/7)]++;
+ let streak=0,longest=0;
+ for(const count of weekly){streak=count?streak+1:0;longest=Math.max(streak,longest)}
+ const hours=sum("dur");
+ const annual=limit>=365,pre=n<1;
+ const fmt=x=>x.w+" × "+x.r;
+ const head=annual?"Annual transformation":milestone?"Day "+limit:"Your transformation";
+ vPanel(head,`<div class="journey61">
+ <div class="banner40" style="--pic40:url(${pic40(Math.max(1,Math.min(52,Math.ceil(limit/7))))})"><small>RAGNARÖK · YEAR ONE</small><h2>${pre?"Day One":plural(list.length,"session")}</h2><span>${pre?"Starts "+date40(start40):"28 Dec 2026 – "+date40(end)}</span></div>
+ ${milestone?button61("open","Back to timeline"):`<div class="actions40">${button61("edit",pre?"Preview Day One":S.origin61?"Edit Day One":"Record Day One","",!S.origin61)}${button60("body","Log current stats")}</div>
+ <div class="card c60"><h3>Milestones</h3>${dates61.map(m=>{
+ const target=shiftDay(start40,m-1),ok=n>=m;
+ return `<button class="vrow" data-a="journey61" data-op="milestone" data-val="${m}" ${ok?"":"disabled"}><b>${m===365?"Annual report":"Day "+m}</b><span>${date40(target)} ${ok?" ›":""}</span></button>`
+ }).join("")}<p>Training week 52 ends on 26 Dec 2027. Day 365 is the following Monday. Reports use dated logs, including later corrections.</p></div>`}
+ ${pre?"":`<div class="card c60"><h3>Training consistency</h3>
+ ${row17("Programme sessions",done.size+" / 260")}
+ ${row17("Active weeks",active.size+" / "+elapsed)}
+ ${row17("Longest streak",plural(longest,"week"))}
+ <div class="chart61" aria-label="Sessions per week">${weekly.map((v,i)=>`<i title="Week ${i+1} · ${v} sessions" style="--fill:${Math.min(100,v*20)}%;opacity:${i<elapsed?1:.24}">${v||""}</i>`).join("")}</div>
+ ${row17("Working sets",sum("sets").toLocaleString("en-GB"))}
+ ${row17("Recorded volume",Math.round(sum("volume")).toLocaleString("en-GB")+" kg")}
+ ${row17("Recorded time",hours?fmtDur(hours):"—")}
+ ${row17("New bests vs week one",wins.length)}
+ <p>Each square represents one week, starting 28 Dec 2026. Only completed Ragnarök sessions with logged sets count. Training ends 26 Dec 2027.</p></div>
+ ${metrics61(end)}
+ <div class="card c60"><h3>Strength · Week one to best</h3><p>Heaviest logged week-one set → best later set with at least as many reps. Both show kg × reps. Each new high counts once per lift per session.</p>
+ ${rows.map(x=>`<div class="metric61"><div>${esc(x.name)}</div><div>${fmt(x.base)} → ${x.best===x.base?"—":fmt(x.best)}<small>${x.best===x.base?"":gain61(x)}</small></div></div>`).join("")||"<p>Complete a week-one lift with weight and reps to set a benchmark.</p>"}</div>
+ ${button61("print","Print / Save PDF","",true)}`}
+ ${!milestone?`<div class="card c60"><h3>Backup</h3>${backupLine()}${vBtn("Export","Save full backup")}</div>`:""}
+ </div>`,true)
+}
+function action61(d){
+ switch(d.op){
+ case "open":return journey61();
+ case "milestone":return journey61(+d.val);
+ case "edit":return edit61();
+ case "save":return save61();
+ case "print":return window.print();
+ case "confirmed":if(U.export61){markBackup();delete U.export61;closeModal();render();toast("Backup confirmed")}return
+ }
+}
+
+
 function vProgress(){
   const p=P(),w=W(p);const ci=checkin();
   const comps=S.completions;const vol=comps.reduce((a,c)=>a+(c.volume||0),0);const fv=fmtVol(vol);
@@ -2882,7 +3073,7 @@ function vProgress(){
   const act=activity();
   const core=coreDays(p).length;
   return `${topbar("Saga","Progress")}
-  <div class="stack saga50">${VP().ranks===false?"":evoCard()}<h3 class="title41">Training record</h3>
+  <div class="stack saga50">${VP().ranks===false?"":evoCard()}${card61()}<h3 class="title41">Training record</h3>
 
    <div class="card">
      <div class="grid3"><div class="stat"><div class="tiny muted">Streak</div><div class="v num">${wk}<span class="small muted"> wk</span></div></div><div class="stat"><div class="tiny muted">Sessions</div><div class="v num">${comps.length}</div></div><div class="stat"><div class="tiny muted">Volume</div><div class="v num">${fv.v}<span class="small muted"> ${fv.u}</span></div></div></div>
@@ -2990,7 +3181,7 @@ function vSettings(){
   const nOK=typeof Notification!=="undefined";const perm=nOK?Notification.permission:"unsupported";
   const sp=S.spotify;
   return `${topbar("Settings","VIGR","goToday")}
-  <div class="stack settings50">${identity14()}<button id="flag20" hidden data-a="vrV20" data-task="update"></button><div class="grid2 x17">${btn20("changes","Bifröst · 6.0")}${btn20("preview","Replay opening")}</div>${realmRow16()}${vBtn("Vault","The Vault · Backup & transfer")}${vSettingsCard()}
+  <div class="stack settings50">${identity14()}<button id="flag20" hidden data-a="vrV20" data-task="update"></button><div class="grid2 x17">${btn20("changes","Bifröst · 6.1")}${btn20("preview","Replay opening")}</div>${realmRow16()}${vBtn("Vault","The Vault · Backup & transfer")}${vSettingsCard()}
    <div class="card"><label class="l">You</label>
      <div class="grid2"><div><label class="l tiny">Name</label><input class="f" autocomplete="given-name" placeholder="Your first name" value="${esc(PROF().name||"")}" data-in="prof" data-k="name"></div><div><label class="l tiny">Age</label><input class="f num" inputmode="numeric" value="${PROF().age}" data-in="prof" data-k="age"></div></div>
      <label class="l tiny" style="margin-top:10px">Sex</label><div class="seg">${[["m","Male"],["f","Female"]].map(([k,l])=>`<button class="${PROF().sex===k?"on":""}" data-a="profSex" data-s="${k}">${l}</button>`).join("")}</div>
@@ -4950,9 +5141,9 @@ setInterval(()=>{try{const r=S.rec;if(!r||!r.reminders||!r.reminders.length)retu
 /* ================= MORE: backup, health paste, tests, bloods, niggles, waist, sleep timing ================= */
 const MX=()=>{S.more=S.more||{};const m=S.more;m.tests=m.tests||[];m.bloods=m.bloods||[];m.niggles=m.niggles||[];m.waist=m.waist||[];return m;};
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
-const markBackup=()=>{S.lastBackup=Date.now();save();};
-function hasRealData(){return FD().entries.length>0||Object.keys(RECD().days).length>0||Object.values(S.logs).some(weeks=>Object.values(weeks||{}).some(days=>Object.values(days||{}).some(day=>Object.values(day||{}).some(entry=>entry?.note||entry?.sets?.some?.(x=>x?.done||x?.r||x?.w)))))||(S.completions||[]).length>0||(S.body||[]).length>0||Object.keys(S.yoga||{}).length>2;}
-function backupDue(){if(!hasRealData())return false;if(S.backupSnooze&&Date.now()<S.backupSnooze)return false;return !S.lastBackup||Date.now()-S.lastBackup>7*864e5;}
+const markBackup=()=>{S.lastBackup=Date.now();delete S.backupSnooze;save();};
+function hasRealData(){return !!S.origin61||sites13.some(x=>measures13(x).length)||FD().entries.length>0||Object.keys(RECD().days).length>0||Object.values(S.logs).some(weeks=>Object.values(weeks||{}).some(days=>Object.values(days||{}).some(day=>Object.values(day||{}).some(entry=>entry?.note||entry?.sets?.some?.(x=>x?.done||x?.r||x?.w)))))||(S.completions||[]).length>0||(S.body||[]).length>0||Object.keys(S.yoga||{}).length>2;}
+function backupDue(){if(!hasRealData())return false;if(S.backupSnooze&&Date.now()<S.backupSnooze)return false;return !S.lastBackup||S.originChanged61>S.lastBackup||Date.now()-S.lastBackup>=7*864e5;}
 function backupNotice(){const d=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/864e5):null;
   return `<div class="notice slim"><span class="ni">${ic("cal",15)}</span><span class="ell" style="flex:1"><b>Backup due</b> <span class="muted">· ${d==null?"never backed up":d+" days ago"}</span></span><button class="btn sm" data-a="vrExport">Save</button><button class="del" data-a="backupSnooze" aria-label="Later">×</button></div>`;}
 function backupLine(){return `<div class="small ${backupDue()?"":"muted"}" style="margin-bottom:10px">${S.lastBackup?`Last backup ${fmtDate(todayKey(new Date(S.lastBackup)))}`:"<b>Never backed up.</b>"} iPhone can clear web app data, so save a file every week (Files or iCloud Drive).</div>`;}
@@ -5975,7 +6166,7 @@ function summaryHTML(){
   return `<div class="summary"><div class="sum-in">
    ${s.id&&S.completions.some(c=>c.id===s.id&&c.sets>0)?vVictory(s):`<div style="display:grid;place-items:center">${ring(120,11,1,"var(--accent)",`<span style="color:var(--accent-text)">${ic("check",46)}</span>`)}</div>`}
    <div class="tiny muted" style="text-align:center;margin-top:18px">${esc(s.eyebrow)}</div>
-   <h1 style="text-align:center;margin-top:6px">${esc(s.title)}</h1>
+   <h1 style="text-align:center;margin-top:6px">${esc(s.title)}</h1>${s.id?celebrate61(s.id):""}
    <div class="grid2" style="margin-top:20px">${s.stats.map(x=>`<div class="stat"><div class="v num">${esc(x.v)}<span class="small muted"> ${esc(x.u||"")}</span></div><div class="small muted">${esc(x.l)}</div></div>`).join("")}</div>
    ${s.watch&&s.watch.length?`<div class="grid${s.watch.length===3?"3":"2"}" style="margin-top:10px">${s.watch.map(x=>`<div class="stat"><div class="v num" style="font-size:20px">${esc(x.v)}<span class="small muted"> ${esc(x.u)}</span></div><div class="small muted ell">${esc(x.l)}</div></div>`).join("")}</div>`:""}
    ${s.id?`<button class="btn block ghost" style="margin-top:12px" data-a="watchEdit" data-id="${s.id}">⌚ ${s.hasWatch?"Edit":"Add"} Apple Watch stats</button>`:""}
@@ -6222,6 +6413,7 @@ document.addEventListener("click",ev=>{
   if(!el)return;if(sheet&&el.dataset.a==="modalBg")return;
   const a=el.dataset.a,d=el.dataset;const p=P();
   if(a==="showPortrait"){showPortrait(Number(d.rank));return}
+  if(a==="journey61")return action61(d);
   if(a==="coach60")return coachAction60(d);
   if(a==="yr40"){act40(d);return}
   if(vAction(a,d,el))return;if(edAction(a,d,el))return;
@@ -6318,7 +6510,7 @@ document.addEventListener("click",ev=>{
    case "spPlay":spPlay(d.u);break;
    case "spReauth":{const id=(S.spotify.clientId||"").trim();if(!id){toast("Add your Client ID in Settings");break;}if(!window.isSecureContext){toast("Spotify needs https");break;}spAuth(id).catch(()=>toast("Couldn't start Spotify login"));break;}
    case "spGoSettings":closeModal();U.view="settings";window.scrollTo(0,0);render();break;
-   case "copyBackup":{const txt=JSON.stringify(backupData());(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{markBackup();toast("Backup copied");}).catch(()=>openModal(`<h2>Backup</h2><div class="small muted" style="margin:6px 0 10px">Select all and copy.</div><textarea class="f" style="min-height:200px" readonly>${esc(txt)}</textarea><button class="btn block" style="margin-top:12px" data-a="modalClose">Close</button>`));break;}
+   case "copyBackup":{const txt=JSON.stringify(backupData());(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{toast("Copied. Save a backup file to clear the reminder.");}).catch(()=>openModal(`<h2>Backup</h2><div class="small muted" style="margin:6px 0 10px">Select all and copy.</div><textarea class="f" style="min-height:200px" readonly>${esc(txt)}</textarea><button class="btn block" style="margin-top:12px" data-a="modalClose">Close</button>`));break;}
    case "dlBackup":export20(false);break;
    case "importOpen":openModal(`<h2>Restore backup</h2><form data-form="import" class="stack" style="margin-top:14px"><textarea class="f" name="json" style="min-height:180px" placeholder="Paste backup text here"></textarea><div class="row" style="gap:10px"><button type="button" class="btn ghost" style="flex:1" data-a="modalClose">Cancel</button><button class="btn" style="flex:2">Restore</button></div></form>`);break;
    case "oldImport":{const r=importOld(readOldLS());toast(`Imported ${r.logs} exercise logs, ${r.comps} sessions, ${r.body} weigh-ins`);render();break;}
@@ -6803,7 +6995,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">VIGR · 6.0.0</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">VIGR · 6.1.0</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -6907,15 +7099,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Great Hall",i)}</div>`:""}).join("");
  panel17("Monthly trials",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Warrior gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=40;
+const build20=41;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 6.0.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 6.1.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("6.1 · Day One","Open Saga to record your 28 December baseline. Compare your measurements and week-one lifts at four milestones. Confirm your backup after saving it in Files.")}
  ${box17("6.0 · Adaptive coaching","Tap Start workout in Ragnarök for an optional check-in. Set increments and record technique in Coach. Find weekly, nutrition and four-week reviews in Saga. Calculations stay on this device.")}
  ${box17("5.0 · VIGR","A redesigned Great Hall, lighter navigation, a daily nutrition dial and seven days of training at a glance in Saga. Your programmes and logs stay on this device.")}
  ${box17("4.1 · Forge","Find Mjölnir alongside your other plans in the programme library. Training, nutrition, recovery and progress have new layouts.")}
@@ -6942,7 +7135,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("VIGR 6.0.0 is current")
+ }else if(manual)toast("VIGR 6.1.0 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
@@ -6994,7 +7187,7 @@ async function export20(photos=true){
  const file=new Blob([JSON.stringify({...payload,checksum20})],{type:"application/json"});
  const url=URL.createObjectURL(file),link=document.createElement("a");
  link.download="VIGR-"+todayKey()+(photos?"-full":"-logs")+".json";link.href=url;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
- markBackup();render();toast("Export requested. Confirm it saved in Files.")
+ U.export61=true;vPanel("Check your backup",`<p>Look for <b>${link.download}</b> in Files or Downloads. Confirm once you have saved it. Otherwise the reminder stays due.</p>${button61("confirmed","I saved the file","",true)}<button class="btn ghost" data-a="modalClose">Close without confirming</button>`)
  }catch{toast("Export failed. Check storage and retry.")}
 }
 function action20(el){

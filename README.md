@@ -1,4 +1,12 @@
-# VIGR 6.0.0 · GitHub
+# VIGR 6.1.0 · GitHub
+
+## Day One and transformation reports
+
+Open Saga to record the Day One snapshot from 28 December 2026. You can preview the form before that date. Use the same measuring points and enter centimetres, kilograms and decimal hours. Missing readings can be added later. The snapshot is separate from ongoing logs.
+
+Day 30, 90, 180 and 365 reports use entries dated up to the selected milestone. Print or save a PDF from your browser. Training counts cover the 52 weeks ending 26 December 2027. The final measurements include 27 December. A week-one strength benchmark requires a completed Ragnarök workout with weight and reps. Subsequent higher loads must match at least the starting rep count.
+
+Reminders appear inside VIGR. After exporting, check the file exists in Files or Downloads before confirming. Keep backups private.
 
 ## Adaptive coaching
 
@@ -36,7 +44,7 @@ Tap Up next in Battle Mode to jump to your next unlogged set. Test the War Horn 
 
 Saga contains Warrior Evolution, Valhalla, The Chronicle, The Blacksmith and the timeline. Start a workout and select Battle mode to enlarge the set controls. Turn on War Horn in Settings for rest alerts. Your level starts at 1, increases for each completed workout with logged sets and each active week and stops at 100. Rank thresholds are 1, 10, 25, 50, 75 and 100.
 
-Extract the contents into the web root on HTTPS. Keep all files together, including the icons directory. Back up current data from Settings before updating. Retain the previous address to keep local logs on the same device. Reload online to cache the new version and check for VIGR 6.0.0 in Settings.
+Extract the contents into the web root on HTTPS. Keep all files together, including the icons directory. Back up current data from Settings before updating. Retain the previous address to keep local logs on the same device. Reload online to cache the new version and check for VIGR 6.1.0 in Settings.
 
 In Add food, choose My foods and filter by Food, Drinks or Beer & cider. Choose a serving size or enter your own quantity. Where a brewer supplies only calories, missing macros are excluded from totals.
 
