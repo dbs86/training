@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="VIGR">
 <meta name="application-name" content="VIGR">
-<meta name="theme-color" content="#020f1b">
+<meta name="theme-color" content="#090d11">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 
@@ -1177,6 +1177,250 @@ button.pick40{display:grid;grid-template-columns:1fr auto;gap:5px;text-align:lef
 #app .lineup41 .day .vthumb{height:56px;width:56px}
 @media(max-width:360px){#app .macro41>div{gap:3px}#app .hHalf>div:last-child{font-size:11px}}
 
+</style><style>
+/* VIGR · 5 */
+html[data-style=dbs][data-theme=dark]:is([data-realm=midgard],:not([data-realm])){
+ --bg:#090d11;--surface:#151b21;--surface2:#202933;--text:#f3f5f6;--line:#283039;--muted:#a2aeb9;
+ --accent:#306885;--accent-text:#a5d3e9;--accent-soft:#1e303b;--sage:#95cdbc
+}
+:root{--display-w:640;--display-ls:-.035em;--fine50:color-mix(in srgb,var(--muted) 17%,transparent);--glass50:color-mix(in srgb,var(--surface) 88%,transparent);--slate31:var(--surface);--ink31:var(--surface);--sheen31:none;--soft41:var(--surface)}
+body{-webkit-font-smoothing:antialiased;letter-spacing:-.012em}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+#app .nav{padding:8px 12px calc(7px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 94%);backdrop-filter:none;-webkit-backdrop-filter:none;border:none;pointer-events:none}
+#app .nav .in{pointer-events:auto;border:1px solid var(--fine50);background:var(--glass50);backdrop-filter:blur(25px) saturate(130%);-webkit-backdrop-filter:blur(25px) saturate(130%);border-radius:28px;padding:4px;box-shadow:0 7px 24px #0003;max-width:535px}
+#app .nav .in button{padding:5px 0;min-height:48px;font-size:clamp(9px,2.58vw,11px);letter-spacing:0;gap:3px;border-radius:24px;position:relative;isolation:isolate}
+#app .nav .in button.on{background:color-mix(in srgb,var(--accent-text) 11%,transparent);color:var(--accent-text)}
+#app .nav .in button svg{height:22px;width:22px}
+#app .wrap:not(.nonav,.todayw){padding-bottom:calc(115px + env(safe-area-inset-bottom) + var(--music-space,0px))}
+#app .wrap.todayw .hall3{--edge:5.3cqw}
+#app .hCrest span{opacity:0}
+#app .hHero .hCrest img{width:min(20cqw,11.2cqh);filter:brightness(1.7)}
+#app .hHero .hCrest button i{filter:brightness(1.4)}
+#app .hall3 .hHero .vrportrait{bottom:-2cqh}
+#app .hall3 .hHero .vrportrait:after{background:linear-gradient(180deg,#03080eb5,transparent 26%,transparent 37%,var(--bg) 95%),linear-gradient(90deg,#060c13ad,transparent 75%)}
+#app .hHero .greeting211{font:500 min(3.65cqw,2.2cqh)/1.32 Inter,sans-serif;letter-spacing:-.01em;color:#e0e7ee;text-transform:none;margin-top:min(3.8cqh,7cqw)}
+#app .hHero .hName{font-size:min(7.8cqw,4.1cqh);margin-top:.55cqh}
+#app .hall3 .hHero h2{font:600 min(13.5cqw,7.8cqh)/1.08 Inter,sans-serif;-webkit-text-stroke:0;letter-spacing:-.058em;text-transform:none;width:100%;margin:.55cqh 0;text-shadow:0 2px 20px #0004}
+#app .hall3 .hHero .hCode{color:var(--accent-text);font-size:clamp(10px,2.85cqw,13px);font-weight:620;letter-spacing:.14em}
+#app .hHero .hFocus{color:#dde4e9;font-size:min(3.8cqw,2.3cqh);font-weight:450}
+#app .hall3 .hHero .hStart{display:flex;justify-content:space-between;padding-inline:5cqw;border-radius:15px;background:var(--accent-text);height:clamp(44px,6.9cqh,60px);font-weight:640;margin-top:2.2cqh;flex-shrink:0}
+#app .hWeek{gap:14px;font-size:clamp(10px,2.95cqw,13px);color:var(--muted);height:6cqh}
+#app .hWeek i{height:3px;background:var(--line)}
+#app .hStats{grid-template-columns:1fr .75fr 1fr;margin:0}
+#app .hStats:before{background:var(--fine50)}
+#app .hStats:after{width:4px;height:4px;box-shadow:none}
+#app .hMetric .tiny{font-size:clamp(10px,2.91cqw,14px);letter-spacing:.025em;text-transform:none;font-weight:470;color:var(--muted)}
+#app .hMetric .v{font-weight:550;font-size:min(6cqw,3.6cqh);line-height:1.06}
+#app .hMetric .small{font-size:clamp(10px,2.85cqw,13px)}
+#app .hMetric{gap:.5cqh}
+#app .hMetric .v .small{font-size:13px;font-weight:480}
+#app .hScan{font-size:clamp(11px,2.94cqw,13px);color:var(--accent-text);font-weight:530}
+#app .hScan span{width:min(12cqw,6cqh);aspect-ratio:1;border-radius:50%;background:var(--surface);display:grid;place-items:center}
+#app .hScan svg{width:min(6cqw,3.6cqh);height:auto}
+#app .hHalf>div:last-child{font-size:clamp(11px,3.23cqw,16px)}
+#app .hall3 .hHalf .hBird,#app .hall3 .hHalf .vwheel{width:min(17.5cqw,10cqh)}
+#app .hHalf .vwheel{background-color:var(--bg)}
+#app .hFlow{border-radius:15px;background:var(--surface);margin-block:.5cqh;padding:0 4.3cqw}
+#app .hFlow:before{opacity:.92;mask:linear-gradient(90deg,transparent,#000 68%)}
+#app .hFlow svg{opacity:1;filter:drop-shadow(0 1px 3px black)}
+#app .hYoga h2{letter-spacing:-.025em}
+#app .hYoga .small{color:#d1dce5;margin-top:.38cqh}
+@container(height < 675px){
+ #app .hHero .greeting211{margin-top:.6cqh}
+ #app .hHero:before{max-height:8px}
+ #app .hall3 .hHero .hStart{margin-top:1.3cqh}
+ #app .hHero:has(.notice) .hName{font-size:16px}
+ #app .hHero:has(.notice) h2{font-size:5.5cqh}
+ #app .hHero:has(.notice) .greeting211{margin-top:0;font-size:11px}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:650px){
+ #app[data-screen=today] .nav .in button{min-height:34px;padding:0}
+ #app .wrap.todayw .hall3{--edge:2cqw}
+ #app .hall3 .hHero .hStart{padding-inline:3cqw;font-size:16px}
+ #app .hHero .hFocus,#app .hHero .greeting211{font-size:13px}
+}
+#app .top.topc{min-height:90px;margin-bottom:6px}
+#app .top.topc .tmid{display:flex;flex-direction:column;justify-content:center}
+#app .top.topc .tmid h1{font:610 clamp(25px,7.6vw,35px)/1.16 Inter,system-ui,sans-serif!important;letter-spacing:-.05em;text-transform:none}
+#app .top.topc .tmid .tiny{font-size:10px;letter-spacing:.16em;color:var(--accent-text);margin:0 0 3px}
+#app .top.topc:before{opacity:.45;mask:linear-gradient(to left,black,transparent 80%)}
+#app .top.topc:after{background:linear-gradient(transparent 25%,var(--bg))}
+#app .top .brand211{width:44px;object-fit:contain}
+#app .wrap>.seg{gap:5px;margin-bottom:12px;padding-bottom:4px}
+#app .wrap>.seg .on:after{height:2px;bottom:-5px}
+#app .wrap>.seg button{font-weight:500}
+#app .btn,.sheet .btn{border-radius:13px;letter-spacing:-.016em;box-shadow:none}
+#app .btn.ghost,.sheet .btn.ghost{font-weight:540}
+#app .wrap .card,.sheet .card{box-shadow:none;border-radius:17px}
+#app .wrap .card:not(.day,.tap,.eHero,.eTool,.swipe):not([style*="background"]),.sheet .card:not(.eHero,.tap){background:var(--surface)}
+#app .wrap .card h3,.sheet h3{letter-spacing:-.03em;font-weight:630}
+#app .wrap .title41,#app .rail41 h3{letter-spacing:-.04em;font-weight:620;font-size:21px}
+#app .wrap .rail41 button{font-size:13px}
+#app .wrap .stat{border:0;box-shadow:none}
+#app .wrap .stat .v{font-weight:570;letter-spacing:-.043em}
+#app .wrap .tiny,.sheet .tiny{font-weight:550}
+#app .sheet,.sheet{background:var(--bg);border-radius:24px 24px 0 0;border-top:1px solid var(--fine50)}
+.sheet .del{min-width:40px;min-height:40px;font-weight:400}
+.sheet .banner40 h2,#app .banner40 h2{font:610 clamp(24px,7.5vw,36px)/1.1 Inter,sans-serif;letter-spacing:-.048em;text-transform:none}
+.sheet .hub40,.sheet .banner40,.sheet .hero17{border-radius:16px}
+#app .wrap .f,.sheet .f,.setrow input{border-radius:12px;border:1px solid var(--fine50);background:var(--surface2)}
+#app .setrow.cur input{border-color:var(--accent-text)}
+#app .setrow.cur .tick{background:var(--accent-text);color:#080e13}
+#app .footnav .btn{min-height:44px}
+
+
+#app .wrap:has(.annual50,.saga50 .eHero)>.top.topc:before,#app .wrap:has(.annual50,.saga50 .eHero)>.top.topc:after{display:none}
+#app .wrap:has(.annual50,.saga50 .eHero)>.top.topc{z-index:1;min-height:70px}
+#app .annual50{display:flex;flex-direction:column;gap:0}
+#app .annual50>*{margin-top:0}
+#app .wrap .annual50 .lead41{order:-1;margin:-82px -16px 0;border-radius:0;background:none}
+#app .annual50 .banner40{min-height:clamp(244px,65vw,355px);padding:95px 20px 16px;justify-content:end;background:linear-gradient(#080d14ad,transparent 43%,var(--bg) 100%),linear-gradient(90deg,#060c13bb,transparent 80%),var(--pic40) 58% 2%/cover}
+#app .annual50 .lead41 .banner40 h2{font:600 clamp(29px,8vw,39px)/1.04 Inter,sans-serif;text-transform:none;letter-spacing:-.046em;max-width:70%;margin:8px 0}
+#app .annual50 .banner40 small{font-size:10px;color:var(--accent-text)}
+#app .annual50 .lead41 .actions40{margin:0 16px;padding:0;background:var(--surface);border-radius:14px}
+#app .annual50 .lead41 .actions40 button{font-weight:520;position:relative;color:var(--text);font-size:13px;min-height:46px}
+#app .annual50 .lead41 .actions40 button+button:before{content:"";position:absolute;left:0;height:16px;width:1px;background:var(--fine50)}
+#app .annual50 .catalogue50{order:1;margin:6px 0}
+#app .annual50 .lineup41~*{order:2;margin-top:12px}
+#app .annual50 .rail41:not(.catalogue50){margin-top:9px}
+#app .lineup41 .day{border-radius:0;gap:14px;min-height:76px;padding:9px 2px}
+#app .lineup41 .day .vthumb{width:55px;height:55px;border-radius:12px}
+#app .lineup41 .day.upnext:after{width:28px;height:28px;border:0;border-radius:50%;background:var(--accent-text);transform:none;clip-path:polygon(32% 22%,80% 50%,32% 78%);margin-right:0}
+#app .lineup41 .day .small.ell{color:var(--muted);font-size:12px}
+#app .library40{border-radius:18px;min-height:190px;display:flex;flex-direction:column;justify-content:end;gap:1px}
+#app .library40 .programme-name{font:600 24px/1.1 Inter,sans-serif;letter-spacing:-.045em;text-transform:none}
+#app .library40 .actions40 button{border-radius:12px}
+#app .wrap .card.dailyRings{padding:0;background:none;border-radius:0}
+.fuel50{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:6%;margin:4px 0 18px}
+.dial50{position:relative;isolation:isolate;display:grid;place-content:center;justify-items:center;gap:1px;aspect-ratio:1}
+.arc50{position:absolute;inset:0;width:100%;z-index:-1;color:var(--accent-text)}
+.dial50 span{font-size:12px;color:var(--muted)}
+.dial50 b{font-weight:580;font-size:clamp(24px,7.8vw,40px);letter-spacing:-.055em;line-height:1.15}
+.dial50 small{font-size:11px;color:var(--muted)}
+#app .fuel50 .macro41{grid-template-columns:1fr;gap:12px;margin:0}
+#app .fuel50 .macro41>div{grid-template-columns:auto auto;font-size:12px}
+#app .fuel50 .macro41 b{text-align:right;font-size:12px;font-weight:550}
+#app .fuel50 .macro41 .mbar{background:var(--line)}
+#app .fuel50 .macro41>div:nth-child(2) i{background:#9cc5af}
+#app .fuel50 .macro41>div:nth-child(3) i{background:#d6bb92}
+#app .fuel50 .macro41>div:nth-child(4) i{background:#b0adcc}
+#app .waterKeys{border-block:1px solid var(--fine50);padding-block:12px;gap:9px}
+#app .waterKeys .btn{background:var(--surface);min-height:42px}
+#app .waterKeys div{flex:1}
+#app .wrap .card.readiness50{padding:8px 4px 20px;background:none;border-radius:0;border-bottom:1px solid var(--fine50)}
+#app .readiness50 .vwheel.big{width:clamp(104px,32vw,155px);height:auto;aspect-ratio:1;background:none}
+#app .readiness50 h3{font-size:24px;letter-spacing:-.045em}
+#app .readiness50 .small{line-height:1.55}
+#app .saga50 .card.eHero{width:calc(100% + 32px);margin:-82px -16px 0;min-height:clamp(270px,72vw,370px);padding:98px 20px 22px;border-radius:0;justify-content:end;background:linear-gradient(#090d13b0,transparent 43%,var(--bg)),linear-gradient(90deg,#060a11aa,transparent 90%),var(--portrait) 62% 8%/cover}
+#app .saga50 .eHero strong{font-size:36px}
+#app .saga50 .eHero .mbar{width:44%}
+#app .saga50 .title41+.card{padding:0;background:none}
+#app .saga50 .grid3 .stat{padding:8px 0 14px}
+#app .saga50 .grid3 .stat .tiny{color:var(--muted);text-transform:none;letter-spacing:0;font-size:13px;font-weight:460}
+.chart50{border-block:1px solid var(--fine50);padding:16px 0 12px}
+.chart50 b{font-weight:570}
+.chart50 small{color:var(--muted);font-size:12px}
+.plot50{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;text-align:center;margin-top:16px}
+.plot50>div>div{height:50px;border-radius:6px;background:var(--surface);display:flex;align-items:end;overflow:hidden;margin-bottom:5px}
+.plot50 i{background:var(--accent-text);width:100%;border-radius:5px}
+.plot50>div:last-child small{color:var(--accent-text)}
+.full50 summary{cursor:pointer;padding:14px 0;color:var(--accent-text);font-size:14px}
+@media(max-width:380px){
+ #app .wrap:not(.todayw,.nonav){padding-inline:14px}
+ #app .wrap .annual50 .lead41,#app .saga50 .card.eHero{margin-inline:-14px;width:calc(100% + 28px)}
+ #app .fuel50{gap:4%}
+ #app .waterKeys{gap:4px}
+ #app .fuel50 .macro41 b,#app .fuel50 .macro41>div{font-size:11px}
+ #app .dial50 small{font-size:10px}
+ #app .dial50 b{font-size:24px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #app.in14>.wrap:not(.nonav){animation:enter50 .28s cubic-bezier(.18,.67,.24,1)}
+ @keyframes enter50{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+ #app .nav button,.btn,.hStart{transition:background-color .18s,transform .14s}
+ .sheet{animation:open50 .21s ease-out}
+ @keyframes open50{from{opacity:.7;translate:0 10px}to{opacity:1;translate:0}}
+}
+@media(prefers-reduced-motion:reduce){.atmos,.atmos *{animation:none!important}#app *, .modal *{transition:none!important;animation-duration:.01ms!important}}
+
+
+/* Keep primary data on the page, with dividers between related rows. */
+#app .wrap .stack .card:is(.readiness50,.dailyRings,.meal50),#app .wrap .stack.saga50 .title41+.card{background:transparent!important;box-shadow:none;border:0;border-radius:0}
+#app .wrap .stack .meal50{border-top:1px solid var(--fine50);padding:16px 0 4px}
+#app .meal50 .mini{background:var(--surface);border-radius:50%;width:40px;height:40px;color:var(--accent-text)}
+#app .wrap .readiness50 .vwheel{background:#0b1118}
+#app .plot50>div>div{background:var(--surface2);height:44px}
+#app .plot50>div:last-child>div{outline:1px solid var(--accent-text);outline-offset:-1px}
+#app .saga50 .grid3 .stat:last-child{text-align:right}
+#app .saga50 .grid3 .stat:nth-child(2){text-align:center}
+#app .saga50 .full50 summary{list-style:none}
+#app .saga50 .full50 summary:after{content:"＋";float:right}
+#app .saga50 .full50[open] summary:after{content:"−"}
+#app .saga50 .full50 summary:before{display:none}
+#app .saga50 .full50 summary::-webkit-details-marker{display:none}
+#app .saga50 .council50{margin-top:0}
+#app .annual50 .banner40{background-position:50% 50%,50% 50%,100% 2%}
+#app .wrap .top .icon-btn[data-v=settings]{background:none;mask:none;color:#e1e9ee;filter:drop-shadow(0 1px 3px #000)}
+#app .wrap .top .icon-btn[data-v=settings] svg{display:block;width:21px;height:21px;stroke-width:1.55}
+#app .annual50 .rail41 button,#app .catalogue50 button{min-height:44px}
+#app .annual50 .catalogue50{margin:8px 0}
+#app .catalogue50 button{flex:1;justify-content:center}
+#app .catalogue50 button+button{border-left:1px solid var(--fine50);border-radius:0}
+#app .lineup41 .day .vthumb{object-position:80% 22%}
+#app .controls50 .vrow{width:100%;display:flex;justify-content:space-between;padding:14px 0;align-items:center;min-height:52px;border:0;border-bottom:1px solid var(--fine50);background:none;font-size:14px;text-align:left}
+#app .controls50 small+button{margin-top:12px}
+.switch50{border-radius:15px;width:42px;height:25px;background:var(--line);flex:none;padding:3px}
+.switch50:before{display:block;content:"";width:19px;height:19px;border-radius:50%;background:var(--muted);transition:transform .18s ease}
+[aria-checked=true]>.switch50{background:var(--accent-text)}
+[aria-checked=true]>.switch50:before{background:var(--bg);transform:translateX(17px)}
+#app .wrap .settings50 .id14{background:none;border:0;padding:10px 0 14px}
+#app .settings50 .id14>img{width:66px;height:66px;border-color:var(--line)}
+#app .settings50 .id14 span b{font-size:24px;font-weight:590;letter-spacing:-.04em}
+#app .settings50 .realmRow16{background:var(--surface);border:none;border-radius:14px}
+.welcome50{display:flex;align-items:center;gap:12px;padding:10px 0}
+.welcome50 img{filter:brightness(1.65)}
+.welcome50 h2{font-size:24px;letter-spacing:-.046em}
+.sheet:has([data-form=welcome]){padding-inline:20px}
+.sheet [data-form=welcome] .l{letter-spacing:0}
+#app .hall3 .hHero .notice.slim{background:#0c131cce;box-shadow:none;border:1px solid #ffffff22;border-radius:12px}
+#app .hall3 .hHero .notice.slim .btn{color:var(--accent-text);background:none;font-weight:600}
+@media(orientation:landscape) and (max-height:540px) and (min-width:650px){
+ #app .hHero:has(.notice) .hName{font-size:14px}
+ #app .hHero:before{content:none}
+ #app .hHero .hCrest{height:38px}
+ #app .hall3 .hHero .hStart{height:40px;min-height:40px}
+ #app .hHero .hWeek{height:24px;min-height:20px}
+ #app .hall3 .hHero .notice.slim{max-height:32px}
+ #app .hall3 .hHero .hFocus{font-size:12px}
+}
+@media(min-width:650px) and (min-height:700px){
+ #app .wrap:not(.todayw){padding-inline:20px}
+ #app .wrap .annual50 .lead41,#app .saga50 .card.eHero{margin-inline:-20px;width:calc(100% + 40px)}
+ #app .wrap .annual50 .banner40,#app .saga50 .card.eHero{border-radius:22px 22px 0 0}
+}
+
+
+#app .annual50 .banner40{
+ background-color:var(--bg);background-repeat:no-repeat;
+ background-image:linear-gradient(var(--bg) 15%,transparent 49%,var(--bg)),linear-gradient(90deg,#060c139e,transparent 85%),var(--pic40);
+ background-position:center,center,85% 34px;background-size:cover,cover,cover
+}
+#app .saga50 .card.eHero{
+ background-color:var(--bg);background-repeat:no-repeat;
+ background-image:linear-gradient(var(--bg) 10%,transparent 43%,var(--bg) 99%),linear-gradient(90deg,#060a11ad,transparent 87%),var(--portrait);
+ background-position:center,center,65% 23px
+}
+#app .wrap .top .icon-btn[data-v=settings]{min-width:44px;min-height:44px}
+#app .wrap .settings50 .card.id14{background:none!important}
+#app .wrap .stack .dailyRings .waterKeys .btn{min-height:44px}
+#app .wrap .settings50 .btn{min-height:44px}
+#app .nav .in button{touch-action:manipulation}
+#app .wrap .rail41 button{font-weight:550}
+#app .hHero .hCrest button:last-child i{transform:scale(1.12)}
+@media(orientation:landscape) and (max-height:540px) and (min-width:650px){
+ #app .hall3 .hHero .vrportrait{bottom:0}
+}
+
 </style></head>
 <body>
 <div id="app"></div>
@@ -1580,8 +1824,8 @@ function btn40(a,label,attrs="",main=false){return `<button class="btn sm ${main
 function banner40(w,sub,title,line){return `<div class="banner40" style="--pic40:url(${pic40(w)})"><small>${sub}</small><h2>${title}</h2><span>${line}</span></div>`}
 function forge40(p,w){
  const r=p.id===R40,b=phase40(w),paused=paused40(p),n=count40(p,w);
- return `<div class="rail41"><button data-a="go" data-v="programmes">${ic("swap",16)} Programme library</button>${btn40("history","History")}</div>
- ${r?`<div class="hub40 lead41">${banner40(w,"WEEK "+String(w).padStart(2,"0")+" / 52",b.name,paused?"Paused · progress saved":n+" of 5 sessions  ·  "+(isDeload(p,w)?"Recovery":effort40(w)+" RIR"))}
+ return `<div class="rail41 catalogue50">${r?vBtn("Calendar","Calendar"):`<button data-a="go" data-v="programmes">${ic("swap",16)} Programme library</button>`}${btn40("history","History")}</div>
+ ${r?`<div class="hub40 lead41">${banner40(w,"RAGNARÖK   /   WEEK "+String(w).padStart(2,"0"),b.name,paused?"Paused · progress saved":n+" of 5 sessions  ·  "+(isDeload(p,w)?"Recovery":effort40(w)+" RIR"))}
  <div class="actions40">${btn40("year","52 weeks")}${btn40("brief","Week guide")}${btn40("review","Review")}</div></div>
  ${checkpoints40.includes(w)?btn40("light",lite40(w)?"Recovery week · switch to normal":"Recovery check · take a lighter week"):""}
  ${w===52&&n===5?'<button class="btn" data-a="cycleNew">Start another cycle</button>':""}`:""}
@@ -2148,7 +2392,7 @@ function figure(fig,size=130){const f=FIGS[fig]||FIGS.stretch;return `<svg width
 /* ================= RENDER ROOT ================= */
 function render(){
  document.documentElement.dataset.realm=realm16();
- document.querySelector('meta[name="theme-color"]').content=({muspelheim:"#10090b",asgard:"#031611",niflheim:"#0d1014"})[realm16()]||"#020f1b";
+ document.querySelector('meta[name="theme-color"]').content=({muspelheim:"#10090b",asgard:"#031611",niflheim:"#0d1014"})[realm16()]||"#090d11";
   if(U.view!=="session")U.progOverride=null;
   const v=U.view;let h="";
   const V={planGen:vPlanGen,random:vRandom,brain:vBrain,tests:vTests,bloods:vBloods,recover:vRecover,photos:vPhotos,food:vFood,edit:vEdit,editDay:vEditDay,today:vToday,train:vTrain,session:vSession,yoga:vYoga,log:vLog,body:vBody,fast:vFast,settings:vSettings,progress:vProgress,programmes:vProgrammes};
@@ -2165,7 +2409,7 @@ window.addEventListener("resize",()=>{fitAll();fitDaily();});try{document.fonts&
 function nav(){
   const t=[["today","Great Hall"],["train","Forge"],["food","Feast"],["recover","Sanctuary"],["progress","Saga"]];
   const cur=U.view==="brain"?"today":U.view==="fast"?"food":["body","photos"].includes(U.view)?"progress":U.view==="log"?"recover":U.view==="yoga"?(U.yoga&&U.yoga.mob?"recover":"today"):["programmes","edit","editDay"].includes(U.view)?"train":U.view;
-  return `<div class="nav"><div class="in">${t.map(([k,l])=>`<button data-a="go" data-v="${k}" class="${cur===k?"on":""}">${vNav(k)}<span>${l}</span></button>`).join("")}</div></div>`;
+  return `<div class="nav" role="navigation" aria-label="Main"><div class="in">${t.map(([k,l])=>`<button data-a="go" data-v="${k}" ${cur===k?'aria-current="page"':""} class="${cur===k?"on":""}">${vNav(k)}<span>${l}</span></button>`).join("")}</div></div>`;
 }
 const brand211='<img class="brand211" src="axes.webp" alt="VIGR" width="52" height="31">';
 function topbar(title,sub,back,right){
@@ -2174,6 +2418,20 @@ function topbar(title,sub,back,right){
 }
 
 /* ---------- TODAY ---------- */
+function arc50(v,max){
+ const pct=max?Math.max(0,Math.min(100,100*v/max)):0;
+ return `<svg class="arc50" aria-hidden="true" viewBox="0 0 140 140" fill="none">
+ <circle cx="70" cy="70" r="65" stroke="var(--line)" stroke-width="5" pathLength="100" stroke-dasharray="84 16" transform="rotate(119 70 70)"/>
+ <circle class="meter50" cx="70" cy="70" r="65" stroke="currentColor" stroke-width="5" pathLength="100" stroke-dasharray="${.84*pct} 100" transform="rotate(119 70 70)"/>
+ <circle cx="70" cy="70" r="57" stroke="currentColor" opacity=".52" stroke-width="3" pathLength="100" stroke-dasharray=".29 1.71" transform="rotate(119 70 70)"/>
+ <path d="m66 123 4-6 4 6-4 6Z" stroke="currentColor"/></svg>`
+}
+function week50(comps){
+ const days=Array.from({length:7},(_,i)=>shiftDay(todayKey(),i-6));
+ const counts=days.map(k=>comps.filter(c=>todayKey(toDate(c.date))===k&&c.sets>0).length);
+ const peak=Math.max(1,...counts);
+ return `<div class="chart50"><div class="row between"><b>Last 7 days</b><small>${plural(counts.filter(Boolean).length,"active day")}</small></div><div class="plot50">${days.map((k,i)=>`<div aria-label="${fmtDate(k)}, ${counts[i]} sessions"><div><i style="height:${100*counts[i]/peak}%"></i></div><small>${toDate(k).toLocaleDateString("en-GB",{weekday:"short"})}</small></div>`).join("")}</div></div>`
+}
 function vToday(){
   const hr=new Date().getHours();const greet=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
   const f=todaysFlow();const yDone=!!S.yoga[todayKey()];const ys=yogaStreak();
@@ -2202,14 +2460,14 @@ function vToday(){
     <div class="hSpace"></div>
     <div class="hCode ${p.id===R40?"r40":""}">${p.id===R40?`Ragnarök  /  Week ${String(w).padStart(2,"0")}`:`${esc(vCode(p))} &nbsp; / &nbsp; ${weekLabel(p,w)}`}</div>
     <h2 data-fit>${off?off==="rest"?"Rest day":"Recovery":next?esc(next.name):paused40(p)?"Paused":p.id===R40&&w===52?"Complete":"Week complete"}</h2>
-    <div class="hFocus ell">${off?"Scheduled · "+fmtDate(tk):next?esc(next.sub||""):paused40(p)?"Your week is saved":"All sessions logged"}</div>
-    <button class="hStart begin" ${off?'data-a="go" data-v="recover"':next?`data-a="openDay" data-d="${esc(next.id)}"`:'data-a="go" data-v="train"'}>${off?"Sanctuary":next?`<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1L15 8 3 15Z"/></svg>${current?"Resume":"Start workout"}`:paused40(p)?"Open Forge":"Review week"}</button>
+    <div class="hFocus ell">${off?"Scheduled · "+fmtDate(tk):next?esc(next.sub||"")+(p.id===R40?"  ·  "+mode40(w,next.id)+" min":""):paused40(p)?"Your week is saved":"All sessions logged"}</div>
+    <button class="hStart begin" ${off?'data-a="go" data-v="recover"':next?`data-a="openDay" data-d="${esc(next.id)}"`:'data-a="go" data-v="train"'}><span>${off?"Sanctuary":next?(current?"Resume workout":"Start workout"):paused40(p)?"Open Forge":"Review week"}</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="hWeek"><div>${core.map(d=>`<i class="${isSessionDone(p.id,w,d.id)?"complete":next===d&&!off?"next":""}"></i>`).join("")}</div><span>${doneN} of ${core.length} sessions</span></div>
   </section>
   <div class="hStats">
-    <button class="hMetric" data-a="go" data-v="food"><div class="tiny muted">Nutrition</div><div class="v num">${Math.round(ft.kcal)}<span class="small muted"> kcal</span></div><div class="mbar" style="margin:2px 0"><i style="width:${Math.min(100,ft.kcal/T.kcal*100)}%"></i></div><div class="small muted ell" hidden>${Math.max(0,Math.round(T.kcal-ft.kcal))} left</div></button>
-    <button class="hScan" aria-label="Scan food barcode" data-a="scanOpen" data-today>${ic("scan",17)} Scan</button>
-    <button class="hMetric" data-a="go" data-v="fast"><div class="tiny muted">Fasting</div><div class="v num ${fa?"":"idle41"}" data-live="fastMini">${fa?hhmm(Date.now()-fa.start).slice(0,-3):"Inactive"}</div><div class="small muted ell">${(()=>{const fs=fastStreak();return fa?`Goal ${fa.goal}h${fs?` · ${fs}d streak`:""}`:fs?`${fs}-day streak`:"View timer";})()}</div></button>
+    <button class="hMetric" data-a="go" data-v="food"><div class="tiny muted">Nutrition</div><div class="v num">${Math.round(ft.kcal)}<span class="small muted"> kcal</span></div><div class="small muted ell">${Math.abs(Math.round(T.kcal-ft.kcal))} ${ft.kcal>T.kcal?"over":"left"}</div></button>
+    <button class="hScan" aria-label="Scan food barcode" data-a="scanOpen" data-today><span>${ic("scan",17)}</span>Scan</button>
+    <button class="hMetric" data-a="go" data-v="fast"><div class="tiny muted">Fasting</div><div class="v num ${fa?"":"idle41"}" data-live="fastMini">${fa?hhmm(Date.now()-fa.start).slice(0,-3):"Off"}</div><div class="small muted ell">${(()=>{const fs=fastStreak();return fa?`Goal ${fa.goal}h${fs?` · ${fs}d streak`:""}`:fs?`${fs}-day streak`:"View timer";})()}</div></button>
   </div>
   <div class="hPair">
     <button class="hHalf" data-a="go" data-v="recover">${vWheel(rd)}<div>Readiness<small>${rd?rd.adv.t:"Check in"}</small></div></button>
@@ -2226,8 +2484,8 @@ const todaysFlow=()=>FLOWS[dayIndex()%7];
 /* ---------- TRAIN ---------- */
 function vTrain(){
   const p=P(),w=W(p),b=blockIdx(p,w);
-  return `${topbar("Forge",esc(p.name))}
-  <div class="stack forge41">${forge40(p,w)}
+  return `${topbar("Forge",p.id===R40?"Training":esc(p.name))}
+  <div class="stack forge41 ${p.id===R40?"annual50":""}">${forge40(p,w)}
    ${p.id===R40?"":`<div class="card">
      <div class="tiny muted">Programme</div><h2 class="ell programme-name" style="margin-top:4px">${esc(p.name)}</h2><div class="small muted ell">${esc(p.sub||p.days.map(d=>d.name).join(" · "))}</div>
      <div class="row" style="gap:8px;margin-top:12px"><button class="btn sm ghost" style="flex:1" data-a="go" data-v="programmes">${ic("swap",15)} Change</button><button class="btn sm ghost" style="flex:1" data-a="edOpen">✎ Edit</button></div>
@@ -2241,10 +2499,10 @@ function vTrain(){
     ${p.blocks?`<div class="row" style="gap:6px;margin-top:14px">${p.blocks.map(bl=>`<div style="flex:1"><div style="display:flex;gap:3px">${Array.from({length:bl.to-bl.from+1},(_,i)=>bl.from+i).map(x=>`<i style="flex:1;height:5px;border-radius:9px;display:block;background:${x<w?"var(--sage)":x===w?"var(--accent)":"var(--line)"}"></i>`).join("")}</div><div class="tiny muted" style="margin-top:6px;font-size:10.5px">${bl.name}</div></div>`).join("")}</div>`
       :`<div style="display:flex;gap:3px;margin-top:14px">${Array.from({length:p.weeks},(_,i)=>i+1).map(x=>`<i style="flex:1;height:5px;border-radius:9px;display:block;background:${x<w?"var(--sage)":x===w?"var(--accent)":"var(--line)"}"></i>`).join("")}</div>`}
    </div>`}
-   <div class="rail41"><h3>This week</h3>${vBtn("Calendar","Calendar")}</div>
+   <div class="rail41"><h3>This week</h3>${p.id===R40?'<button data-a="go" data-v="programmes">Programme library &nbsp;›</button>':vBtn("Calendar","Calendar")}</div>
    <div class="lineup41">
    ${p.days.map((d,i)=>{const dn=isSessionDone(p.id,w,d.id);const n=sessionFor(p,d.id,w).reduce((a,g)=>a+g.ex.length,0);const ld=lastDone(p.id,d.id);
-     return `<button type="button" class="card tap day ${!paused40(p)&&!dn&&dayPlan(p).next===d?"upnext":""} ${dn?"done":""}" data-a="openDay" data-d="${d.id}"><img class="vthumb" src="${vImage(d)}" alt=""><div style="flex:1;min-width:0"><div class="row between"><h3 class="ell">${esc(d.name)}</h3>${d.optional?`<span class="pill">Optional</span>`:dn?`<span class="pill ok">Done</span>`:ld?`<span class="small muted">${fmtShort(ld)}</span>`:""}</div><div class="small muted ell">${esc(d.sub||"")} · ${n} exercises</div></div></button>`;}).join("")}
+     return `<button type="button" class="card tap day ${!paused40(p)&&!dn&&dayPlan(p).next===d?"upnext":""} ${dn?"done":""}" data-a="openDay" data-d="${d.id}"><img class="vthumb" src="${p.id===R40&&d.id==="thor"&&realm16()==="midgard"?pic40(w):vImage(d)}" alt=""><div style="flex:1;min-width:0"><div class="row between"><h3 class="ell">${esc(d.name)}</h3>${d.optional?`<span class="pill">Optional</span>`:dn?`<span class="pill ok">Done</span>`:ld?`<span class="small muted">${fmtShort(ld)}</span>`:""}</div><div class="small muted ell">${esc(d.sub||"")} · ${n} exercises</div></div></button>`;}).join("")}
    </div>
    ${p.id===R40?"":`<button class="btn ghost" data-a="pickProg" data-p="${R40}">${S.progWeek[R40]?"Resume":"Start"} Ragnarök</button>`}
    <h3 class="title41">Training tools</h3>
@@ -2373,15 +2631,17 @@ function vProgress(){
   const b=S.body.slice().sort((x,y)=>x.date.localeCompare(y.date));
   const act=activity();
   const core=coreDays(p).length;
-  return `${topbar("Saga",esc(p.name))}
-  <div class="stack">${VP().ranks===false?"":evoCard()}<h3 class="title41">Training record</h3>
-   <div class="card tap" data-a="openCheckin"><div class="row between"><div style="min-width:0"><div class="tiny muted">War Council</div><h3 style="margin-top:4px" class="ell">${esc(ci.tips[0].t)}</h3><div class="small muted">${ci.range}</div></div><span class="muted">${ic("chev",18)}</span></div></div>
+  return `${topbar("Saga","Progress")}
+  <div class="stack saga50">${VP().ranks===false?"":evoCard()}<h3 class="title41">Training record</h3>
+
    <div class="card">
      <div class="grid3"><div class="stat"><div class="tiny muted">Streak</div><div class="v num">${wk}<span class="small muted"> wk</span></div></div><div class="stat"><div class="tiny muted">Sessions</div><div class="v num">${comps.length}</div></div><div class="stat"><div class="tiny muted">Volume</div><div class="v num">${fv.v}<span class="small muted"> ${fv.u}</span></div></div></div>
-     <div class="tiny muted" style="margin-top:14px">${esc(p.name)} · sessions per week</div>
+     ${week50(comps)}
+     <details class="full50"><summary>${esc(p.name)} · All ${p.weeks} weeks</summary>
      <div class="heat ${p.id===R40?"year40":""}" style="grid-template-columns:repeat(${p.weeks},1fr)">${Array.from({length:p.weeks},(_,i)=>{const c=comps.filter(x=>x.prog===p.id&&x.week===i+1).length;const lv=c===0?0:Math.min(1,c/core);return `<i title="Week ${i+1}: ${c}" style="background:${c?`color-mix(in srgb, var(--accent) ${Math.round(25+lv*75)}%, var(--surface2))`:"var(--surface2)"};${i+1===w?"outline:2px solid var(--text);outline-offset:1px":""}"></i>`;}).join("")}</div>
-     <div class="row between tiny muted" style="margin-top:6px"><span>Wk 1</span><span>Wk ${p.weeks}</span></div>
+     <div class="row between tiny muted" style="margin-top:6px"><span>Wk 1</span><span>Wk ${p.weeks}</span></div></details>
    </div>
+   <div class="card tap council50" data-a="openCheckin"><div class="row between"><div style="min-width:0"><div class="tiny muted">War Council</div><h3 style="margin-top:4px" class="ell">${esc(ci.tips[0].t)}</h3><div class="small muted">${ci.range}</div></div><span class="muted">${ic("chev",18)}</span></div></div>
    <h3 class="title41">Reviews</h3>
    <div class="grid2 x17">${bt17("campaign","Valhalla · 12 weeks")}${bt17("mimir","Mímir · Review")}</div>${vSaga()}
    ${keyNumbersCard()}
@@ -2479,7 +2739,7 @@ function vSettings(){
   const nOK=typeof Notification!=="undefined";const perm=nOK?Notification.permission:"unsupported";
   const sp=S.spotify;
   return `${topbar("Settings","VIGR","goToday")}
-  <div class="stack">${identity14()}<button id="flag20" hidden data-a="vrV20" data-task="update"></button><div class="grid2 x17">${btn20("changes","Bifröst · 4.1")}${btn20("preview","Replay opening")}</div>${realmRow16()}${vBtn("Vault","The Vault · Backup & transfer")}${vSettingsCard()}
+  <div class="stack settings50">${identity14()}<button id="flag20" hidden data-a="vrV20" data-task="update"></button><div class="grid2 x17">${btn20("changes","Bifröst · 5.0")}${btn20("preview","Replay opening")}</div>${realmRow16()}${vBtn("Vault","The Vault · Backup & transfer")}${vSettingsCard()}
    <div class="card"><label class="l">You</label>
      <div class="grid2"><div><label class="l tiny">Name</label><input class="f" autocomplete="given-name" placeholder="Your first name" value="${esc(PROF().name||"")}" data-in="prof" data-k="name"></div><div><label class="l tiny">Age</label><input class="f num" inputmode="numeric" value="${PROF().age}" data-in="prof" data-k="age"></div></div>
      <label class="l tiny" style="margin-top:10px">Sex</label><div class="seg">${[["m","Male"],["f","Female"]].map(([k,l])=>`<button class="${PROF().sex===k?"on":""}" data-a="profSex" data-s="${k}">${l}</button>`).join("")}</div>
@@ -2675,7 +2935,7 @@ function vFood(){
   if(tab==="fast")return topbar("Feast","Fasting")+seg+vFast(true);
   if(tab==="plan")return topbar("Feast","Nutrition plan")+seg+vNutritionPlan();
   if(tab==="micros")return topbar("Feast","Vitamins, minerals & supplements")+seg+vMicros();
-  return topbar("Feast",U.foodDate&&U.foodDate!==todayKey()?fmtDate(U.foodDate):"Today")+seg+vDiary();
+  return topbar("Feast","Nutrition")+seg+vDiary();
 }
 function macroBar(l,v,t,u="g"){const pct=t?Math.min(1,v/t):0;const over=t&&v>t*1.05;return `<div><div class="row between small"><b>${l}</b><span class="muted num">${Math.round(v)}/${t}${u}</span></div><div class="mbar"><i style="width:${pct*100}%;${over?"background:var(--muted)":""}"></i></div></div>`;}
 function vDiary(){
@@ -2689,7 +2949,7 @@ function vDiary(){
    <div class="rail41"><h3>Meals</h3>${bt17("banquet","The Banquet")}</div>
    <div class="pantryNav">${[["Kitchen","Kitchen","M3 5Q8 3 12 6Q16 3 21 5V20Q16 18 12 21Q8 18 3 20ZM12 6V21"],["Menus","Eating out","M5 3V8Q5 12 11 8V3M8 3V21M19 21V3Q14 6 15 13H19"],["Tavern","Tavern","M4 6H17V21H4ZM17 8H21V16H17M8 10V17M13 10V17M4 6Q2 1 8 3Q12 0 14 3Q20 2 17 6"],["Week","Budget","M3 4V21H22M8 17V11M13 17V5M18 17V8"]].map(([k,l,path])=>`<button data-a="px${k}"><svg viewBox="0 0 24 24"><path d="${path}"/></svg>${l}</button>`).join("")}</div>
    ${MEALS.map(m=>{const ml=list.filter(e=>e.meal===m.id);const mt=totals(ml);const tgt=Math.round(T.kcal*m.pct);
-     return `<div class="card"><div class="row between"><div><h3>${m.name}</h3><div class="small muted">${m.sub} · ${m.pct?`${Math.round(mt.kcal)}/${tgt} kcal`:`${Math.round(mt.kcal)} kcal`}</div></div><div class="row" style="gap:6px">${!ml.length?`<button class="mini" data-a="repeatMeal" data-m="${m.id}" title="Repeat yesterday" aria-label="Repeat yesterday">↻</button>`:""}<button class="mini" data-a="addFood" data-m="${m.id}" aria-label="Add to ${m.name}">+</button></div></div>
+     return `<div class="card meal50"><div class="row between"><div><h3>${m.name}</h3><div class="small muted">${m.sub} · ${m.pct?`${Math.round(mt.kcal)}/${tgt} kcal`:`${Math.round(mt.kcal)} kcal`}</div></div><div class="row" style="gap:6px">${!ml.length?`<button class="mini" data-a="repeatMeal" data-m="${m.id}" title="Repeat yesterday" aria-label="Repeat yesterday">↻</button>`:""}<button class="mini" data-a="addFood" data-m="${m.id}" aria-label="Add to ${m.name}">+</button></div></div>
       ${ml.length?`<div class="list" style="margin-top:6px">${ml.map(e=>`<div class="li"><button style="text-align:left;flex:1;min-width:0" data-a="editEntry" data-id="${e.id}"><div class="ell" style="font-weight:600">${esc(e.name)}</div><div class="small muted ell num">${esc(e.amt||"")} · ${e.partial?"Partial nutrition":`P ${n1(e.p)} · C ${n1(e.c)} · F ${n1(e.f)}`}${e.units!=null&&e.alcohol?" · "+e.units.toFixed(2)+" units":""}</div></button><span class="num" style="font-weight:700;white-space:nowrap">${Math.round(e.kcal)}</span><button class="del" data-a="delEntry" data-id="${e.id}" aria-label="Delete">×</button></div>`).join("")}</div>`:""}</div>`;}).join("")}
 
    <div class="small muted" style="text-align:center">Eating window 12:00–20:00 · targets from your ${T.custom?"custom numbers":esc(T.goal.name)+" plan"}</div>
@@ -4252,7 +4512,7 @@ function vRecover(){
   if(tab==="sauna")return topbar("Sanctuary","Sauna")+seg+vSauna();
   if(tab==="habits")return topbar("Sanctuary","Habits & reminders")+seg+vHabits();
   if(tab==="mobility")return topbar("Sanctuary","Mobility library")+seg+vMobility();
-  return topbar("Sanctuary","Readiness & sleep")+seg+vCheckin();
+  return topbar("Sanctuary","Recovery")+seg+vCheckin();
 }
 function slider(f,v,lo,hi){return `<div class="dots5">${[1,2,3,4,5].map(n=>`<button class="${+v===n?"on":""}" data-a="recPick" data-f="${f}" data-n="${n}">${n}</button>`).join("")}</div><div class="row between tiny muted" style="margin-top:4px"><span>${lo}</span><span>${hi}</span></div>`;}
 function vCheckin(){
@@ -4260,8 +4520,8 @@ function vCheckin(){
   const last14=Array.from({length:14},(_,i)=>{const x=new Date(toDate(k));x.setDate(x.getDate()-(13-i));return todayKey(x);});
   return `<div class="stack">
    <div class="row between"><button class="icon-btn" data-a="recDay" data-d="-1" aria-label="Previous day">${ICON.back}</button><div class="small" style="font-weight:700">${k===todayKey()?"Today":fmtDate(k)}</div><button class="icon-btn" data-a="recDay" data-d="1" ${k>=todayKey()?"disabled style='opacity:.35'":""} aria-label="Next day">${ic("chev",20)}</button></div>
-   <div class="card"><div class="row" style="gap:16px">${vWheel(R,true)}
-     <div style="flex:1;min-width:0">${R?`<h3 style="color:${R.adv.c}">${R.adv.t}</h3><div class="small muted" style="margin-top:4px">${esc(R.adv.x)}</div>${R.score<75?`<div class="small" style="margin-top:6px">Biggest drag: <b>${esc(R.low)}</b></div>`:""}`:`<h3>Check in</h3><div class="small muted" style="margin-top:4px">Add last night's sleep and your watch numbers to get today's score.</div>`}</div></div>
+   <div class="card readiness50"><div class="row" style="gap:16px">${vWheel(R,true)}
+     <div style="flex:1;min-width:0">${R?`<h3 style="color:${R.adv.c}">${R.adv.t}</h3><div class="small muted" style="margin-top:4px">${esc(R.adv.x)}</div>${R.score<75?`<div class="small" style="margin-top:6px">Biggest drag: <b>${esc(R.low)}</b></div>`:""}`:`<div class="tiny muted">Readiness</div><h3>Check in</h3><div class="small muted" style="margin-top:4px">Log sleep and watch data below for your score.</div>`}</div></div>
      ${last14.some(x=>readiness(x))?`<div class="spark14">${last14.map(x=>{const r=readiness(x);return `<i title="${x}" style="height:${r?Math.max(8,r.score):4}%;background:${r?r.adv.c:"var(--line)"};opacity:${x===k?1:.65}"></i>`;}).join("")}</div><div class="tiny muted" style="text-align:center;margin-top:4px">Last 14 days</div>`:""}</div>
 
    <div class="card"><div class="row between"><label class="l" style="margin:0">Last night</label><div class="row" style="gap:6px"><button class="btn sm" data-a="healthPaste">Paste from Health</button><button class="icon-btn sm" data-a="healthHow" aria-label="How to set up">${ic("info",16)}</button></div></div>
@@ -6229,11 +6489,10 @@ function goalRing(label,value,target,unit,colour){
 }
 function feastRings(t,T,w){
  const diff=Math.round(T.kcal-t.kcal);
- return `<div class="card dailyRings">
- <div class="balance41"><div><small>Calories ${diff<0?"over":"left"}</small><strong class="num">${Math.abs(diff)} <span>kcal</span></strong></div><div class="small muted">${Math.round(t.kcal)} / ${T.kcal} kcal</div></div>
- <div class="mbar"><i style="width:${Math.min(100,t.kcal/T.kcal*100)}%"></i></div>
+ return `<div class="card dailyRings"><div class="fuel50">
+ <div class="dial50">${arc50(t.kcal,T.kcal)}<span>kcal ${diff<0?"over":"left"}</span><b>${Math.abs(diff)}</b><small>${Math.round(t.kcal)} / ${T.kcal}</small></div>
  <div class="macro41">${[["Protein",t.p,T.p],["Carbs",t.c,T.c],["Fat",t.f,T.f],["Fibre",t.fib,30]].map(([label,v,target])=>`<div><span>${label}</span><b>${n1(v)}<small> / ${target}g</small></b><div class="mbar"><i style="width:${target?Math.min(100,v/target*100):0}%"></i></div></div>`).join("")}</div>
- <div class="row between waterKeys"><div>Water<small>${+(w/1000).toFixed(2)} / ${+(T.water/1000).toFixed(2)} L</small></div><button class="btn sm ghost" data-a="water" data-v="-250" aria-label="Remove 250 ml of water" ${w?"":"disabled"}>−250</button><button class="btn sm ghost" data-a="water" data-v="250">+250</button><button class="btn sm ghost" data-a="water" data-v="500">+500 ml</button></div></div>`
+ </div><div class="row between waterKeys"><div>Water<small>${+(w/1000).toFixed(2)} / ${+(T.water/1000).toFixed(2)} L</small></div><button class="btn sm ghost" data-a="water" data-v="-250" aria-label="Remove 250 ml of water" ${w?"":"disabled"}>−250</button><button class="btn sm ghost" data-a="water" data-v="250">+250</button><button class="btn sm ghost" data-a="water" data-v="500">+500 ml</button></div></div>`
 }
 const skies152=new Map();
 function weather152(sky){
@@ -6283,7 +6542,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card"><h3>VIGR · 4.1.0</h3>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" data-k="${k}">${t}<b class="pill ${(VP()[k]??def)?"acc":""}">${(VP()[k]??def)?"On":"Off"}</b></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">VIGR · 5.0.0</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -6387,15 +6646,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Great Hall",i)}</div>`:""}).join("");
  panel17("Monthly trials",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Warrior gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=38;
+const build20=39;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 4.1.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 5.0.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("5.0 · VIGR","A redesigned Great Hall, lighter navigation, a daily nutrition dial and seven days of training at a glance in Saga. Your programmes and logs stay on this device.")}
  ${box17("4.1 · Forge","Find Mjölnir alongside your other plans in the programme library. Training, nutrition, recovery and progress have new layouts.")}
  ${box17("4.0 · Ragnarök","52 weeks from 28 December 2026. Open Forge to choose Ragnarök or continue your current programme. Explore the library, compare plans and try standalone workouts.")}
  ${box17("3.1.5 · Warrior Evolution","Tap an unlocked portrait to open it. Tap × to return.")}
@@ -6420,7 +6680,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("VIGR 4.1.0 is current")
+ }else if(manual)toast("VIGR 5.0.0 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
@@ -7792,9 +8052,9 @@ const dayCheck=()=>{const k=todayKey();if(k!==lastDayKey){if(U.foodDate===lastDa
 setInterval(dayCheck,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)dayCheck();});
 render();
 intro20();
-setTimeout(()=>{const p=PROF();if(!p.name&&!p.asked&&!document.querySelector(".modal"))openModal(`<h2>Welcome to VIGR</h2><div class="small muted" style="margin:6px 0 14px">A few details so targets and your greeting fit you. You can change these any time in Settings.</div>
- <form data-form="welcome" class="stack"><div><label class="l">First name</label><input class="f" name="name" autocomplete="given-name" placeholder="Your first name"></div>
- <div class="grid2"><div><label class="l">Age</label><input class="f num" name="age" inputmode="numeric" value="${p.age}"></div><div><label class="l">Height cm</label><input class="f num" name="height" inputmode="decimal" value="${S.height||""}"></div></div>
+setTimeout(()=>{const p=PROF();if(!p.name&&!p.asked&&!document.querySelector(".modal"))openModal(`<header class="welcome50"><img src="axes.webp" alt="" width="58"><h2>Welcome to VIGR</h2></header><div class="small muted" style="margin:6px 0 14px">Personalise your training profile. Your logs are saved in this browser. Back them up in Settings before changing devices.</div>
+ <form data-form="welcome" class="stack"><div><label class="l">First name</label><input class="f" name="name" aria-label="First name" autocomplete="given-name" placeholder="Your first name"></div>
+ <div class="grid2"><div><label class="l">Age</label><input class="f num" name="age" aria-label="Age" inputmode="numeric" value="${p.age}"></div><div><label class="l">Height cm</label><input class="f num" name="height" aria-label="Height in centimetres" inputmode="decimal" value="${S.height||""}"></div></div>
  <div><label class="l">Sex</label><div class="dots5" style="grid-template-columns:1fr 1fr">${[["m","Male"],["f","Female"]].map(([k,l])=>`<label class="segr"><input type="radio" name="sex" value="${k}" ${p.sex===k?"checked":""}><span>${l}</span></label>`).join("")}</div></div>
  ${fields14()}<div class="row" style="gap:10px"><button type="button" class="btn ghost" style="flex:1" data-a="welcomeSkip">Skip</button><button class="btn" style="flex:2">Let's go</button></div></form>`);},600);
 })();
