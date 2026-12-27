@@ -1463,6 +1463,13 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--accent-text);
 .runes62 span:after{content:"";position:absolute;left:45%;top:-.05em;width:.07em;height:.07em;background:currentColor;transform:rotate(45deg)}
 .runes62 .dots62:after{margin-left:-.1em;box-shadow:.135em -.135em currentColor}
 .runes62 .acute62:after{height:.15em;top:-.12em}
+</style><style>
+#pb14{overflow:hidden;background:linear-gradient(115deg,#071727,#123b52 65%,#091828);border-color:#93cbda77}
+#pb14 img{object-fit:contain;border:0;border-radius:0}
+@media(prefers-reduced-motion:no-preference){
+#pb14:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 37%,#bdf0ff38,transparent 63%);animation:forge63 1.45s ease-out both}
+@keyframes forge63{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+}
 </style></head>
 <body>
 <div id="app"></div>
@@ -1998,7 +2005,7 @@ function hub60(){
  const pending=S.coach60?.seen?.week!==sun;
  return `<div class="card c60"><h3>Adaptive coaching</h3>
  ${button60("week","Sunday War Council"+(pending?" · New":""))}
- ${button60("food","Nutrition · 14 days"+(due60("food",14)?" · Review":""))}
+ ${button60("food","Nutrition · 14 days"+(due60("food",7)?" · Review":""))}
  ${button60("month","Performance · 4 weeks"+(due60("month",28)?" · Review":""))}
  ${button60("body","Physique · Measurements")}
  </div>`
@@ -2039,7 +2046,7 @@ function body60(){
  const rows=sites13.map((n,i)=>{
  const x=byMetric13(n),old=x.filter(y=>y.date<=end).at(-1),last=x.at(-1);
  return `<button class="vrow" data-a="pxMeasure" data-i="${i}"><span>${esc(n)}<small>${last?last.date:"No entry"}${!last||last.date<=end?" · Due":""}</small></span><b>${last?last.v+" cm":"Add"} ${old&&old!==last?"· "+delta60(last.v-old.v):""} ›</b></button>`}).join("");
- vPanel("Physique tracker",`<div class="small muted">Measure every four weeks at the same points, before training. Latest circumference and change from the last reading at least 28 days before today. No photos required.</div><div class="card c60">${rows}</div>
+ vPanel("Physique tracker",`${dashboard63()}<div class="small muted">Measure every four weeks at the same points, before training. Latest circumference and change from the last reading at least 28 days before today. No photos required.</div><div class="card c60">${rows}</div>
  <p>Track shoulder and upper chest circumference, relaxed arms, waist and legs. Use rows, pulldowns and shrugs in the four-week report to monitor back and trap training. Tape alone cannot identify fat loss or muscle gain.</p>
  ${btn20("physic","Set measurement goals")}${button60("month","Review training")}`,true)
 }
@@ -2069,7 +2076,7 @@ function food60(){
  const macros=x=>x.kcal+" kcal · "+x.p+" g protein · "+x.c+" g carbs · "+x.f+" g fat";
  vPanel("14-day review",`<span class="small muted">${a.dates[0]} – ${b.dates.at(-1)} · complete days</span>
  ${block60(change?delta60(change," kcal"):"Keep targets",`<p>${r.why}</p><p>Current · ${macros(t)}</p>${change?"<p>Proposed · "+macros(next)+"</p>":""}`)}
- ${block60("Week one → week two",row17("Food days",a.foods.length+" → "+b.foods.length)+row17("Daily mean",r.kcal?Math.round(r.kcal)+" kcal":"—")+row17("Mean weight change",delta60(r.kg," kg"))+row17("Mean waist change",delta60(r.cm," cm"))+row17("Matched lifts",r.lifts.length)+row17("Feast goal",esc(t.goal.name))+(S.prog===R40?row17("Phase",r.phase.name):""))}
+ ${fuel63(r)}${block60("Week one → week two",row17("Daily mean",r.kcal?Math.round(r.kcal)+" kcal":"—")+row17("Mean weight change",delta60(r.kg," kg"))+row17("Mean waist change",delta60(r.cm," cm"))+row17("Matched lifts",r.lifts.length)+row17("Feast goal",esc(t.goal.name))+(S.prog===R40?row17("Phase",r.phase.name):""))}
  ${change?`<p>For healthy adults only. Skip if pregnant, breastfeeding, managing an eating disorder or medical diet, or experiencing persistent fatigue. Seek professional guidance.</p><label><input type="checkbox" id="approve60"> I’ve checked my profile and complete food logs. These cautions don’t apply to me.</label>${button60("apply","Apply to Feast","",true)}${button60("keep","Keep my targets")}`:""}
  ${last&&!last.undone&&JSON.stringify(FD().plan.custom)===JSON.stringify(last.next)?button60("undo","Undo adjustment · "+last.date):""}
  ${button60("body","Update measurements")}`,true)
@@ -2577,7 +2584,7 @@ function allRecords(){
   }
   return m;
 }
-function bestFor(nm,skip){let b=null;for(const p in S.logs)for(const w in S.logs[p])for(const d in S.logs[p][w])for(const n in S.logs[p][w][d]){if(n==="_note")continue;if(dispName(p,d,n)!==nm)continue;doneSets(S.logs[p][w][d][n]).forEach(s=>{if(s===skip)return;const kg=parseFloat(s.w),r=parseFloat(s.r);if(kg>0&&r>0){const e1=est1RM(kg,r);if(!b||e1>b.est)b={w:kg,r,est:e1};}});}return b;}
+function bestFor(nm,skip){let b=null;for(const p in S.logs)for(const w in S.logs[p])for(const d in S.logs[p][w])for(const n in S.logs[p][w][d]){if(n==="_note")continue;if(dispName(p,d,n)!==nm)continue;doneSets(S.logs[p][w][d][n]).forEach(s=>{if(s===skip||skip instanceof Set&&skip.has(s))return;const kg=parseFloat(s.w),r=parseFloat(s.r);if(kg>0&&r>0){const e1=est1RM(kg,r);if(!b||e1>b.est)b={w:kg,r,est:e1};}});}return b;}
 function historyFor(p,d,n){const out=[];for(let w=1;w<=p.weeks;w++){const en=peek(p.id,w,d,n);const t=topOf(en).w;if(t)out.push({w,top:t});}return out;}
 
 /* ================= ACTIVITY ================= */
@@ -3080,7 +3087,7 @@ function vProgress(){
   const act=activity();
   const core=coreDays(p).length;
   return `${topbar("Saga","Progress")}
-  <div class="stack saga50">${VP().ranks===false?"":evoCard()}${card61()}<h3 class="title41">Training record</h3>
+  <div class="stack saga50">${VP().ranks===false?"":evoCard()}${card61()}<h3 class="title41">Training record</h3>${bt17("trophy63","Trophy hall · Personal bests")}
 
    <div class="card">
      <div class="grid3"><div class="stat"><div class="tiny muted">Streak</div><div class="v num">${wk}<span class="small muted"> wk</span></div></div><div class="stat"><div class="tiny muted">Sessions</div><div class="v num">${comps.length}</div></div><div class="stat"><div class="tiny muted">Volume</div><div class="v num">${fv.v}<span class="small muted"> ${fv.u}</span></div></div></div>
@@ -3188,7 +3195,7 @@ function vSettings(){
   const nOK=typeof Notification!=="undefined";const perm=nOK?Notification.permission:"unsupported";
   const sp=S.spotify;
   return `${topbar("Settings","VIGR","goToday")}
-  <div class="stack settings50">${identity14()}<button id="flag20" hidden data-a="vrV20" data-task="update"></button><div class="grid2 x17">${btn20("changes","Bifröst · 6.2")}${btn20("preview","Replay opening")}</div>${realmRow16()}${vBtn("Vault","The Vault · Backup & transfer")}${vSettingsCard()}
+  <div class="stack settings50">${identity14()}<button id="flag20" hidden data-a="vrV20" data-task="update"></button><div class="grid2 x17">${btn20("changes","Bifröst · 6.3")}${btn20("preview","Replay opening")}</div>${realmRow16()}${vBtn("Vault","The Vault · Backup & transfer")}${vSettingsCard()}
    <div class="card"><label class="l">You</label>
      <div class="grid2"><div><label class="l tiny">Name</label><input class="f" autocomplete="given-name" placeholder="Your first name" value="${esc(PROF().name||"")}" data-in="prof" data-k="name"></div><div><label class="l tiny">Age</label><input class="f num" inputmode="numeric" value="${PROF().age}" data-in="prof" data-k="age"></div></div>
      <label class="l tiny" style="margin-top:10px">Sex</label><div class="seg">${[["m","Male"],["f","Female"]].map(([k,l])=>`<button class="${PROF().sex===k?"on":""}" data-a="profSex" data-s="${k}">${l}</button>`).join("")}</div>
@@ -6387,7 +6394,7 @@ function finishSession(dayId){
   if(p.id===R40&&!st.done)return toast("Log a working set before finishing");
   const key=`${p.id}|${w}|${dayId}`;let dur=S.active&&S.active.key===key?Math.round((Date.now()-S.active.start)/1000):null;if(dur&&dur>4*3600)dur=null;
   const prevSame=[...S.completions].reverse().find(c=>c.prog===p.id&&c.day===dayId&&c.volume>0);
-  const comp={id:uid(),date:new Date().toISOString(),prog:p.id,cyc:cycOf(p.id),week:w,day:dayId,volume:st.vol,dur,sets:st.done,total:st.total,prs:U.sessPRs.slice()};
+  const comp={id:uid(),date:new Date().toISOString(),prog:p.id,cyc:cycOf(p.id),week:w,day:dayId,volume:st.vol,dur,sets:st.done,total:st.total,prs:earned63(p,w,dayId)};
   if(S.active?.key===key&&S.active.raid17)comp.raid17=S.active.raid17;const before15=awards15();comp.muscles=vMuscles(comp);const rank=vRank().i;S.completions.push(comp);S.active=null;
   if(p.id===R40){
     comp.mode40=mode40(w,dayId);
@@ -6407,8 +6414,8 @@ function tickSet(n,i,rest,btn){
   if(s.done){
     const row=btn.closest(".setrow");row.querySelectorAll("input").forEach(inp=>{const k=inp.dataset.k;if(!s[k]&&inp.placeholder&&/^[0-9.]+$/.test(inp.placeholder))s[k]=inp.placeholder;});
     s.t=new Date().toISOString();vib(18);
-    if(e.u==="kg"){const kg=parseFloat(s.w),r=parseFloat(s.r);if(kg>0&&r>0){const nm=dispName(p.id,U.day,n);const best=bestFor(nm,s);const e1=est1RM(kg,r);
-      if(best&&e1>best.est+0.01){vSound("anvil");$("#app").classList.add("vpr");setTimeout(()=>$("#app").classList.remove("vpr"),1100);record14(nm,kg,r);U.sessPRs=U.sessPRs.filter(x=>x.name!==nm).concat([{name:nm,w:kg,r}]);}}}
+    if(e.u==="kg"){const kg=parseFloat(s.w),r=parseFloat(s.r);if(kg>0&&r>0){const nm=dispName(p.id,U.day,n);const best=bestFor(nm,new Set(doneSets(en)));const e1=est1RM(kg,r);
+      if(best&&e1>best.est+0.01&&doneSets(en).every(x=>x===s||!(+x.w>0&&+x.r>0)||e1>est1RM(+x.w,+x.r)+.01)){vSound("anvil");$("#app").classList.add("vpr");setTimeout(()=>$("#app").classList.remove("vpr"),1100);record14(nm,kg,r);U.sessPRs=U.sessPRs.filter(x=>x.name!==nm).concat([{name:nm,w:kg,r}]);}}}
     if(+rest>0)U.rest={end:Date.now()+rest*1000,total:+rest,n,i};
   }else{if(U.rest?.n===n&&U.rest.i===i)U.rest=null;delete s.t;vib(8);}
   save();render();
@@ -6877,19 +6884,103 @@ function odinPanel(){
  <details class="logic"><summary>How adjustments work</summary><p>Below 55 readiness, reduce fresh estimates. Otherwise hold increases for soreness of 4–5, energy of 1–2, or a drop of at least 30 minutes in average sleep alongside two or more training days out of the previous three. Scheduled deloads take priority. These are training rules based on your entries.</p></details>
  <div class="vbuttons">${vBtn("CheckToday","Check in")}${vBtn("Raven","The Raven")}</div>`)
 }
+
+function streak63(){
+ const weeks=new Set(S.completions.filter(c=>c.sets>0&&keyOf(c.date)<=todayKey()).map(c=>todayKey(weekStart(toDate(c.date)))));
+ let k=todayKey(weekStart(new Date())),n=0;
+ if(!weeks.has(k))k=shiftDay(k,-7);
+ while(weeks.has(k)){n++;k=shiftDay(k,-7)}
+ return n
+}
+function trend63(key){
+ const base=+S.origin61?.[key],last=data61(key,todayKey(),shiftDay(start40,1));
+ return base>0&&last?delta60(last.v-base,key==="kg"?" kg":" cm"):null
+}
+function brief63(){
+ const run=streak63(),cm=trend63("Waist"),kg=trend63("kg");
+ return `<div class="small muted">${run?plural(run,"consecutive training week"):""}${cm||kg?"<br>Since Day One · "+[cm?"Waist "+cm:"",kg?"Weight "+kg:""].filter(Boolean).join(" · "):""}</div>`
+}
+function plan63(row,p,day){
+ const {e,name,sg,wt,existing}=row,en=peek(p.id,W(p),day.id,e.n);
+ if(en?.form60==="pain"||sg?.label==="Review"&&!sg.w)return "Review "+name+" before loading";
+ const h=row.history[0];
+ let target=e.s+" × "+e.r;
+ if(!existing&&sg?.label==="Hold"&&h?.uniform&&h.top===wt&&h.form==="clean"&&h.rpe>0&&h.rpe<=8&&sg.why.startsWith("Build towards")&&!(p.id===R40&&choice60(W(p),day.id)?.hold)&&!odinSignals().hold){
+ const reps=h.reps.map(r=>Math.min(h.hi,r)),i=reps.indexOf(Math.min(...reps));
+ if(reps[i]<h.hi){reps[i]++;target=reps.join(" / ")+" reps"}
+ }
+ return name+" · "+(wt>0?wt+" kg · ":"")+target
+}
+function next63(p,w,day,e,en,sets,last,min,max,cue){
+ const check=p.id===R40?choice60(w,day):null;
+ if(niggleFor(dispName(p.id,day,e.n))||check?.flags?.includes(e.n)||en.form60==="pain")return "Review this lift. Skip painful movements.";
+ if(en.form60==="rough"||!last||sets.length>=e.s||e.u!=="kg"||!/^(\d+)(\s*[-–]\s*\d+)?$/.test(String(e.r).trim()))return cue;
+ const kg=+last.w,r=+last.r;
+ if(!(kg>0&&r>0))return "Check the weight and reps on the last set.";
+ const sig=odinSignals();
+ if(r<min||+en.rpe>=9||+en.rpe>0&&p.id===R40&&+en.rpe>10-effort40(w))return "Rest fully. Reduce the load or end this lift if form slips.";
+ if(check?.easy||isDeload(p,w)||sig.ease)return "Keep it easy. Leave at least four reps in reserve.";
+ const reps=check?.hold||sig.hold?Math.min(max,r):Math.min(max,r+1);
+ return "Next · "+kg+" kg × "+reps+" if controlled. "+(r>=max?"Hold weight. Review progression next time.":"Keep "+(p.id===R40?effort40(w):2)+" reps in reserve.")
+}
+function fuel63(r){
+ const count=x=>[new Set(x.weight.map(y=>y.date)).size,x.waist.length,x.foods.length];
+ const a=count(r.a),b=count(r.b);
+ return block60("Weekly check",["Weigh-in days","Waist readings","Days with food logs"].map((n,i)=>row17(n,a[i]+" → "+b[i]+" · need "+[4,1,6][i]+" each")).join("")+row17("Lifts at matched reps",r.lifts.length+" · need 1")+"<p>Two seven-day periods ending yesterday. Check that food days include all meals. Changes need your approval.</p>")
+}
+function dashboard63(){
+ const list=sessions61(todayKey()),{rows}=lifts61(list),improved=rows.filter(x=>x.best.w>x.base.w||x.best.r>x.base.r);
+ return block60("Ragnarök · Week "+W(P40)+" / 52",`<p>${phase40(W(P40)).name} · ${list.length} / 260 sessions since Day One</p>
+ ${row17("Weight",trend63("kg")||"—") + row17("Waist",trend63("Waist")||"—")}
+ ${row17("Week-one lifts improved",rows.length?improved.length+" / "+rows.length:"—")}
+ ${improved.slice(0,3).map(x=>row17(esc(x.name),gain61(x))).join("")}
+ <small>Changes from Day One. Lifts must match or beat baseline reps.</small>${button61("open","Transformation timeline")}`)
+}
+function trophies63(){
+ const groups=new Map();
+ for(const c of [...S.completions].sort((a,b)=>+toDate(b.date)-toDate(a.date))){
+ for(const pr of c.prs||[]){
+ if(!(pr.w>0&&pr.r>0))continue;
+ if(!groups.has(pr.name))groups.set(pr.name,[]);
+ groups.get(pr.name).push({date:keyOf(c.date),w:+pr.w,r:+pr.r})
+ }}
+ const entries=[...groups].map(([name,items])=>`<details class="card c60"><summary><b>${esc(name)}</b> · ${items.length}</summary>${items.map(x=>row17(date40(x.date),x.w+" kg × "+x.r)).join("")}</details>`);
+ vPanel("Trophy hall",`<div class="stack"><div class="hero17"><small>PERSONAL BESTS</small><h2>${plural([...groups.values()].reduce((n,v)=>n+v.length,0),"record")}</h2>Across ${plural(groups.size,"lift")}</div><p>Beat a previous estimated one-rep max and finish the workout to save a trophy. Tap a lift for its history.</p>${entries.join("")}</div>`,true)
+}
+function earned63(p,w,day){
+ const earned=[];
+ for(const g of sessionFor(p,day,w))for(const e of g.ex){
+ if(e.u!=="kg")continue;
+ const sets=doneSets(peek(p.id,w,day,e.n)).filter(s=>+s.w>0&&+s.r>0);
+ if(!sets.length)continue;
+ const name=dispName(p.id,day,e.n),best=sets.reduce((a,b)=>est1RM(+a.w,+a.r)>=est1RM(+b.w,+b.r)?a:b);
+ const old=bestFor(name,new Set(sets));
+ if(old&&est1RM(+best.w,+best.r)>old.est+.01)earned.push({name,w:+best.w,r:+best.r})
+ }
+ return earned
+}
+function greeting63(){
+ const p=P(),{next,off}=dayPlan(p),name=niceName(PROF().name||""),hr=new Date().getHours();
+ const hello="Good "+(hr<12?"morning":hr<18?"afternoon":"evening")+(name?", "+name:"")+". ";
+ if(off)return hello+(off==="rest"?"Rest day.":"Recovery day.");
+ if(!next)return hello+(p.id===R40&&paused40(p)?"Your plan is paused.":"Week complete.");
+ const row=smithRows(p,next,odinSignals())[0];
+ return hello+next.name+(row?" · "+plan63(row,p,next):"")
+}
+
 function vRaven(){
  const p=P(),a=odinSignals(),{off,next,current}=dayPlan(p),day=off?null:next,rows=smithRows(p,day,a);
  const [title,why]=odinText(a,p),hr=new Date().getHours(),name=niceName(PROF().name||"");
  const sets=a.week.reduce((sum,c)=>sum+(+c.sets||0),0),prs=a.week.flatMap(c=>c.prs||[]);
- const change=rows.find(r=>r.sg?.flat&&r.sg.label==="Hold"&&!r.existing)||rows.find(r=>r.sg&&r.sg.label==="Increase"&&!r.existing)||rows.find(r=>r.sg||r.wt>0);
+ const change=rows.find(r=>r.sg?.label==="Review"&&!r.sg.w)||rows.find(r=>r.sg?.flat&&r.sg.label==="Hold"&&!r.existing)||rows.find(r=>r.sg&&r.sg.label==="Increase"&&!r.existing)||rows.find(r=>r.sg||r.wt>0);
  const heading=off?off==="rest"?"Rest day":"Recovery day":day?day.name:"Week complete";
  const brief=off?"Your calendar has a "+off+" day scheduled. The next workout can wait.":!day?"All scheduled sessions are complete. Review your week in Odin’s Eye.":current?"Your session is in progress. Resume where you left off.":why;
- vPanel("The Raven",`<div class="ravenBrief"><div class="tiny">${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"})}</div><h2 class="greeting211">Good ${hr<12?"morning":hr<18?"afternoon":"evening"}${name?", "+esc(name):""}</h2><div class="small">This week · ${a.week.length} workout${a.week.length===1?"":"s"} · ${sets} sets</div></div>
+ vPanel("The Raven",`<div class="ravenBrief"><div class="tiny">${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"})}</div><h2 class="greeting211">Good ${hr<12?"morning":hr<18?"afternoon":"evening"}${name?", "+esc(name):""}</h2><div class="small">This week · ${a.week.length} workout${a.week.length===1?"":"s"} · ${plural(sets,"set")}</div>${brief63()}</div>
  ${vBtn("Raven","Ask Huginn")}${command20()}<div class="card ravenDay"><div class="tiny">${current?"In progress":off?"Scheduled":day?"Up next":"This week"}</div><h2>${esc(heading)}</h2><p>${brief}</p>
- ${change?`<div class="liftTip"><b>${esc(change.name)} · ${change.wt>0?change.wt+" kg":"Set your weight"}</b><div class="small muted">${change.existing?"Saved session · Review your working weight in Coach.":esc(change.sg?.why||"")}</div></div>`:rows.length?"<p class='small muted'>Log your working weights and reps to start tracking progression.</p>":""}
+ ${change?`<div class="liftTip"><b>${esc(plan63(change,p,day))}</b><div class="small muted">${change.existing?"Saved session · Review your working weight in Coach.":esc(change.sg?.why||"")}</div></div>`:rows.length?"<p class='small muted'>Log your working weights and reps to start tracking progression.</p>":""}
  ${day?vBtn("RavenStart",current?"Resume workout":"Start workout"):vBtn("Eye","See this week")}</div>
  <button data-a="vrOdin" class="card row odinCard">${vWheel(a.rd)}<div><div class="tiny">Odin’s Intelligence</div><b>${title}</b><div class="small muted">${ravenTrend(a)}</div></div>›</button>
- ${bt17("mimir","Mímir · Weekly coaching")}${ravenProgress(rows)}${prs.length?`<div class="small">Latest record this week · ${esc(prs.at(-1).name)} · ${+prs.at(-1).w} kg × ${+prs.at(-1).r}</div>`:""}
+ ${button60("food","Weekly nutrition check") }${button60("body","Physique dashboard")}${bt17("mimir","Mímir · Weekly coaching")}${ravenProgress(rows)}${prs.length?`<div class="small">Latest record this week · ${esc(prs.at(-1).name)} · ${+prs.at(-1).w} kg × ${+prs.at(-1).r}</div>`:""}
  <div class="vbuttons">${vBtn("CheckToday","Check in")}${vBtn("Smith","The Blacksmith")}</div>`)
 }
 function dailyAdvice(){
@@ -7008,7 +7099,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">VIGR · 6.2.0</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">VIGR · 6.3.0</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -7112,15 +7203,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Great Hall",i)}</div>`:""}).join("");
  panel17("Monthly trials",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Warrior gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=42;
+const build20=43;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 6.2.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 6.3.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("6.3 · Huginn","Tap the raven for lifting targets and Day One trends. Coach guides the next set. Review your physique and weekly nutrition or open the Trophy hall in Saga.")}
  ${box17("6.2 · Training portraits","Workout titles use the Great Hall runes. Midgard now pairs each Ragnarök session with its own training portrait in the Great Hall and Forge.")}
  ${box17("6.1 · Day One","Open Saga to record your 28 December baseline. Compare your measurements and week-one lifts at four milestones. Confirm your backup after saving it in Files.")}
  ${box17("6.0 · Adaptive coaching","Tap Start workout in Ragnarök for an optional check-in. Set increments and record technique in Coach. Find weekly, nutrition and four-week reviews in Saga. Calculations stay on this device.")}
@@ -7149,7 +7241,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("VIGR 6.2.0 is current")
+ }else if(manual)toast("VIGR 6.3.0 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
@@ -7575,7 +7667,7 @@ function apply14(i){
 function record14(n,w,r){
  document.getElementById("pb14")?.remove();
  const box=document.createElement("div");box.id="pb14";box.setAttribute("role","status");
- box.innerHTML=`<img src="icon-192.png" alt=""><div><div class="tiny">Personal best</div><b>${esc(n)}</b><div>${+w} kg × ${+r}</div></div>`;document.body.append(box);setTimeout(()=>box.remove(),2700);vib([20,50,30])
+ box.innerHTML=`<img src="axes.webp" alt=""><div><div class="tiny">Personal best</div><b>${esc(n)}</b><div>${+w} kg × ${+r}</div></div>`;document.body.append(box);setTimeout(()=>box.remove(),2700);vib([20,50,30])
 }
 function vault14(){
  vPanel("The Vault",`<div class="card od14"><div class="tiny">Move to another device</div><p>Save your file in Files, transfer it privately, then open The Vault on your new phone and import it.</p><small>Includes logs, profile, settings and progress photos. The file is unencrypted. Spotify sign-in stays on this device.</small></div>
@@ -7956,6 +8048,7 @@ function live17(p,w,day,e,en,pv){
  const delta=old?.done&&+old.r&&+last.r&&(+old.w||0)===(+last.w||0)?+last.r-old.r:null;
  const compare=last?label(last)+(old?.done?" vs "+label(old):"")+(delta!==null?" · "+(delta>0?"+":"")+delta+" reps":""):"Aim for "+e.r;
  let cue=en.form60==="pain"||p.id===R40&&choice60(w,day)?.flags?.includes(e.n)?"Skip painful movements. Review a comfortable alternative.":en.form60==="rough"?"Reduce the load or stop if technique slips.":p.id===R40&&choice60(w,day)?.easy?"Leave four clean reps in reserve.":!min?"Follow the target and stay in control.":sets.length>=e.s?"Complete":isDeload(p,w)?"Keep it easy this week.":!last?(p.id===R40?"Leave "+effort40(w)+" clean reps in reserve.":"Leave two good reps in reserve."):+en.rpe>=9||+last.r<min?"Rest fully. Ease the load or stop if form slips.":+last.r>=max?"Repeat with control. Keep weight steady.":"Try "+Math.min(max,+last.r+1)+" reps if form allows.";
+ cue=next63(p,w,day,e,en,sets,last,min,max,cue);
  return `<div class="coach17"><small>${esc(compare)}</small><div>${esc(cue)}</div></div>`
 }
 function comps17(a,b=todayKey()){return S.completions.filter(c=>c.sets>0&&keyOf(c.date)>=a&&keyOf(c.date)<=b)}
@@ -8115,6 +8208,7 @@ function eat17(){
 function act17(d){
  const v=d.val,p=P();
  switch(d.task){
+ case "trophy63":trophies63();break;
  case "guide":guide17();break;
  case "raid":panel17("Raid mode","<p>Choose a time budget for this session only. Prioritises the first groups and keeps entered sets. Estimates include five minutes to warm up. Take more time as needed.</p>"+(S.active?.key!==[p.id,W(p),U.day].join("|")||isSessionDone(p.id,W(p),U.day)?"Open an unfinished workout first.":'<div class="grid2">'+[20,30,45,0].map(m=>bt17("limit",m?m+" min":"Full session",m)).join("")+"</div>"));break;
  case "limit":if(S.active){S.active.raid17=+v;save();closeModal();U.step=0;U.mode="overview";render();window.scrollTo(0,0)}break;
@@ -8188,7 +8282,7 @@ function show(content="",prompt="Ask or log something…",value=""){
  <div class="hHead"><img src="raven.webp" alt=""><div><h2>Huginn</h2><span>VIGR · Local commands</span></div><button class="del" data-a="modalClose" aria-label="Close">×</button></div>
  <div class="hTools">${active20()?btn("start","Commands"):btn("brief","Daily briefing")}${btn("help","Examples")}${btn("cloud","AI chat")}</div>
  ${!home&&last?`<div class="hUser">${esc(last)}</div>`:""}
- ${home?msg(active20()?"What would you like to log?":"What can I help you with?")+chips(examples):content}
+ ${home?msg(active20()?"What would you like to log?":greeting63())+chips(examples):content}
  ${undo&&undo.owner===S?`<div class="hUndo"><span>${esc(undo.label)}</span>${btn("undo","Undo")}</div>`:""}
  <form id="hAsk" class="hAsk"><input class="f" aria-label="Message Huginn" maxlength="350" enterkeyhint="send" placeholder="${esc(prompt)}" value="${esc(value)}" autocomplete="off">
  ${speech?`<button type="button" data-a="vrH21" data-h="mic" aria-label="Dictate" class="hMic">${mic}</button>`:""}
