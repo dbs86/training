@@ -1456,6 +1456,13 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--accent-text);
  #overlay:has(.journey61) h3{margin-top:18px;break-after:avoid}
  #overlay:has(.journey61) .banner40{min-height:0!important}
 }
+</style><style>
+#app .hall3 .hHero .vrportrait[style*="day62-"]{top:calc(env(safe-area-inset-top) + 8cqh);mask:linear-gradient(transparent,#000 10%)}
+#app .hall3 .hHero h2.runes62{font-family:Stave,Inter,sans-serif;font-weight:400;letter-spacing:.065em;text-transform:uppercase;line-height:1.12;-webkit-text-stroke:.45px;text-shadow:0 2px 10px #000a}
+.runes62 span{position:relative}
+.runes62 span:after{content:"";position:absolute;left:45%;top:-.05em;width:.07em;height:.07em;background:currentColor;transform:rotate(45deg)}
+.runes62 .dots62:after{margin-left:-.1em;box-shadow:.135em -.135em currentColor}
+.runes62 .acute62:after{height:.15em;top:-.12em}
 </style></head>
 <body>
 <div id="app"></div>
@@ -2727,7 +2734,7 @@ function vToday(){
   const fa=S.fast.active;const rd=dailyAdvice();const T=targets();const ft=totals(dayEntries(tk));
   const notice=hasOld()&&!S.oldImported&&!S.oldDismissed?`<div class="notice slim"><span class="ell" style="flex:1"><b>Bring over your old app's data</b></span><button class="btn sm" data-a="oldImport">Import</button><button class="del" data-a="oldDismiss" aria-label="Dismiss">×</button></div>`
     :showCi?`<div class="notice slim tap" data-a="coach60" data-op="week"><span class="ni">${ic("cal",15)}</span><span class="ell" style="flex:1"><b>War Council</b> <span class="muted">· ${esc(ci.tips[0].t)}</span></span><button class="del" data-a="ciDismiss" aria-label="Dismiss">×</button></div>`:backupDue()?backupNotice():"";
-  const pic=p.id===R40&&next?.id==="thor"&&!off&&realm16()==="midgard"&&!Number.isInteger(VP().equip20)?pic40(w):Number.isInteger(VP().equip20)&&trials20[VP().equip20] ? "reward-"+trials20[VP().equip20][2]+".webp" : vImage(next,off);
+  const pic=Number.isInteger(VP().equip20)&&trials20[VP().equip20] ? "reward-"+trials20[VP().equip20][2]+".webp" : portrait62(p,next,off);
   const name=niceName(PROF().name||"");
   return `<div class="today hall3">
   <section class="hHero">
@@ -2742,7 +2749,7 @@ function vToday(){
     ${notice}
     <div class="hSpace"></div>
     <div class="hCode ${p.id===R40?"r40":""}">${p.id===R40?`Ragnarök  /  Week ${String(w).padStart(2,"0")}`:`${esc(vCode(p))} &nbsp; / &nbsp; ${weekLabel(p,w)}`}</div>
-    <h2 data-fit>${off?off==="rest"?"Rest day":"Recovery":next?esc(next.name):paused40(p)?"Paused":p.id===R40&&w===52?"Complete":"Week complete"}</h2>
+    <h2 data-fit ${!off&&next?`class="runes62" aria-label="${esc(next.name)}"`:""}>${off?off==="rest"?"Rest day":"Recovery":next?esc(next.name).replace(/ö/gi,'<span class="dots62">O</span>').replace(/ý/gi,'<span class="acute62">Y</span>'):paused40(p)?"Paused":p.id===R40&&w===52?"Complete":"Week complete"}</h2>
     <div class="hFocus ell">${off?"Scheduled · "+fmtDate(tk):next?esc(next.sub||"")+(p.id===R40?"  ·  "+mode40(w,next.id)+" min":""):paused40(p)?"Your week is saved":"All sessions logged"}</div>
     <button class="hStart begin" ${off?'data-a="go" data-v="recover"':next?`data-a="openDay" data-d="${esc(next.id)}"`:'data-a="go" data-v="train"'}><span>${off?"Sanctuary":next?(current?"Resume workout":"Start workout"):paused40(p)?"Open Forge":"Review week"}</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="hWeek"><div>${core.map(d=>`<i class="${isSessionDone(p.id,w,d.id)?"complete":next===d&&!off?"next":""}"></i>`).join("")}</div><span>${doneN} of ${core.length} sessions</span></div>
@@ -2785,7 +2792,7 @@ function vTrain(){
    <div class="rail41"><h3>This week</h3>${p.id===R40?'<button data-a="go" data-v="programmes">Programme library &nbsp;›</button>':vBtn("Calendar","Calendar")}</div>
    <div class="lineup41">
    ${p.days.map((d,i)=>{const dn=isSessionDone(p.id,w,d.id);const n=sessionFor(p,d.id,w).reduce((a,g)=>a+g.ex.length,0);const ld=lastDone(p.id,d.id);
-     return `<button type="button" class="card tap day ${!paused40(p)&&!dn&&dayPlan(p).next===d?"upnext":""} ${dn?"done":""}" data-a="openDay" data-d="${d.id}"><img class="vthumb" src="${p.id===R40&&d.id==="thor"&&realm16()==="midgard"?pic40(w):vImage(d)}" alt=""><div style="flex:1;min-width:0"><div class="row between"><h3 class="ell">${esc(d.name)}</h3>${d.optional?`<span class="pill">Optional</span>`:dn?`<span class="pill ok">Done</span>`:ld?`<span class="small muted">${fmtShort(ld)}</span>`:""}</div><div class="small muted ell">${esc(d.sub||"")} · ${n} exercises</div></div></button>`;}).join("")}
+     return `<button type="button" class="card tap day ${!paused40(p)&&!dn&&dayPlan(p).next===d?"upnext":""} ${dn?"done":""}" data-a="openDay" data-d="${d.id}"><img class="vthumb" src="${portrait62(p,d)}" alt=""><div style="flex:1;min-width:0"><div class="row between"><h3 class="ell">${esc(d.name)}</h3>${d.optional?`<span class="pill">Optional</span>`:dn?`<span class="pill ok">Done</span>`:ld?`<span class="small muted">${fmtShort(ld)}</span>`:""}</div><div class="small muted ell">${esc(d.sub||"")} · ${n} exercises</div></div></button>`;}).join("")}
    </div>
    ${p.id===R40?"":`<button class="btn ghost" data-a="pickProg" data-p="${R40}">${S.progWeek[R40]?"Resume":"Start"} Ragnarök</button>`}
    <h3 class="title41">Training tools</h3>
@@ -3181,7 +3188,7 @@ function vSettings(){
   const nOK=typeof Notification!=="undefined";const perm=nOK?Notification.permission:"unsupported";
   const sp=S.spotify;
   return `${topbar("Settings","VIGR","goToday")}
-  <div class="stack settings50">${identity14()}<button id="flag20" hidden data-a="vrV20" data-task="update"></button><div class="grid2 x17">${btn20("changes","Bifröst · 6.1")}${btn20("preview","Replay opening")}</div>${realmRow16()}${vBtn("Vault","The Vault · Backup & transfer")}${vSettingsCard()}
+  <div class="stack settings50">${identity14()}<button id="flag20" hidden data-a="vrV20" data-task="update"></button><div class="grid2 x17">${btn20("changes","Bifröst · 6.2")}${btn20("preview","Replay opening")}</div>${realmRow16()}${vBtn("Vault","The Vault · Backup & transfer")}${vSettingsCard()}
    <div class="card"><label class="l">You</label>
      <div class="grid2"><div><label class="l tiny">Name</label><input class="f" autocomplete="given-name" placeholder="Your first name" value="${esc(PROF().name||"")}" data-in="prof" data-k="name"></div><div><label class="l tiny">Age</label><input class="f num" inputmode="numeric" value="${PROF().age}" data-in="prof" data-k="age"></div></div>
      <label class="l tiny" style="margin-top:10px">Sex</label><div class="seg">${[["m","Male"],["f","Female"]].map(([k,l])=>`<button class="${PROF().sex===k?"on":""}" data-a="profSex" data-s="${k}">${l}</button>`).join("")}</div>
@@ -6590,6 +6597,12 @@ function VP(){return S.vigr ||= {}}
 function vNames(){return {pplx1:"The Berserker",tactical:"The Raider",seal:"The Drengr",arnold:"The Titan",cena:"The Warlord",sculpt:"The Valkyrie"}}
 function vCode(p){return baseProg(p.id).name.replace(/^DBS /,"")}
 function vAlias(p){return Object.hasOwn(vNames(),p.id)?{...p,name:vNames()[p.id],sub:vCode(p)+" · "+p.sub}:p}
+function portrait62(p,d,off){
+ if(!PRIVATE_ART||!d||off||realm16()!=="midgard")return vImage(d,off);
+ const index=p.id===R40?({thor:0,jorm:1,surtr:2,fenrir:3,tyr:4})[d.id]:
+ ({push:2,pull:3,legs:1,conditioning:5,arms:0,full:4})[originalImage16(d).split(".")[0]];
+ return Number.isInteger(index)?`day62-${index}.webp`:vImage(d);
+}
 function originalImage16(d,off){
  if(!PRIVATE_ART)return "ship.webp";
  if(d?.id&&!off){
@@ -6974,7 +6987,7 @@ function weather152(sky){
 }
 
 function skyFor(pic){
- const sky=({muspelheim:"embers",asgard:"aurora",niflheim:"blizzard"})[realm16()]||({push:"snow",pull:"snow",legs:"blizzard",arms:"embers",full:"blizzard",conditioning:"rain",rest:"embers",recovery:"aurora",ship:"rain"})[pic.split(".")[0]]||"snow";
+ const sky=({muspelheim:"embers",asgard:"aurora",niflheim:"blizzard"})[realm16()]||({"day62-0":"snow","day62-1":"blizzard","day62-2":"embers","day62-3":"snow","day62-4":"blizzard","day62-5":"rain",push:"snow",pull:"snow",legs:"blizzard",arms:"embers",full:"blizzard",conditioning:"rain",rest:"embers",recovery:"aurora",ship:"rain"})[pic.split(".")[0]]||"snow";
  return `<div class="vrportrait" data-sky="${sky}" style="background-image:url(${pic})"><span aria-hidden="true" class="atmos">${weather152(sky)}</span></div>`
 }
 function warHorn(){
@@ -6995,7 +7008,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">VIGR · 6.1.0</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">VIGR · 6.2.0</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -7099,15 +7112,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Great Hall",i)}</div>`:""}).join("");
  panel17("Monthly trials",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Warrior gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=41;
+const build20=42;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 6.1.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 6.2.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("6.2 · Training portraits","Workout titles use the Great Hall runes. Midgard now pairs each Ragnarök session with its own training portrait in the Great Hall and Forge.")}
  ${box17("6.1 · Day One","Open Saga to record your 28 December baseline. Compare your measurements and week-one lifts at four milestones. Confirm your backup after saving it in Files.")}
  ${box17("6.0 · Adaptive coaching","Tap Start workout in Ragnarök for an optional check-in. Set increments and record technique in Coach. Find weekly, nutrition and four-week reviews in Saga. Calculations stay on this device.")}
  ${box17("5.0 · VIGR","A redesigned Great Hall, lighter navigation, a daily nutrition dial and seven days of training at a glance in Saga. Your programmes and logs stay on this device.")}
@@ -7135,7 +7149,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("VIGR 6.1.0 is current")
+ }else if(manual)toast("VIGR 6.2.0 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
