@@ -1470,6 +1470,9 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--accent-text);
 #pb14:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 37%,#bdf0ff38,transparent 63%);animation:forge63 1.45s ease-out both}
 @keyframes forge63{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 }
+</style><style>
+#exit64,#save64{position:fixed;left:50%;transform:translateX(-50%);z-index:2147483646;top:env(safe-area-inset-top);font:700 12px/1.25 Inter,sans-serif;padding:6px 13px;border:0;border-radius:0 0 12px 12px;background:#f6cd88;color:#14202a;white-space:nowrap}
+#save64{background:#ffcdba;white-space:normal;width:min(76%,380px)}
 </style></head>
 <body>
 <div id="app"></div>
@@ -2451,13 +2454,47 @@ const weekStart=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate(
 
 /* ================= STORE ================= */
 const KEY="dbspplx_v2";
+const practice64=new URLSearchParams(location.search).get("rehearse")==="64";
+if(practice64){
+ history.replaceState(null,"",location.pathname);
+ const exit=document.createElement("button");
+ exit.id="exit64";exit.textContent="Practice · Not saved · Exit ×";
+ exit.onclick=()=>location.replace(location.pathname);
+ document.body.append(exit);
+}
+let stored64=null,blocked64=false,unreadable64=false;
+function warn64(message){
+ let b=document.getElementById("save64");
+ if(!b){b=document.createElement("button");b.id="save64";document.body.append(b)}
+ if(unreadable64){b.textContent="Storage unreadable · Open The Vault";b.onclick=vault14;return}
+ b.textContent=message+" · Save a copy";
+ b.onclick=()=>export20(false)
+}
+function check64(){
+ if(practice64)return;
+ vPanel("Training check",`<div class="card c60"><h3>${esc(P().name)} · Week ${W()}</h3>
+ <p>${S.active?"Your current session is saved separately.":S.prog!==R40?"Select Ragnarök in Forge for the 52-week plan.":paused40(P40)?"Programme paused. Resume in Forge.":count40(P40,W())+" of 5 sessions logged this week."}</p>
+ <p id="cache14">Checking offline files…</p>
+ <p id="storage64">Checking storage…</p>
+ <p>${S.origin61?"Day One baseline recorded.":"Record your starting measurements in Saga on Day One."}</p>
+ <p>${S.lastBackup?"Last backup confirmed "+fmtDate(keyOf(S.lastBackup))+".":"No backup confirmed yet."}</p>${vBtn("Vault","The Vault · Backup & transfer")}</div>
+ <div class="card c60"><h3>Rehearse Thor</h3><p>Try Week 1 from a clean practice profile. Log a set, test the timer and finish the session. Exit or reload to discard practice and return to your own data.</p>
+ <button class="btn block" data-a="practice64">Start practice</button></div>`,true);
+ try{
+ const k=KEY+"-check";localStorage.setItem(k,"ok");const ok=localStorage.getItem(k)==="ok";localStorage.removeItem(k);
+ if(!ok||blocked64||localStorage.getItem(KEY)!==stored64)throw Error();
+ $("#storage64").textContent="Local storage writable. Keep a weekly backup in Files."
+ }catch{$("#storage64").textContent="Storage check failed. Save a backup before continuing."}
+ offline14()
+}
 const DEF={v:3,edition:1,theme:"dark",style:"dbs",accent:null,font:"dbs",unit:"kg",height:178,targetKg:84,targetBf:12,
   prog:R40,progWeek:{[R40]:1,pplx1:1},logs:{},completions:[],swaps:{},customProgs:[],active:null,
   yoga:{},cardio:[],stretch:[],body:[],fast:{active:null,goal:16,history:[]},fastView:"elapsed",
   checkinSeen:"",notif:false,spotify:{clientId:"",tokens:null},oldImported:false,oldDismissed:false};
 let S;
-try{S=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){S=null;}
+try{if(!practice64)stored64=localStorage.getItem(KEY);S=JSON.parse(stored64||"null");}catch(e){S=null;blocked64=true;unreadable64=true;setTimeout(()=>warn64("Storage unreadable. Open The Vault"),500)}
 S=upgrade(S);
+if(practice64)S.profile={asked:true,name:""};
 function upgrade(o){try{if(arguments[0]&&arguments[0].prog==="dbs2027"){const o=arguments[0];o.prog="dbs666";o.progWeek=o.progWeek||{};o.progWeek.dbs666=Math.min(6,o.progWeek.dbs2027||1);if(o.logs&&o.logs.dbs2027){o.logs.dbs666=o.logs.dbs2027;delete o.logs.dbs2027;}(o.completions||[]).forEach(c=>{if(c.prog==="dbs2027")c.prog="dbs666";});}}catch(e){}
   if(!o||typeof o!=="object")return JSON.parse(JSON.stringify(DEF));
   if(o.v===2||!o.v){ // first build of the new app: logs were keyed by week only, all for v2
@@ -2477,7 +2514,11 @@ function upgrade(o){try{if(arguments[0]&&arguments[0].prog==="dbs2027"){const o=
   n.fast=Object.assign({},DEF.fast,o.fast||{});n.spotify=Object.assign({},DEF.spotify,o.spotify||{});
   return n;
 }
-let saveWarned=0;function backupData(){return {...S,spotify:{...S.spotify,tokens:null}}}function save(){try{if(trackMeals15.ready)trackMeals15();delete S.logs["[object Object]"];localStorage.setItem(KEY,JSON.stringify(S));vQueue();}catch(e){if(U.busy14)throw e;if(!saveWarned||Date.now()-saveWarned>6e4){saveWarned=Date.now();setTimeout(()=>{try{toast("⚠ Couldn't save: phone storage is full. Back up in Settings now.");}catch(_){}},600);}}}
+let saveWarned=0;function backupData(){return {...S,spotify:{...S.spotify,tokens:null}}}function save(){if(practice64)return;try{if(trackMeals15.ready)trackMeals15();delete S.logs["[object Object]"];if((blocked64&&!(unreadable64&&U.busy14))||localStorage.getItem(KEY)!==stored64){
+ if(!U.busy14){blocked64=true;clearTimeout(vQueue.timer);warn64("Unsaved · Data changed elsewhere. Reload after backup");return}
+ throw Error("Storage conflict")
+}
+const next64=JSON.stringify(S);localStorage.setItem(KEY,next64);stored64=next64;blocked64=unreadable64=false;document.getElementById("save64")?.remove();vQueue();}catch(e){if(U.busy14)throw e;warn64("Unsaved · Check phone storage");if(!saveWarned||Date.now()-saveWarned>6e4){saveWarned=Date.now();setTimeout(()=>{try{toast("⚠ Couldn't save: phone storage is full. Back up in Settings now.");}catch(_){}},600);}}}
 const U={view:"today",day:null,step:0,mode:"coach",rest:null,yoga:null,modal:null,yogaPick:null,logTab:"cardio",sheet:null,summary:null,sessPRs:[],track:null};
 save();
 
@@ -3195,7 +3236,7 @@ function vSettings(){
   const nOK=typeof Notification!=="undefined";const perm=nOK?Notification.permission:"unsupported";
   const sp=S.spotify;
   return `${topbar("Settings","VIGR","goToday")}
-  <div class="stack settings50">${identity14()}<button id="flag20" hidden data-a="vrV20" data-task="update"></button><div class="grid2 x17">${btn20("changes","Bifröst · 6.3")}${btn20("preview","Replay opening")}</div>${realmRow16()}${vBtn("Vault","The Vault · Backup & transfer")}${vSettingsCard()}
+  <div class="stack settings50">${identity14()}${practice64?"":'<button class="btn ghost" data-a="check64">Training check &amp; practice</button>'}<button id="flag20" hidden data-a="vrV20" data-task="update"></button><div class="grid2 x17">${btn20("changes","Bifröst · 6.4")}${btn20("preview","Replay opening")}</div>${realmRow16()}${vBtn("Vault","The Vault · Backup & transfer")}${vSettingsCard()}
    <div class="card"><label class="l">You</label>
      <div class="grid2"><div><label class="l tiny">Name</label><input class="f" autocomplete="given-name" placeholder="Your first name" value="${esc(PROF().name||"")}" data-in="prof" data-k="name"></div><div><label class="l tiny">Age</label><input class="f num" inputmode="numeric" value="${PROF().age}" data-in="prof" data-k="age"></div></div>
      <label class="l tiny" style="margin-top:10px">Sex</label><div class="seg">${[["m","Male"],["f","Female"]].map(([k,l])=>`<button class="${PROF().sex===k?"on":""}" data-a="profSex" data-s="${k}">${l}</button>`).join("")}</div>
@@ -5073,7 +5114,7 @@ function keyNumbersCard(){
 
 /* ---- progress photos (IndexedDB) ---- */
 let idb=null;
-function db(){return new Promise((res,rej)=>{if(idb)return res(idb);try{const q=indexedDB.open("dbspplx_photos",1);q.onupgradeneeded=()=>q.result.createObjectStore("p",{keyPath:"id"});q.onsuccess=()=>{idb=q.result;res(idb);};q.onerror=()=>rej(q.error);}catch(e){rej(e);}});}
+function db(){if(practice64)return Promise.reject(Error("Practice"));return new Promise((res,rej)=>{if(idb)return res(idb);try{const q=indexedDB.open("dbspplx_photos",1);q.onupgradeneeded=()=>q.result.createObjectStore("p",{keyPath:"id"});q.onsuccess=()=>{idb=q.result;res(idb);};q.onerror=()=>rej(q.error);}catch(e){rej(e);}});}
 async function photoAll(){const d=await db();return new Promise((res,rej)=>{const t=d.transaction("p").objectStore("p").getAll();t.onsuccess=()=>res(t.result||[]);t.onerror=()=>rej(t.error);});}
 async function photoPut(o){const d=await db();return new Promise((res,rej)=>{const t=d.transaction("p","readwrite");t.objectStore("p").put(o);t.oncomplete=res;t.onerror=()=>rej(t.error);});}
 async function photoDel(id){const d=await db();return new Promise((res,rej)=>{const t=d.transaction("p","readwrite");t.objectStore("p").delete(id);t.oncomplete=res;t.onerror=()=>rej(t.error);});}
@@ -5157,7 +5198,7 @@ const MX=()=>{S.more=S.more||{};const m=S.more;m.tests=m.tests||[];m.bloods=m.bl
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 const markBackup=()=>{S.lastBackup=Date.now();delete S.backupSnooze;save();};
 function hasRealData(){return !!S.origin61||sites13.some(x=>measures13(x).length)||FD().entries.length>0||Object.keys(RECD().days).length>0||Object.values(S.logs).some(weeks=>Object.values(weeks||{}).some(days=>Object.values(days||{}).some(day=>Object.values(day||{}).some(entry=>entry?.note||entry?.sets?.some?.(x=>x?.done||x?.r||x?.w)))))||(S.completions||[]).length>0||(S.body||[]).length>0||Object.keys(S.yoga||{}).length>2;}
-function backupDue(){if(!hasRealData())return false;if(S.backupSnooze&&Date.now()<S.backupSnooze)return false;return !S.lastBackup||S.originChanged61>S.lastBackup||Date.now()-S.lastBackup>=7*864e5;}
+function backupDue(){if(practice64)return false;if(!hasRealData())return false;if(S.backupSnooze&&Date.now()<S.backupSnooze)return false;return !S.lastBackup||S.originChanged61>S.lastBackup||Date.now()-S.lastBackup>=7*864e5;}
 function backupNotice(){const d=S.lastBackup?Math.floor((Date.now()-S.lastBackup)/864e5):null;
   return `<div class="notice slim"><span class="ni">${ic("cal",15)}</span><span class="ell" style="flex:1"><b>Backup due</b> <span class="muted">· ${d==null?"never backed up":d+" days ago"}</span></span><button class="btn sm" data-a="vrExport">Save</button><button class="del" data-a="backupSnooze" aria-label="Later">×</button></div>`;}
 function backupLine(){return `<div class="small ${backupDue()?"":"muted"}" style="margin-bottom:10px">${S.lastBackup?`Last backup ${fmtDate(todayKey(new Date(S.lastBackup)))}`:"<b>Never backed up.</b>"} iPhone can clear web app data, so save a file every week (Files or iCloud Drive).</div>`;}
@@ -6242,7 +6283,7 @@ function bodyForm(){const l=S.body.slice().sort((a,b)=>a.date.localeCompare(b.da
 const SP_SCOPES="user-read-currently-playing user-read-playback-state user-modify-playback-state playlist-modify-private playlist-modify-public user-library-read";
 const spRedirect=()=>location.origin+location.pathname;
 const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-async function spAuth(id){const arr=new Uint8Array(64);crypto.getRandomValues(arr);const ver=b64u(arr.buffer).slice(0,64);localStorage.setItem("dbspplx_sp_ver",ver);const ch=b64u(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ver)));
+async function spAuth(id){if(practice64)return;const arr=new Uint8Array(64);crypto.getRandomValues(arr);const ver=b64u(arr.buffer).slice(0,64);localStorage.setItem("dbspplx_sp_ver",ver);const ch=b64u(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ver)));
   location.href="https://accounts.spotify.com/authorize?"+new URLSearchParams({client_id:id,response_type:"code",redirect_uri:spRedirect(),scope:SP_SCOPES,code_challenge_method:"S256",code_challenge:ch});}
 async function spTokenReq(body){const r=await fetch("https://accounts.spotify.com/api/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(body)});if(!r.ok)throw 0;return r.json();}
 async function spToken(){const t=S.spotify.tokens;if(!t)return null;if(Date.now()<t.expires_at-15000)return t.access_token;
@@ -6426,7 +6467,12 @@ document.addEventListener("click",ev=>{
   const sheet=ev.target.closest("[data-stop]");const el=ev.target.closest("[data-a]");
   if(!el)return;if(sheet&&el.dataset.a==="modalBg")return;
   const a=el.dataset.a,d=el.dataset;const p=P();
-  if(a==="showPortrait"){showPortrait(Number(d.rank));return}
+  if(a==="check64"){check64();return}
+ if(a==="practice64"){
+ if(practice64||blocked64||document.getElementById("save64")||U.busy14)return toast("Resolve storage warnings first");
+ location.replace(location.pathname+"?rehearse=64");return
+ }
+ if(a==="showPortrait"){showPortrait(Number(d.rank));return}
   if(a==="journey61")return action61(d);
   if(a==="coach60")return coachAction60(d);
   if(a==="yr40"){act40(d);return}
@@ -7099,7 +7145,7 @@ function vSound(k){
  const notes={horn:[[110,0,.85],[165,0,.8],[220,.04,.72],[330,.08,.6]],shield:[[92,0,.7],[64,.12,.7],[430,0,.22],[710,0,.15]],anvil:[[955,0,.6],[1467,0,.7],[2400,.01,.32],[1910,.16,.6]]};
  if(k==="horn")return warHorn(); notes[k].forEach(([f,t,l])=>tone(f,t,l,.11))
 }
-function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">VIGR · 6.3.0</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
+function vSettingsCard(){return `<div class="card controls50"><h3>Preferences</h3><small class="muted">VIGR · 6.4.0</small>${[["awake20","Keep screen awake",true],["introSound20","Opening sound",true],["ranks","Ranks & runes",true],["haptic","Haptics where supported",true],["countdown","Timer countdown",true],["horn","Rest complete · War Horn"],["anvil","Record · Anvil"],["shield","Workout complete · Shield"]].map(([k,t,def])=>`<button class="vrow" data-a="vrPref" role="switch" aria-checked="${!!(VP()[k]??def)}" data-k="${k}">${t}<span class="switch50" aria-hidden="true"></span></button>`).join("")}<div class="vbuttons" style="margin-top:14px">${vBtn("HornTest","Test horn")}${vBtn("Updates","Check updates")}${vBtn("Restore","Restore points")}</div></div>`}
 const btn20=(task,label,v="")=>`<button class="btn sm ghost" data-a="vrV20" data-task="${task}" data-val="${esc(String(v))}">${esc(label)}</button>`;
 const active20=()=>U.view==="session"&&S.active?.key===[P().id,W(P()),U.day].join("|");
 let sentinel20,pending20=false;
@@ -7203,15 +7249,16 @@ function challenge20(){
  const wins=trials20.map(([n,_,f],i)=>{const earned=Object.keys(all).filter(m=>all[m]?.[i]?.win).sort().reverse();return earned.length?`<div class="card"><img src="reward-${f}.webp" alt="${n}" style="width:100%;border-radius:12px">${badge20(i)}<h3>${n}</h3><small>${esc(earned.join(" · "))}</small>${btn20("equip",VP().equip20===i?"Restore daily artwork":"Use in Great Hall",i)}</div>`:""}).join("");
  panel17("Monthly trials",`<div class="hero17"><small>MONTHLY CHALLENGES</small><h2>${new Date().toLocaleString("en-GB",{month:"long"})}</h2>Join any challenge. Earlier days this month count. Return to collect your reward.</div>${cards}<h3>Warrior gallery</h3>${wins||"<p>Each medal unlocks a portrait. Your gallery carries over into the next month.</p>"}`)
 }
-const build20=43;
+const build20=44;
 let available20=null,updating20=false;
 function flag20(){
  for(const gear of document.querySelectorAll('[data-v=settings]')){gear.classList.toggle("update20",!!available20);gear.setAttribute("aria-label",available20?"Settings · Update available":"Settings")}
  const a=$("#flag20");if(a){a.hidden=!available20;a.textContent=available20?"Update to "+available20.version:""}
 }
 function changes20(){
- panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 6.3.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
+ panel17("Bifröst",`<div class="hero17"><small>INSTALLED · VIGR 6.4.0</small><h2>${available20?"Update ready":"Release notes"}</h2></div>
  ${available20?btn20("update","Install "+available20.version):vBtn("Updates","Check for updates")}
+ ${box17("6.4 · Training check","In Settings, check offline files and storage, then try Thor in a temporary practice profile. Exit to return to your own programme.")}
  ${box17("6.3 · Huginn","Tap the raven for lifting targets and Day One trends. Coach guides the next set. Review your physique and weekly nutrition or open the Trophy hall in Saga.")}
  ${box17("6.2 · Training portraits","Workout titles use the Great Hall runes. Midgard now pairs each Ragnarök session with its own training portrait in the Great Hall and Forge.")}
  ${box17("6.1 · Day One","Open Saga to record your 28 December baseline. Compare your measurements and week-one lifts at four milestones. Confirm your backup after saving it in Files.")}
@@ -7241,7 +7288,7 @@ async function vUpdates(manual=false){
  if(v.build>build20){
  available20=v;flag20();if(manual)changes20();
  const reg=await navigator.serviceWorker?.getRegistration();reg?.update().catch(()=>{});
- }else if(manual)toast("VIGR 6.3.0 is current")
+ }else if(manual)toast("VIGR 6.4.0 is current")
  }catch{if(manual)toast("Update check unavailable. Try again online.")}
 }
 async function update20(){
@@ -7286,7 +7333,7 @@ async function file20(file,restore){
  if(confirm(details+"\nReplace your current logs and settings with this file?"))await restore14(txt)
  }catch{toast("Invalid or damaged backup. Nothing imported.")}
 }
-async function export20(photos=true){
+async function export20(photos=true){if(practice64)return toast("Practice logs are temporary");
  try{
  const payload=JSON.parse(JSON.stringify(backupData()));if(photos)payload.vPhotos=await photoAll();
  const checksum20=await digest20(payload);
@@ -7318,7 +7365,7 @@ function action20(el){
  case "preview":intro20(true);break;
  }
 }
-async function intro20(preview=false){
+async function intro20(preview=false){if(practice64)return;
  const k="vigr.intro20",day=todayKey();
  if(!preview){
  if(S.active||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
@@ -7339,7 +7386,7 @@ async function intro20(preview=false){
  setTimeout(strike,740)}
  }catch{}
 }
-function vStore(mode,fn){return new Promise((res,rej)=>{const q=indexedDB.open("vigr_points",1);q.onupgradeneeded=()=>q.result.createObjectStore("days");q.onerror=()=>rej(q.error);q.onsuccess=()=>{const db=q.result,t=db.transaction("days",mode),result=fn(t.objectStore("days"));t.oncomplete=()=>{db.close();res(result?.result)};t.onabort=()=>{db.close();rej(t.error)}}})}
+function vStore(mode,fn){if(practice64)return Promise.reject(Error("Practice"));return new Promise((res,rej)=>{const q=indexedDB.open("vigr_points",1);q.onupgradeneeded=()=>q.result.createObjectStore("days");q.onerror=()=>rej(q.error);q.onsuccess=()=>{const db=q.result,t=db.transaction("days",mode),result=fn(t.objectStore("days"));t.oncomplete=()=>{db.close();res(result?.result)};t.onabort=()=>{db.close();rej(t.error)}}})}
 function vQueue(){
  clearTimeout(vQueue.timer);if(!window.indexedDB)return;
  vQueue.timer=setTimeout(flush14,900)
@@ -7679,9 +7726,20 @@ function vault14(){
  offline14()
 }
 async function offline14(){
- let text="Offline copy unavailable. Reload online to retry.";
- try{const reg=await navigator.serviceWorker.getRegistration(),names=await caches.keys(),name=names.find(n=>n==="dbs-cobalt-"+reg.scope+"vigr29"+(PRIVATE_ART?"private":"public"));if(name){const c=await caches.open(name);if((await c.match(new URL("index.html",reg.scope).href))?.headers.get("content-type")?.includes("text/html"))text="Offline app saved · online food searches still need a connection."}}catch{}
- if($("#cache14"))$("#cache14").textContent=text
+ const el=$("#cache14");if(!el)return;
+ let text="Offline copy unverified. Reopen online and check again.";
+ try{
+ const reg=await navigator.serviceWorker.getRegistration();
+ if(!reg?.active)throw Error();
+ const channel=new MessageChannel();
+ const result=await new Promise((resolve,reject)=>{
+ const timer=setTimeout(()=>reject(Error()),4500);
+ channel.port1.onmessage=({data})=>{clearTimeout(timer);channel.port1.close();resolve(data)};
+ reg.active.postMessage("check64",[channel.port2])
+ });
+ if(result.name==="dbs-cobalt-"+reg.scope+"vigr"+build20+(PRIVATE_ART?"private":"public")&&result.ok&&navigator.serviceWorker.controller)text="Offline ready · "+result.count+" files checked. Online food searches still need a connection."
+ }catch{}
+ el.textContent=text
 }
 async function restore14(txt){
  if(U.busy14)return;
@@ -7697,11 +7755,12 @@ async function restore14(txt){
  if(!handleJSON("backup",txt))return;hug21.clear();
  U.view="today";U.rest=null;U.photos=null;U.foodDate=null;U.yoga=null;closeModal();render();
  const stored=localStorage.getItem(KEY);if(!stored||JSON.parse(stored).prog!==S.prog)throw Error();
- }catch(err){S=original;U.busy14=false;save();closeModal();render();throw err}
+ }catch(err){S=original;U.busy14=false;if(!unreadable64)save();closeModal();render();throw err}
  }catch{toast("Restore stopped. Check the backup and local storage.")}finally{U.busy14=false}
 }
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&vQueue.timer)flush14()});
 function flush14(){
+ if(practice64||blocked64)return Promise.resolve();try{if(localStorage.getItem(KEY)!==stored64)return Promise.resolve()}catch{return Promise.resolve()}
  clearTimeout(vQueue.timer);vQueue.timer=null;
  const k=todayKey();return vStore("readwrite",s=>{s.put(backupData(),k);const r=s.getAllKeys();r.onsuccess=()=>r.result.filter(d=>d!=="Before restore").slice(0,-7).forEach(d=>s.delete(d))}).then(()=>vQueue.failed=false).catch(()=>{vQueue.failed=true})
 }
